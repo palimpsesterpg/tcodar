@@ -450,6 +450,10 @@
         opacity: 1 !important
     }
 
+    #page-header>div {
+        width: 95% !important
+    }
+
     .forum-off .forum-lastpost-avatar {
         width: 50px !important
     }
@@ -687,6 +691,12 @@ a:hover {
     text-transform: uppercase
 }
 
+#page-header>div {
+    width: 75%;
+    display: flex;
+    gap: var(--large)
+}
+
 [data-color-scheme="dark"] #page-header {
     -webkit-backdrop-filter: brightness(0.35);
     backdrop-filter: brightness(0.35)
@@ -714,7 +724,6 @@ a:hover {
 }
 
 .header-tab:hover {
-
     background-color: var(--co1-100);
     color: var(--co1)
 }

@@ -766,7 +766,7 @@ function addUsernameToNotiffiButton() {
 
 function hideAdminTools() {
   if (isAdmin()) return;
-  qq('.post.u1 .post-icons').forEach(el => el.remove());
+  qq('.admin .post-icons').forEach(el => el.remove());
 }
 
 function addTranslateButton() {

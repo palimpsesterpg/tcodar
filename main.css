@@ -1971,7 +1971,7 @@ a:hover {
 .sms .post-icons {
     grid-area: 1 / 5 / 4 / 6
 }
-
+.u1 .fa_like_div,
 .fa_like_div span:has(span:empty) {
     display: none
 }

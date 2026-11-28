@@ -766,6 +766,7 @@ function addUsernameToNotiffiButton() {
 
 function hideAdminTools() {
   if (isAdmin()) return;
+  qq('.admin .post-sep-three').forEach(el => el.remove());
   qq('.admin .post-icons').forEach(el => el.remove());
 }
 

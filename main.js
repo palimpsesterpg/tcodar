@@ -1018,7 +1018,7 @@ function observeGroupContainers() {
 
 function initGroupClasses() {
   qq(GROUP_TARGETS).forEach(el => applyGroupClasses(el));
-  qq('.topicrow').forEach(el => applyGroupClasses(el, 'topicauthor [class*="group-"]'));
+  qq('.topic').forEach(el => applyGroupClasses(el, '.topic-author [class*="group-"]'));
 
   observeGroupContainers();
 

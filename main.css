@@ -870,6 +870,7 @@ a:hover {
 }
 
 .forumlist,
+.topiclist,
 .post,
 .memberlist,
 .profile,
@@ -1271,7 +1272,9 @@ a:hover {
 }
 
 .forum-posts,
-.forum-topics {
+.forum-topics,
+.topic-posts,
+.topic-views {
     display: flex;
     align-items: center;
     font-family: var(--display);
@@ -1284,8 +1287,14 @@ a:hover {
     font-family: var(--icons-thin)
 }
 
+.topic-posts::after,
 .forum-posts::after {
     content: "\e6de";
+    font-family: var(--icons-thin)
+}
+
+.topic-views::after {
+    content: "\e7bb";
     font-family: var(--icons-thin)
 }
 
@@ -4033,10 +4042,7 @@ season {
     position: relative;
     display: flex;
     gap: var(--large);
-    flex-direction: column;
-    padding: var(--large);
-    background-color: var(--light);
-    border: 0.5px solid var(--lighter-neutral)
+    flex-direction: column
 }
 
 .topic {
@@ -4076,6 +4082,7 @@ season {
 
 .topic-content {
     flex: 1;
+    position: relative;
     display: flex;
     flex-direction: column
 }
@@ -4126,6 +4133,10 @@ season {
     color: var(--co3)
 }
 
+.folder_locked .topictitle {
+    color: var(--co1)
+}
+
 .topic-lastpost {
     display: flex;
     gap: var(--large);
@@ -4135,21 +4146,36 @@ season {
 
 .folder_global .topic-type,
 .folder_announce .topic-type,
-.folder_sticky .topic-type {
+.folder_sticky .topic-type,
+.folder_locked .topic-type {
     display: block !important
 }
 
 .folder_global .topic-content,
 .folder_announce .topic-content,
-.folder_sticky .topic-content {
+.folder_sticky .topic-content,
+.folder_locked .topic-content {
     align-items: flex-end
 }
 
-.folder_global .topic-type::before,
+.folder_locked .topic-type::before {
+    font-family: var(--icons-thin) !important;
+    color: var(--co1)
+}
+
+.folder_global .topic-type::before {
+    font-family: var(--icons-thin) !important;
+    color: var(--co3)
+}
+
 .folder_announce .topic-type::before,
 .folder_sticky .topic-type::before {
     font-family: var(--icons-thin) !important;
     color: var(--co2)
+}
+
+.folder_locked .topic-type::before {
+    content: "\ec4f"
 }
 
 .folder_global .topic-type::before {
@@ -4181,9 +4207,17 @@ season {
 .topic-statistics div {
     display: flex;
     gap: var(--2xsmall);
-    width: 50px;
+    width: var(--5xlarge);
     justify-content: space-between;
     align-items: center
+}
+
+.topic-nav {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background-color: var(--group-color-100);
+    padding: var(--4xsmall)
 }
 
 .title-toggle {

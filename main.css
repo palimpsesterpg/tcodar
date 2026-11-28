@@ -1839,7 +1839,7 @@ a:hover {
     gap: var(--large)
 }
 
-.post:not(.mini, .compact, .sms) {
+.post:not(.mini, .compact, .sms, .admin) {
     grid-template-columns: 216px 0.5px 1fr 0.5px var(--2xlarge);
     grid-template-rows: var(--5xlarge) 0.5px 1fr
 }
@@ -1857,6 +1857,11 @@ a:hover {
 .sms {
     grid-template-columns: var(--5xlarge) 0.5px 1fr 0.5px var(--large);
     grid-template-rows: var(--2xlarge) 0.5px 1fr
+}
+
+.admin {
+    grid-template-columns: 1fr 0.5px var(--2xlarge);
+    grid-template-rows: 1fr
 }
 
 .post+.post {
@@ -1984,6 +1989,13 @@ a:hover {
     justify-content: flex-end;
     flex-wrap: wrap;
     align-content: center
+}
+
+.admin .post-header,
+.admin .post-profile,
+.admin .post-sep-one,
+.admin .post-sep-two {
+    display: none
 }
 
 .post-body {

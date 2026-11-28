@@ -72,8 +72,7 @@ const OVERVIEW_FIELDS = [
 
 const ICONS = [{
     selector: '.copyright a',
-    icon: 'fi fi-ts-crown',
-    replace: true
+    icon: 'fi fi-ts-crown'
   },
   {
     selector: 'a[href="#top"]',

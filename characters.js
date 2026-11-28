@@ -15,6 +15,7 @@ const CHARACTERS = {
     groupId: 6
   },
   edmondDantes: {
+    id: '1',
     face: 'Pierre Niney',
     pseudo: 'Edmond Dantès',
     firstNames: 'Edmond',
@@ -29,8 +30,9 @@ const CHARACTERS = {
     groupId: 4
   },
   janeDoe: {
-    face: 'Ella Purnell',
-    pseudo: 'Poppy Reinhart',
+    id: '3',
+    face: 'Ana de Armas',
+    pseudo: 'Bianca Simoes',
     firstNames: 'Penelope',
     lastNames: ['Reinhart', 'Durham'],
     families: ['Durham', 'Reindl'],

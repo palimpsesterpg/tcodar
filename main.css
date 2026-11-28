@@ -1270,6 +1270,7 @@ a:hover {
 
 .forum-statistics {
     width: var(--5xlarge);
+    gap: var(--2xsmall);
     display: flex;
     flex-direction: column;
     justify-content: center
@@ -1282,8 +1283,7 @@ a:hover {
     display: flex;
     align-items: center;
     font-family: var(--display);
-    font-size: var(--large);
-    justify-content: center
+    font-size: var(--large)
 }
 
 .forum-topics::after {
@@ -1466,8 +1466,6 @@ a:hover {
 .forum-loc .forum-statistics {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: var(--2xsmall);
     order: 3;
     flex-direction: row
 }
@@ -4197,9 +4195,9 @@ season {
 }
 
 .topic-statistics {
-    width: var(--3xlarge);
+    width: var(--4xlarge);
     display: flex;
-    gap: var(--2xsmall);
+    gap: var(--4xsmall);
     flex-direction: column;
     justify-content: center
 }

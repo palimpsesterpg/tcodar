@@ -363,6 +363,26 @@
 
 @media (max-width: 1000px) {
 
+    :root {
+        --4xsmall: 0.125rem;
+        --3xsmall: 0.25rem;
+        --2xsmall: 0.375rem;
+        --xsmall: 0.5rem;
+        --small: 0.625rem;
+        --medium: 0.75rem;
+        --large: 0.875rem;
+        --xlarge: 1rem;
+        --2xlarge: 1.5rem;
+        --3xlarge: 2rem;
+        --4xlarge: 3rem;
+        --5xlarge: 4rem;
+        --6xlarge: 5rem;
+        --7xlarge: 6rem;
+        --8xlarge: 7rem;
+        --9xlarge: 8rem;
+        --10xlarge: 9rem
+    }
+
     #categories {
         gap: var(--large) !important;
         margin-left: 0 !important;
@@ -394,12 +414,6 @@
         margin-left: -4rem !important
     }
 
-    body {
-        min-height: 100dvh !important;
-        width: 100vh !important;
-        height: auto !important
-    }
-
     #page-content,
     #page-home,
     #page-footer {
@@ -408,8 +422,7 @@
     }
 
     #page-header {
-        width: 100vh !important;
-        height: 500px !important
+        height: 50% !important
     }
 
     #page-navbar {
@@ -441,8 +454,9 @@
         width: 50px !important
     }
 
+    .admin-modal.open>.modal-content,
     .profile.overview {
-        width: 90% !important
+        width: calc(100% - var(--4xlarge)) !important
     }
 }
 
@@ -1233,7 +1247,7 @@ a:hover {
 }
 
 .forum-statistics {
-    width: 100px;
+    width: var(--5xlarge);
     display: flex;
     gap: var(--2xsmall);
     flex-direction: column;
@@ -1317,7 +1331,7 @@ a:hover {
     flex: 1;
     gap: var(--large);
     display: grid;
-    grid-template-columns: 1fr 100px 200px;
+    grid-template-columns: 1fr var(--5xlarge) 200px;
     grid-template-rows: auto auto
 }
 
@@ -1497,14 +1511,14 @@ a:hover {
 .forum-admin .forum-content {
     display: grid;
     grid-template-rows: auto auto;
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: var(--5xlarge) 1fr;
     width: 100%;
     justify-items: start;
     gap: var(--large)
 }
 
 .forum-admin:nth-of-type(even) .forum-content {
-    grid-template-columns: 1fr 100px !important;
+    grid-template-columns: 1fr var(--5xlarge) !important;
     justify-items: end
 }
 
@@ -1604,7 +1618,7 @@ a:hover {
 
 .forum-off .forum-content {
     flex: 1;
-    grid-template-columns: 100px auto;
+    grid-template-columns: var(--5xlarge) auto;
     gap: var(--large);
     display: grid;
     justify-items: start;
@@ -1617,7 +1631,7 @@ a:hover {
 }
 
 .forum-off:nth-of-type(even) .forum-content {
-    grid-template-columns: auto 100px;
+    grid-template-columns: auto var(--5xlarge);
     justify-items: end
 }
 
@@ -3077,10 +3091,10 @@ a:hover {
 }
 
 .inside-modal inside-pseudo {
-    text-transform: capitalize;
+    text-transform: uppercase;
     color: var(--group-color);
     font-family: var(--serif);
-    font-size: var(--large)
+    font-size: var(--2xlarge)
 }
 
 .inside-modal inside-details {
@@ -3112,7 +3126,7 @@ a:hover {
 }
 
 .modal-content .inside-modal img {
-    width: 150px;
+    width: 175px;
     height: 100px;
     border-radius: var(--small)
 }
@@ -3134,16 +3148,18 @@ a:hover {
 
 .details-modal a {
     flex: 1 1 100%;
-    font-family: var(--spe);
     font-size: var(--large);
-    text-transform: uppercase;
-    color: var(--black-op90)
+    text-transform: lowercase;
+    color: var(--dark);
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding-left: 1px
 }
 
 .details-modal div {
     font-family: var(--mono);
     text-transform: uppercase;
-    font-size: var(--xlarge);
+    font-size: var(--large);
     color: var(--light-dark);
     letter-spacing: 1px;
     padding-left: 1px;
@@ -5083,7 +5099,7 @@ div.sceditor-group {
     padding: var(--large) !important;
     border: 0.5px solid var(--group-color) !important;
     outline: var(--large) solid var(--group-color-100) !important;
-    width: calc(1000px - var(--2xlarge)) !important;
+    width: calc(1000px - var(--2xlarge));
     display: flex !important
 }
 

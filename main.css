@@ -1035,7 +1035,7 @@ a:hover {
     letter-spacing: var(--3xsmall);
     height: var(--5xlarge);
     font-style: italic;
-    text-shadow: 0 0 15px var(--white-op90);
+    text-shadow: 0 0 15px var(--light);
     padding-left: var(--3xsmall);
     display: flex;
     -webkit-text-stroke: 0.5px var(--co1);
@@ -1480,7 +1480,7 @@ a:hover {
     height: var(--2xlarge);
     border-radius: var(--small);
     background-color: var(--co3);
-    color: var(--white-op90)
+    color: var(--light)
 }
 
 .forum-loc .forum-topics::after,
@@ -2893,7 +2893,7 @@ a:hover {
     height: 100%;
     width: 100%;
     padding: var(--large);
-    border: 0.5px solid var(--white-op90)
+    border: 0.5px solid var(--light)
 }
 
 #reception .context span {
@@ -2959,7 +2959,7 @@ a:hover {
     gap: var(--large);
     margin: 0 auto;
     padding: var(--large);
-    background-color: var(--white-op90)
+    background-color: var(--light)
 }
 
 #reception .timeline div {
@@ -3442,7 +3442,7 @@ season {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--white-op90)
+    color: var(--light)
 }
 
 .unread_count:not(:empty)::before {
@@ -3703,7 +3703,7 @@ season {
 }
 
 .notification.unread .notif_icon {
-    background-color: var(--white-op90)
+    background-color: var(--light)
 }
 
 .notif_icon i::before {
@@ -3959,7 +3959,7 @@ season {
 }
 
 .monomer-close:hover {
-    background: var(--white-op90);
+    background: var(--light);
     color: var(--co2);
     border: 0 !important
 }
@@ -4098,7 +4098,7 @@ season {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--white-op90)
+    color: var(--neutral)
 }
 
 .topic-icon::before {
@@ -4107,8 +4107,9 @@ season {
 }
 
 .post_new .topic-icon {
-    background: var(--group-color-200, var(--co1-200));
-    border: 0.5px solid var(--co1)
+    color: var(--light);
+    background: var(--group-color-200, var(--neutral));
+    border: 0.5px solid var(--group-color, var(--darker-neutral));
 }
 
 .post_new .topic-icon::before {
@@ -4307,7 +4308,7 @@ button2,
     border: 0.5px solid var(--co1);
     background-color: var(--co1-100);
     color: var(--co1);
-    text-shadow: 0.5px 0.5px var(--white-op90);
+    text-shadow: 0.5px 0.5px var(--light);
     font-family: var(--display);
     font-weight: 700;
     font-size: var(--large);
@@ -4774,7 +4775,7 @@ div.sceditor-group {
 
 .sceditor-button:hover {
     background-color: var(--co1) !important;
-    color: var(--white-op90) !important;
+    color: var(--light) !important;
     box-shadow: none !important;
     border: 0 !important
 }

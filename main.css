@@ -4045,7 +4045,7 @@ season {
 .topic {
     display: flex;
     padding: var(--large);
-    background-color: var(--light);
+    background-color: var(--dark-light);
     align-items: center;
     gap: var(--large);
     border: 0.5px solid var(--lighter-neutral);
@@ -4115,8 +4115,15 @@ season {
 
 .topictitle {
     font-family: var(--serif);
-    text-transform: uppercase;
+    text-transform: lowercase;
+    font-size: var(--2xlarge);
+    font-style: italic;
     font-weight: 300
+}
+
+.topic:not(.folder_no_new) .topictitle {
+    font-style: normal;
+    text-transform: uppercase
 }
 
 .post_new .topictitle {
@@ -4203,20 +4210,18 @@ season {
 }
 
 .topic-statistics div {
-    display: flex;
-    justify-content: space-between;
     width: 100%;
     color: var(--group-color, var(--darker-neutral));
     justify-content: space-between;
     background-color: var(--group-color-100);
-    padding: var(--4xsmall)
+    padding: var(--4xsmall);
+    font-size: var(--medium)
 }
 
 .topic-author {
-    text-transform: lowercase;
+    text-transform: uppercase;
     font-family: var(--serif);
-    color: var(--group-color-700) !important;
-    font-style: italic
+    color: var(--group-color-700) !important
 }
 
 .topic-author a {

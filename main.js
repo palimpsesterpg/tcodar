@@ -93,17 +93,14 @@ const ICONS = [{
     replace: true
   },
   {
-    selector: '.sprite-icon_topic_newest, .sprite-icon_topic_latest',
+    selector: 'a.last-post-icon',
     icon: 'fi fi-ts-sparkles',
     replace: true
   },
-  {
-    selector: 'a.last-post-icon',
-    icon: 'fi fi-ts-sparkles'
-  },
     {
     selector: 'img[src*="modernbb/icon_topic_latest.png"]',
-    icon: 'fi fi-ts-sparkles'
+    icon: 'fi fi-ts-sparkles',
+    replace: true
   },
   {
     selector: '#i_icon_profile, .i_icon_profile',

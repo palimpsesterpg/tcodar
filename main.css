@@ -1900,13 +1900,12 @@ a:hover {
 .post-icons div>span {
     position: absolute;
     align-items: center;
-    left: var(--3xlarge);
     padding: var(--large);
     padding-left: calc(var(--large) + 2.5px);
     letter-spacing: 2.5px;
     text-transform: capitalize;
     background-color: var(--dark-light);
-    left: calc(100% + var(--large));
+    right: calc(100% + var(--large));
     font-family: var(--serif);
     font-style: italic;
     width: max-content;
@@ -1921,8 +1920,8 @@ a:hover {
     display: flex
 }
 
-.post-icons>a:hover>span::before,
-.post-icons>div:hover>span::before {
+.post-icons>a:hover>span::after,
+.post-icons>div:hover>span::after {
     content: '';
     height: var(--large);
     width: var(--large);
@@ -1930,13 +1929,13 @@ a:hover {
     position: absolute;
     top: 50%;
     transform: translateY(-50%) rotate(225deg);
-    border-top: 0.5px solid;
-    border-right: 0.5px solid;
-    left: -0.525rem
+    border-left: 0.5px solid;
+    border-bottom: 0.5px solid;
+    right: -0.525rem;
 }
 
-:is(.mini, .compact) .post-icons>a:hover>span::before,
-:is(.mini, .compact) .post-icons>div:hover>span::before {
+:is(.mini, .compact) .post-icons>a:hover>span::after,
+:is(.mini, .compact) .post-icons>div:hover>span::after {
     left: 50%;
     transform: translateX(-50%) rotate(225deg);
     border-bottom: 0.5px solid;
@@ -1971,21 +1970,8 @@ a:hover {
     grid-area: 1 / 5 / 4 / 6
 }
 
-.fa_like_div>span {
-    left: 50% !important;
-    -webkit-transform: translateX(-50%);
-    transform: translateX(-50%);
-    top: 2.5rem !important;
-    gap: var(--2xsmall)
-}
-
-.fa_like_div>span::before {
-    left: 50%;
-    transform: translateX(-50%) rotate(225deg);
-    border-bottom: 0.5px solid;
-    border-right: 0.5px solid;
-    top: -0.525rem;
-    border-top: 0
+.fa_like_div span:empty {
+    display: none
 }
 
 .fa_liked i[class*=" fi-ts-"]::before {

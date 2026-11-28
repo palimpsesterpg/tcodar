@@ -107,7 +107,7 @@ const ICONS = [{
   },
   {
     selector: '.topic-participate img',
-    icon: 'fi fi-ss-star',
+    icon: 'fi fi-ts-star',
     replace: true
   },
   {

@@ -1984,8 +1984,7 @@ a:hover {
 .post-header {
     grid-area: 1 / 2 / 2 / 6;
     width: 100%;
-    column-gap: var(--large);
-    row-gap: var(--2xsmall);
+    gap: var(--large);
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
@@ -2172,12 +2171,15 @@ a:hover {
 }
 
 .post-profile-name {
+    display: flex;
     font-size: var(--2xlarge);
-    text-align: right;
+    height: var(--xlarge);
     font-family: var(--spe);
     width: 100%;
     text-transform: uppercase;
-    letter-spacing: var(--2xsmall)
+    letter-spacing: var(--2xsmall);
+    align-items: flex-start;
+    justify-content: flex-end
 }
 
 .mini .post-profile-avatar {

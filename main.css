@@ -1860,8 +1860,7 @@ a:hover {
 }
 
 .admin {
-    grid-template-columns: 1fr 0.5px var(--2xlarge);
-    grid-template-rows: 1fr
+    display: flex
 }
 
 .post+.post {
@@ -2008,6 +2007,10 @@ a:hover {
 
 .sms .post-body {
     grid-area: 3 / 3 / 4 / 4
+}
+
+.admin .post-body {
+    flex: 1
 }
 
 :is(.mini, .compact, .sms) .post-header {

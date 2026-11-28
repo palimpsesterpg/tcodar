@@ -2016,6 +2016,7 @@ a:hover {
     text-align: justify;
     -webkit-hyphens: auto;
     hyphens: auto;
+    line-height: 1.2;
     overflow-wrap: break-word
 }
 

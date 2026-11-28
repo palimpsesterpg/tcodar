@@ -4125,11 +4125,11 @@ season {
     width: 549px
 }
 
-.topic:hover {
+.topic:hover .topictitle {
     padding-left: var(--large)
 }
 
-.topic:not(.folder_no_new):hover {
+.topic:not(.folder_no_new):hover .topictitle {
     padding-right: var(--large)
 }
 
@@ -4137,6 +4137,8 @@ season {
     font-style: normal;
     padding-left: 0;
     text-transform: uppercase;
+    text-align: right;
+    height: auto;
     width: 100%
 }
 

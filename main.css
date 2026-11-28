@@ -1852,12 +1852,8 @@ a:hover {
 }
 
 .sms {
-    grid-template-columns: var(--4xlarge) 1fr;
+    grid-template-columns: var(--4xlarge) 1fr 0.5px var(--2xlarge);
     grid-template-rows: var(--2xlarge) 0.5px 1fr
-}
-
-.sms:hover {
-    grid-template-rows: var(--2xlarge) 0.5px 1fr 0.5px var(--2xlarge)
 }
 
 .post+.post {
@@ -1927,8 +1923,8 @@ a:hover {
     left: -0.525rem
 }
 
-:is(.mini, .compact, .sms) .post-icons>a:hover>span::before,
-:is(.mini, .compact, .sms) .post-icons>div:hover>span::before {
+:is(.mini, .compact) .post-icons>a:hover>span::before,
+:is(.mini, .compact) .post-icons>div:hover>span::before {
     left: 50%;
     transform: translateX(-50%) rotate(225deg);
     border-bottom: 0.5px solid;
@@ -1937,7 +1933,7 @@ a:hover {
     border-top: 0
 }
 
-:is(.mini, .compact, .sms) .post-icons {
+:is(.mini, .compact) .post-icons {
     grid-area: 5 / 1 / 6 / 3;
     flex-direction: row;
     align-items: center;
@@ -1946,24 +1942,14 @@ a:hover {
     margin: 0 auto
 }
 
-.sms .post-icons,
-.sms .post-sep-three {
-    display: none
-}
-
-.sms:hover .post-icons,
-.sms:hover .post-sep-three {
-    display: flex
-}
-
-:is(.mini, .compact, .sms) .post-icons>a,
-:is(.mini, .compact, .sms) .post-icons>div:not(:last-of-type) {
+:is(.mini, .compact) .post-icons>a,
+:is(.mini, .compact) .post-icons>div:not(:last-of-type) {
     border-right: 0.5px solid var(--lighter-neutral);
     border-bottom: 0
 }
 
-:is(.mini, .compact, .sms) .post-icons a>span,
-:is(.mini, .compact, .sms) .post-icons div>span {
+:is(.mini, .compact) .post-icons a>span,
+:is(.mini, .compact) .post-icons div>span {
     position: absolute;
     top: calc(100% + var(--large));
     left: auto
@@ -2350,8 +2336,8 @@ a:hover {
     background: var(--gradientNeutralHorizontal)
 }
 
-:is(.mini, .compact, .sms) .post-sep-one,
-:is(.mini, .compact, .sms) .post-sep-three {
+:is(.mini, .compact) .post-sep-one,
+:is(.mini, .compact) .post-sep-three {
     height: 0.5px;
     width: 100%;
     background: var(--gradientNeutralHorizontal)
@@ -2361,11 +2347,12 @@ a:hover {
     grid-area: 2 / 1 / 3 / 3
 }
 
-:is(.mini, .compact, .sms) .post-sep-three {
+:is(.mini, .compact) .post-sep-three {
     grid-area: 4 / 1 / 5 / 3
 }
 
-:is(.mini, .compact, .sms) .post-sep-two {
+:is(.mini, .compact) .post-sep-two,
+.sms .post-sep-three {
     display: none
 }
 

@@ -1857,7 +1857,7 @@ a:hover {
 }
 
 .sms {
-    grid-template-columns: var(--4xlarge) 0.5px 1fr 0.5px var(--2xlarge);
+    grid-template-columns: var(--5xlarge) 0.5px 1fr 0.5px var(--2xlarge);
     grid-template-rows: var(--2xlarge) 0.5px 1fr
 }
 
@@ -1960,8 +1960,8 @@ a:hover {
     left: auto
 }
 
-.mini .post-icons {
-    grid-area: 1 / 4 / 3 / 5
+.sms .post-icons {
+    grid-area: 1 / 5 / 3 / 6
 }
 
 .fa_like_div>span {
@@ -2004,7 +2004,7 @@ a:hover {
 }
 
 .sms .post-body {
-    grid-area: 3 / 4 / 4 / 5
+    grid-area: 3 / 3 / 4 / 4
 }
 
 :is(.mini, .compact, .sms) .post-header {
@@ -2221,8 +2221,8 @@ a:hover {
 }
 
 #label_icon .content {
-    height: var(--4xlarge);
-    width: var(--4xlarge);
+    height: var(--5xlarge);
+    width: var(--5xlarge);
     overflow: hidden
 }
 
@@ -2340,7 +2340,7 @@ a:hover {
 }
 
 .sms .post-sep-three {
-    grid-area: 1 / 3 / 4 / 4
+    grid-area: 1 / 4 / 4 / 5
 }
 
 .post-sep-one {

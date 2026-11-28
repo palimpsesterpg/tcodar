@@ -2638,10 +2638,10 @@ a:hover {
 }
 
 .profile-avatar img {
-    border-radius: var(--small);
+    border-radius: 1.75rem;
     border-image: var(--gradientgc2) 1;
     border-width: 0.5px;
-    padding: var(--4xsmall);
+    padding: var(--large);
     border-style: solid
 }
 
@@ -2649,12 +2649,14 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: var(--large) solid var(--group-invert-100)
+    background: var(--light);
+    border: var(--small) solid var(--group-invert-100);
+    outline: 0.5px solid var(--group-invert)
 }
 
 .profile-second-avatar img {
-    height: calc(320px - var(--2xlarge));
-    width: calc(200px - var(--2xlarge));
+    height: calc(320px - var(--2xlarge) - 1px);
+    width: calc(200px - var(--2xlarge) - 1px);
     filter: grayscale(1)
 }
 
@@ -4761,13 +4763,14 @@ div.sceditor-group {
 .character-details,
 .player-details {
     align-items: center;
+    background-color: var(--group-invert-100);
+    padding: var(--large) 0;
     display: flex;
     justify-content: center;
     color: var(--group-invert);
     font-family: var(--display);
     text-transform: uppercase;
-    letter-spacing: var(--4xsmall);
-    padding-left: var(--4xsmall);
+    letter-spacing: 1px;
     font-size: var(--large);
     gap: var(--large);
     flex-direction: row !important
@@ -4775,7 +4778,8 @@ div.sceditor-group {
 
 .character-details div,
 .player-details div {
-    flex: 1
+    flex: 1;
+    padding-left: 1px
 }
 
 .character-details .empty,
@@ -4930,6 +4934,9 @@ div.sceditor-group {
 
 .tab-content .profile-field-label {
     font-family: var(--serif);
+    font-size: var(--large);
+    font-weight: 700;
+    text-shadow: 0.5px 0.5px var(--group-invert-100);
     color: var(--group-invert)
 }
 
@@ -4938,21 +4945,17 @@ div.sceditor-group {
 }
 
 .tab-content[data-tab="profile-character"] .profile-field-label {
-    text-transform: lowercase;
-    font-size: var(--large);
-    font-weight: 700
+    text-transform: lowercase
 }
 
 .tab-content[data-tab="profile-settings"] .profile-field-label {
     text-transform: uppercase;
     letter-spacing: var(--4xsmall);
-    padding-left: var(--4xsmall);
-    font-weight: 900
+    padding-left: var(--4xsmall)
 }
 
 .tab-content[data-tab="profile-roleplay"] .profile-field-label {
     text-transform: lowercase;
-    font-size: var(--large);
     border: 0.5px solid;
     text-align: right;
     letter-spacing: var(--2xsmall)

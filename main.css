@@ -2004,7 +2004,7 @@ a:hover {
 }
 
 .sms .post-body {
-    grid-area: 3 / 2 / 4 / 3
+    grid-area: 3 / 4 / 4 / 5
 }
 
 :is(.mini, .compact, .sms) .post-header {
@@ -2020,7 +2020,8 @@ a:hover {
 }
 
 .sms .post-header {
-    height: var(--2xlarge)
+    height: var(--2xlarge);
+    grid-area: 1 / 3 / 2 / 4
 }
 
 .sms .post-profile-name {
@@ -2338,7 +2339,9 @@ a:hover {
     grid-area: 3 / 4 / 4 / 5
 }
 
-.mini .post-sep-three {grid-area: 1 / 3 / 4 / 4}
+.sms .post-sep-three {
+    grid-area: 1 / 3 / 4 / 4
+}
 
 .post-sep-one {
     grid-area: 2 / 2 / 3 / 5;
@@ -2353,7 +2356,7 @@ a:hover {
     background: var(--gradientNeutralHorizontal)
 }
 
-:is(.mini, .compact, .sms) .post-sep-one {
+:is(.mini, .compact) .post-sep-one {
     grid-area: 2 / 1 / 3 / 3
 }
 
@@ -4072,6 +4075,10 @@ season {
     border: 0.5px solid var(--co3-100)
 }
 
+.topic-lastpost {
+    gap: var(--large)
+}
+
 .topic-lastpost-avatar img {
     height: 45px;
     width: 45px;
@@ -4210,12 +4217,16 @@ season {
     font-style: italic
 }
 
+.topic-author a {
+    color: var(--group-color-700) !important
+}
+
 .topic-author::before {
     content: 'rédigé par';
     padding-right: var(--4xsmall)
 }
 
-.topic-nav {
+.topic-nav:not(:empty) {
     position: absolute;
     right: 0;
     bottom: 0;

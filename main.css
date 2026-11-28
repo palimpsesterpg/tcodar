@@ -4135,7 +4135,7 @@ season {
     color: var(--co1)
 }
 
-.topic-type:empty,
+.folder_no_new .topic-type,
 .topic-participate:empty {
     display: none
 }
@@ -4177,11 +4177,6 @@ season {
 
 .folder_sticky .topic-type::before {
     content: "\e444"
-}
-
-.topic-participate::before {
-    content: "\f2e0";
-    font-family: var(--icons-thin)
 }
 
 .topic:not(.folder_no_new) .topic-icon,

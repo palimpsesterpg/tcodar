@@ -1853,11 +1853,11 @@ a:hover {
 
 .sms {
     grid-template-columns: var(--4xlarge) 1fr;
-    grid-template-rows: var(--4xlarge) 0.5px 1fr
+    grid-template-rows: var(--2xlarge) 0.5px 1fr
 }
 
 .sms:hover {
-    grid-template-rows: var(--4xlarge) 0.5px 1fr 0.5px var(--2xlarge)
+    grid-template-rows: var(--2xlarge) 0.5px 1fr 0.5px var(--2xlarge)
 }
 
 .post+.post {
@@ -2004,8 +2004,12 @@ a:hover {
     grid-area: 3 / 3 / 4 / 4
 }
 
-:is(.mini, .compact, .sms) .post-body {
+:is(.mini, .compact) .post-body {
     grid-area: 3 / 1 / 4 / 3
+}
+
+.sms .post-body {
+    grid-area: 3 / 2 / 4 / 3
 }
 
 :is(.mini, .compact, .sms) .post-header {
@@ -2021,7 +2025,11 @@ a:hover {
 }
 
 .sms .post-header {
-    height: var(--4xlarge)
+    height: var(--2xlarge)
+}
+
+.sms .post-profile-name {
+    justify-content: flex-start
 }
 
 .message {

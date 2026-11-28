@@ -1271,7 +1271,6 @@ a:hover {
 .forum-statistics {
     width: var(--5xlarge);
     display: flex;
-    gap: var(--2xsmall);
     flex-direction: column;
     justify-content: center
 }
@@ -4197,13 +4196,22 @@ season {
     color: var(--group-color, var(--darker-neutral))
 }
 
-.forum-divers .forum-statistics div,
-.topic-statistics div {
+.topic-statistics {
+    width: var(--3xlarge);
     display: flex;
     gap: var(--2xsmall);
-    width: var(--5xlarge);
+    flex-direction: column;
+    justify-content: center
+}
+
+.topic-statistics div {
+    display: flex;
     justify-content: space-between;
-    align-items: center
+    width: 100%;
+    color: var(--group-color, var(--darker-neutral));
+    justify-content: space-between;
+    background-color: var(--group-color-100);
+    padding: var(--4xsmall)
 }
 
 .topic-author {

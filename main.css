@@ -581,7 +581,7 @@ a:hover {
 
 [class^="fi-ts-"]::before,
 [class*="fi-ts-"]::before {
-    font-family: var(--icons-thin) !important;
+    font-family: var(--icons-thin);
     font-style: normal;
     font-weight: normal !important;
     font-variant: normal;
@@ -1170,7 +1170,7 @@ a:hover {
 }
 
 .forum-icon::before {
-    font-family: var(--icons-thin) !important;
+    font-family: var(--icons-thin);
     content: "\e688";
     height: var(--xlarge);
     display: flex;
@@ -3104,7 +3104,7 @@ a:hover {
 .alert_close::before,
 .notif_close::before,
 .item-close {
-    font-family: var(--icons-thin) !important;
+    font-family: var(--icons-thin);
     content: "\e5e8";
     cursor: pointer
 }
@@ -4119,7 +4119,7 @@ season {
 
 .post_new .topictitle {
     font-weight: 700;
-    color: var(--group-color, var(--co2))
+    color: var(--group-color, var(--dark))
 }
 
 .folder_global .topictitle {
@@ -4135,11 +4135,9 @@ season {
     color: var(--co1)
 }
 
-.folder_global .topic-type,
-.folder_announce .topic-type,
-.folder_sticky .topic-type,
-.folder_locked .topic-type {
-    display: block !important
+.topic-type:empty,
+.topic-participate:empty {
+    display: none
 }
 
 .folder_global .topic-content,
@@ -4150,18 +4148,18 @@ season {
 }
 
 .folder_locked .topic-type::before {
-    font-family: var(--icons-thin) !important;
+    font-family: var(--icons-thin);
     color: var(--co1)
 }
 
 .folder_global .topic-type::before {
-    font-family: var(--icons-thin) !important;
+    font-family: var(--icons-thin);
     color: var(--co3)
 }
 
 .folder_announce .topic-type::before,
 .folder_sticky .topic-type::before {
-    font-family: var(--icons-thin) !important;
+    font-family: var(--icons-thin);
     color: var(--co2)
 }
 
@@ -4181,6 +4179,11 @@ season {
     content: "\e444"
 }
 
+.topic-participate::before {
+    content: "\f2e0";
+    font-family: var(--icons-thin)
+}
+
 .topic:not(.folder_no_new) .topic-icon,
 .topic:not(.folder_no_new) .topic-participate,
 .topic:not(.folder_no_new) .topic-author,
@@ -4191,7 +4194,7 @@ season {
 }
 
 .topic-participate {
-    color: var(--group-color-200, var(--neutral))
+    color: var(--group-color, var(--darker-neutral))
 }
 
 .forum-divers .forum-statistics div,

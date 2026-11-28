@@ -1231,7 +1231,8 @@ a:hover {
     color: var(--co1) !important
 }
 
-.forum-lastpost {
+.forum-lastpost,
+.topic-lastpost {
     display: flex;
     align-items: center;
     font-size: var(--large);
@@ -1242,11 +1243,13 @@ a:hover {
     text-transform: lowercase
 }
 
-.forum-lastpost a {
+.forum-lastpost a,
+.topic-lastpost a {
     text-transform: uppercase
 }
 
-.forum-lastpost-infos {
+.forum-lastpost-infos,
+.topic-lastpost-infos {
     flex: 1
 }
 
@@ -1254,12 +1257,14 @@ a:hover {
     display: none
 }
 
-.forum-lastpost-avatar img {
+.forum-lastpost-avatar img,
+.topic-lastpost-avatar img {
     filter: grayscale(1)
 }
 
 .forum_new .forum-lastpost-avatar img,
-.cat_new .forum-lastpost-avatar img {
+.cat_new .forum-lastpost-avatar img,
+.topic-new .topic-lastpost-avatar img {
     filter: grayscale(0)
 }
 
@@ -4069,12 +4074,6 @@ season {
     border-radius: var(--small)
 }
 
-.f27.topiclist .topic-lastpost,
-.f27.topiclist .topic-author,
-.f27.topiclist .topic-statistics {
-    display: none
-}
-
 .topic-content {
     flex: 1;
     position: relative;
@@ -4130,13 +4129,6 @@ season {
 
 .folder_locked .topictitle {
     color: var(--co1)
-}
-
-.topic-lastpost {
-    display: flex;
-    gap: var(--large);
-    width: 220px;
-    align-items: center
 }
 
 .folder_global .topic-type,

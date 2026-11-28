@@ -748,7 +748,7 @@ function moveAdminLinks() {
   const target = q('#page-navbar div > a[href="#bottom"]');
   if (!target) return;
 
-  target.before(...qq('a[href^="/admin/?part=admin"]'));
+  target.before(...qq('a[href^="/admin/?"]'));
 }
 
 function addQueendomTab() {

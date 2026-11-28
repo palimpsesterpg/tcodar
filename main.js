@@ -52,7 +52,7 @@ const TAB_PROFILE = {
   'profile-first-quote': 'field_id22',
   'profile-second-quote': 'field_id20',
   '.tab-content[data-tab="profile-extra"]': 'field_id19',
-  '.tab-content[data-tab="profile-roleplay"]': 'field_id8, field_id9, field_id10',
+  '.tab-content[data-tab="profile-roleplay"]': 'field_id8, field_id9, field_id10, field_id23',
   '.profile-moodboard': 'field_id11',
   '.post-header': 'label_celebrite, label_pseudo',
   '.post-profile': 'label_icon, label_gif',

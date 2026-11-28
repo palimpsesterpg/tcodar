@@ -1971,6 +1971,7 @@ a:hover {
 .sms .post-icons {
     grid-area: 1 / 5 / 4 / 6
 }
+
 .u1 .fa_like_div,
 .fa_like_div span:has(span:empty) {
     display: none
@@ -4478,7 +4479,9 @@ h2+.panel {
     align-items: flex-start
 }
 
-.listings .post-body {flex: 1}
+.listings .post-body {
+    flex: 1
+}
 
 .listings .tab {
     font-family: var(--display);
@@ -5096,6 +5099,7 @@ div.sceditor-group {
     text-transform: lowercase;
     border: 0.5px solid;
     text-align: right;
+    padding: var(--2xsmall) 0 var(--2xsmall) var(--2xsmall);
     letter-spacing: var(--2xsmall)
 }
 

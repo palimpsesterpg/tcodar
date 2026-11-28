@@ -4476,6 +4476,8 @@ h2+.panel {
     align-items: flex-start
 }
 
+.listings .post-body {flex: 1}
+
 .listings .tab {
     font-family: var(--display);
     font-weight: 900;

@@ -768,6 +768,7 @@ function hideAdminTools() {
   if (isAdmin()) return;
   qq('.admin .post-sep-three').forEach(el => el.remove());
   qq('.admin .post-icons').forEach(el => el.remove());
+  qq('.listings .post-icons').forEach(el => el.remove());
 }
 
 function addTranslateButton() {
@@ -1470,7 +1471,7 @@ function initPageContext() {
 
   if (postlist.id === '267') {
     postlist.classList.add('tabsystem', 'listings');
-    qq('.post:first-of-type', postlist).forEach(post => post.classList.add('tabsystem-tabs.admin'));
+    qq('.post:first-of-type', postlist).forEach(post => post.classList.add('tabsystem-tabs'));
     qq('.post:not(:first-of-type)', postlist).forEach(post => post.classList.add('tab-content'));
     qq('.post-header, .post-profile, .post-sep-one, .post-sep-two, .post-sep-three', postlist).forEach(el => el.classList.add('d-none'));
 

@@ -1057,6 +1057,7 @@ a:hover {
 
 .forumlist:has(.forum-media, .forum-divers) {
     display: flex;
+    margin: var(--large) 0;
     flex-direction: column
 }
 
@@ -4117,16 +4118,17 @@ season {
     font-family: var(--serif);
     text-transform: lowercase;
     font-size: 1.25rem;
-    color: var(--group-color, var(--dark));
+    color: var(--dark);
     font-style: italic;
     font-weight: 300;
     height: var(--xlarge);
-    padding-left: var(--small);
+    padding-left: var(--2xsmall);
     width: 549px
 }
 
 .topic:hover .topictitle {
-    padding-left: var(--large)
+    padding-left: var(--large);
+    color: var(--group-color, var(--dark));
 }
 
 .topic:not(.folder_no_new):hover .topictitle {
@@ -4143,7 +4145,9 @@ season {
 }
 
 .post_new .topictitle {
-    font-weight: 700
+    font-weight: 700;
+    padding-left: var(--small);
+    color: var(--group-color, var(--dark))
 }
 
 .folder_global .topictitle {

@@ -101,6 +101,10 @@ const ICONS = [{
     selector: 'a.last-post-icon',
     icon: 'fi fi-ts-sparkles'
   },
+    {
+    selector: 'img[src*="modernbb/icon_topic_latest.png"]',
+    icon: 'fi fi-ts-sparkles'
+  },
   {
     selector: '.topic-participate img',
     icon: 'fi fi-ss-star',

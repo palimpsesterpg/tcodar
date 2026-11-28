@@ -1857,7 +1857,7 @@ a:hover {
 }
 
 .sms {
-    grid-template-columns: var(--5xlarge) 0.5px 1fr 0.5px var(--2xlarge);
+    grid-template-columns: var(--5xlarge) 0.5px 1fr 0.5px var(--large);
     grid-template-rows: var(--2xlarge) 0.5px 1fr
 }
 
@@ -1870,8 +1870,7 @@ a:hover {
     grid-area: 3 / 5 / 3 / 5;
     flex-direction: column;
     justify-content: flex-start;
-    height: fit-content;
-    background: var(--light)
+    height: fit-content
 }
 
 .post-icons>a,
@@ -1887,6 +1886,14 @@ a:hover {
 .post-icons>a,
 .post-icons>div:not(:last-of-type) {
     border-bottom: 0.5px solid var(--lighter-neutral)
+}
+
+.sms .post-icons>a,
+.sms .post-icons>div {
+    width: var(--large);
+    height: var(--large);
+    font-size: var(--xsmall);
+    border-bottom: 0 !important
 }
 
 .post-icons a>span,
@@ -1961,7 +1968,7 @@ a:hover {
 }
 
 .sms .post-icons {
-    grid-area: 1 / 5 / 3 / 6
+    grid-area: 1 / 5 / 4 / 6
 }
 
 .fa_like_div>span {

@@ -2228,7 +2228,7 @@ a:hover {
 #label_gif img {
     height: 100%;
     width: 100%;
-    border-radius: var(--small);
+    border-radius: var(--large);
     border-image: var(--gradientgc1) 2;
     border-width: 0.5px;
     padding: var(--4xsmall);

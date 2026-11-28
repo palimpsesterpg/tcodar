@@ -106,11 +106,6 @@ const ICONS = [{
     icon: 'fi fi-ts-sparkles'
   },
   {
-    selector: '.topic-participate img',
-    icon: 'fi fi-ts-star',
-    replace: true
-  },
-  {
     selector: '#i_icon_profile, .i_icon_profile',
     icon: 'fi fi-ts-user',
     replace: true

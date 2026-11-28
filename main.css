@@ -4056,16 +4056,20 @@ season {
 }
 
 .post_new {
-    border: 0.5px solid var(--group-color-100, var(--co1-100))
+    border: 0.5px solid var(--group-color-200, var(--darker-neutral))
+}
+
+.folder_locked {
+    border: 0.5px solid var(--co1-200)
 }
 
 .folder_global {
-    border: 0.5px solid var(--co2-100)
+    border: 0.5px solid var(--co2-200)
 }
 
 .folder_announce,
 .folder_sticky {
-    border: 0.5px solid var(--co3-100)
+    border: 0.5px solid var(--co3-200)
 }
 
 .topic-lastpost {
@@ -4154,13 +4158,13 @@ season {
 
 .folder_global .topic-type::before {
     font-family: var(--icons-thin);
-    color: var(--co3)
+    color: var(--co2)
 }
 
 .folder_announce .topic-type::before,
 .folder_sticky .topic-type::before {
     font-family: var(--icons-thin);
-    color: var(--co2)
+    color: var(--co3)
 }
 
 .folder_locked .topic-type::before {

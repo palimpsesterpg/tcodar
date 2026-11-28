@@ -1984,8 +1984,8 @@ a:hover {
 .post-header {
     grid-area: 1 / 2 / 2 / 6;
     width: 100%;
-    height: var(--5xlarge);
     column-gap: var(--large);
+    row-gap: var(--2xsmall);
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
@@ -2002,6 +2002,10 @@ a:hover {
 
 :is(.mini, .compact, .sms) .post-header {
     grid-area: 1 / 2 / 2 / 3
+}
+
+.mini .post-header {
+    height: var(--5xlarge)
 }
 
 .compact .post-header {

@@ -23,7 +23,7 @@ const isCam = hasId(camIds);
 const isLea = hasId(leaIds);
 
 const classes = {
-  ...Object.fromEntries(adminsIds.map(id => [`u${id}`, 'admin'])),
+  ...Object.fromEntries(adminsIds.map(id => [`u${id}`, 'founder'])),
   ...Object.fromEntries(camIds.map(id => [`u${id}`, 'cam'])),
   ...Object.fromEntries(leaIds.map(id => [`u${id}`, 'lea'])),
 };

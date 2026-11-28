@@ -1859,7 +1859,7 @@ a:hover {
     grid-template-rows: var(--2xlarge) 0.5px 1fr
 }
 
-.admin {
+.admin.post {
     display: flex
 }
 

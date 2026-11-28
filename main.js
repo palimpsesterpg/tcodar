@@ -1501,6 +1501,10 @@ function initPageContext() {
   if (postlist.id === '114') {
     qq('.post', postlist).forEach(p => p.classList.add('admin'));
   }
+
+  if (postlist.id === '275') {
+    qq('.post', postlist).forEach(p => p.classList.add('sms'));
+  }
 }
 
 function initTitles() {

@@ -72,15 +72,18 @@ const OVERVIEW_FIELDS = [
 
 const ICONS = [{
     selector: '.copyright a',
-    icon: 'fi fi-ts-crown'
+    icon: 'fi fi-ts-crown',
+    replace: true
   },
   {
     selector: 'a[href="#top"]',
-    icon: 'fi fi-ts-angle-up'
+    icon: 'fi fi-ts-angle-up',
+    replace: true
   },
   {
     selector: 'a[href="#bottom"]',
-    icon: 'fi fi-ts-angle-down'
+    icon: 'fi fi-ts-angle-down',
+    replace: true
   },
   {
     selector: 'img[src*="modernbb/arrow_right.png"]',
@@ -97,9 +100,14 @@ const ICONS = [{
     icon: 'fi fi-ts-sparkles',
     replace: true
   },
-    {
+  {
     selector: 'img[src*="modernbb/icon_topic_latest.png"]',
     icon: 'fi fi-ts-sparkles',
+    replace: true
+  },
+  {
+    selector: '.topic-participate img',
+    icon: 'fi fi-ts-star',
     replace: true
   },
   {
@@ -1490,11 +1498,11 @@ function initPageContext() {
     qq('.post', postlist).forEach(p => p.classList.add('mini'));
   }
 
-    if (postlist.id === '11') {
+  if (postlist.id === '11') {
     qq('.post', postlist).forEach(p => p.classList.add('compact'));
   }
 
-      if (postlist.id === '10') {
+  if (postlist.id === '10') {
     qq('.post', postlist).forEach(p => p.classList.add('sms'));
   }
 }

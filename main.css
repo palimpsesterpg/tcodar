@@ -4220,12 +4220,31 @@ season {
     align-items: center
 }
 
+.topic-author {
+    text-transform: lowercase;
+    font-family: var(--serif);
+    color: var(--group-color-700) !important;
+    font-style: italic
+}
+
+.topic-author::before {
+    content: 'rédigé par';
+    padding-right: var(--4xsmall)
+}
+
 .topic-nav {
     position: absolute;
     right: 0;
     bottom: 0;
     background-color: var(--group-color-100);
-    padding: var(--4xsmall)
+    padding: 1px var(--4xsmall);
+    font-size: var(--small);
+    font-family: var(--display);
+    color: var(--group-color)
+}
+
+.topic-nav a {
+    color: var(--group-color)
 }
 
 .title-toggle {

@@ -124,6 +124,8 @@
     --gradient12: linear-gradient(to right, var(--co1), var(--co2));
     --gradient13: linear-gradient(to right, var(--co1), var(--co3));
     --gradient23: linear-gradient(to right, var(--co2), var(--co3));
+    --gradient32: linear-gradient(to right, var(--co3), var(--co2));
+
     --gradientAll: linear-gradient(to right, var(--co1), var(--co2), var(--co3));
 
     --gradient12-100: linear-gradient(to right, var(--co1-100), var(--co2-100));
@@ -2191,7 +2193,7 @@ a:hover {
     height: 100%;
     width: 100%;
     border-radius: var(--small);
-    border-image: var(--gradientgc1) 1;
+    border-image: var(--gradientgc1) 2;
     border-width: 0.5px;
     padding: var(--4xsmall);
     border-style: solid
@@ -3327,8 +3329,12 @@ season {
     height: 250px;
     border-width: 0.5px !important;
     border-style: solid;
-    border-image: var(--gradientAll) 1;
+    border-image: var(--gradient23) 1;
     width: 150px
+}
+
+#newest-user-avatar img:hover {
+    border-image: var(--gradient32) 1;
 }
 
 #newest-user {
@@ -3460,7 +3466,7 @@ season {
     width: 150px;
     height: 250px;
     border-radius: var(--small);
-    border-image: var(--gradientgc1) 1;
+    border-image: var(--gradientgc1) 2;
     border-width: 0.5px;
     padding: var(--4xsmall);
     border-style: solid

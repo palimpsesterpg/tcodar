@@ -361,7 +361,7 @@
     --fam-color-op90: color-mix(in srgb, var(--fam-color) 10%, transparent)
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
 
     #categories {
         gap: var(--large) !important;
@@ -3334,7 +3334,7 @@ season {
 }
 
 #newest-user-avatar img:hover {
-    border-image: var(--gradient32) 1;
+    border-image: var(--gradient32) 1
 }
 
 #newest-user {
@@ -5059,6 +5059,106 @@ div.sceditor-group {
     content: '';
     border-bottom: 0.5px solid var(--group-invert-100);
     flex: 1
+}
+
+.profile-overlay,
+.admin-overlay {
+    position: fixed;
+    z-index: 990;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: 0.2s opacity ease;
+    background: var(--white-op75);
+    opacity: 1
+}
+
+.profile.overview {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+    background-color: var(--light) !important;
+    padding: var(--large) !important;
+    border: 0.5px solid var(--group-color) !important;
+    outline: var(--large) solid var(--group-color-100) !important;
+    width: calc(1000px - var(--2xlarge)) !important;
+    display: flex !important
+}
+
+
+div.award {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 10px solid var(--group-color-100);
+    border-radius: 50%;
+    flex-shrink: 0;
+    scroll-snap-align: center;
+    background-color: var(--group-color-100);
+    background-image: none
+}
+
+div.award::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--group-color);
+    -webkit-mask-image: var(--award-image);
+    mask-image: var(--award-image);
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-position: center;
+    mask-position: center;
+    pointer-events: none
+}
+
+.award_tooltiptext {
+    visibility: collapse;
+    pointer-events: none;
+    font-weight: normal;
+    position: absolute;
+    width: 200px;
+    top: 50%;
+    left: var(--3xlarge);
+    transform: translateY(-50%);
+    background-color: var(--light);
+    text-align: center;
+    padding: var(--2xsmall);
+    border: 0.5px solid var;
+    z-index: 6;
+    opacity: 0;
+    word-break: break-word;
+    white-space: normal;
+    transition: opacity .4s
+}
+
+.award:hover .award_tooltiptext {
+    visibility: visible;
+    opacity: 1
+}
+
+.award_tooltiptext_title {
+    font-weight: 300;
+    text-transform: uppercase
+}
+
+.award_tooltiptext::after {
+    content: "";
+    position: absolute;
+    border-left: 0.5px solid;
+    border-bottom: 0.5px solid;
+    top: 50%;
+    left: -0.525rem;
+    transform: translateY(-50%) rotate(45deg);
+    background-color: var(--light);
+    height: var(--large);
+    width: var(--large)
 }
 
 #hub a.lea strong::before,

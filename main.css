@@ -4452,16 +4452,6 @@ h2+.panel {
     padding: var(--large)
 }
 
-.fields1 {
-    display: flex;
-    gap: var(--large);
-    flex-wrap: wrap
-}
-
-.fields1 #message-box {
-    flex: 1
-}
-
 .listings-table {
     border: 0.5px solid var(--lighter-neutral);
     padding: 0 !important;

@@ -4667,9 +4667,13 @@ span[data-field="face"] {
 .topic-header {
     display: flex;
     flex-direction: column;
-    margin-bottom: var(--large);
+    margin: var(--large) 0;
     gap: var(--large)
 }
+
+.page-title.h2 {font-size: var(--2xlarge) !important;
+               font-weight: 700;
+               margin-bottom: var(--large)}
 
 .topic-header-path {
     display: flex;
@@ -4777,6 +4781,7 @@ a.nav {
 }
 
 .sceditor-container {
+display: flex !important;
     background: var(--light) !important;
     background-clip: padding-box !important;
     border: 0 !important;
@@ -4785,11 +4790,12 @@ a.nav {
     font-family: var(--main) !important;
     font-size: var(--medium) !important;
     font-weight: 500 !important;
-    outline: 0 !important
+    outline: 0 !important;
+    flex-wrap: wrap !important;
 }
 
 div.sceditor-toolbar {
-    background: transparent !important;
+background: var(--dark-light) !important;
     background-clip: padding-box !important;
     border-bottom: 0 !important;
     border-radius: 0 !important;
@@ -4801,8 +4807,7 @@ div.sceditor-toolbar {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: var(--2xsmall) !important;
-    justify-content: center !important
+    justify-content: space-evenly !important
 }
 
 div.sceditor-group {
@@ -4843,7 +4848,7 @@ div.sceditor-group {
 
 .sceditor-container iframe,
 .sceditor-container textarea {
-    background: var(--light) !important;
+background: var(--dark-light) !important;
     border: 0 !important;
     border-top: 0.5 solid var(--lighter-neutral) !important;
     color: var(--light-dark) !important;
@@ -4852,7 +4857,7 @@ div.sceditor-group {
     padding: var(--large) !important;
     width: 100% !important;
     height: 35% !important;
-    margin: 0 !important
+    margin: var(--large) 0 0 !important
 }
 
 .has-credit {

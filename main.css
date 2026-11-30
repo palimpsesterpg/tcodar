@@ -4865,6 +4865,7 @@ background: var(--dark-light) !important;
 .tags-panel {display: none}
 
 .tags-panel.open {width: 25%;
+                  display: block;
                  height: 200px; 
                   padding: var(--large);
                   background-color: var(--dark-light);

@@ -4862,9 +4862,17 @@ background: var(--dark-light) !important;
     margin: 0 !important
 }
 
+.tags-panel {display: none}
+
 .tags-panel.open {width: 25%;
+                  display: flex;
+                  gap: var(--2xsmall);
                  height: 200px; 
                  overflow: auto}
+
+.tags-panel div {font-size: var(--medium) ! important;
+                width: calc(100% / 6);
+                padding: var(--2xsmall)}
 
 .has-credit {
     position: relative;

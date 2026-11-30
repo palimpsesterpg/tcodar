@@ -4671,9 +4671,10 @@ span[data-field="face"] {
     gap: var(--large)
 }
 
-.page-title.h2 {font-size: var(--2xlarge) !important;
-               font-weight: 700;
-               margin-bottom: var(--large)}
+.page-title.h2 {
+    font-size: var(--4xlarge) !important;
+    margin-bottom: var(--large) !important
+               }
 
 .topic-header-path {
     display: flex;

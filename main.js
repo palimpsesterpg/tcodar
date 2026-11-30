@@ -35,6 +35,9 @@ const NAME_PATTERN = /^\s*(\S+)\s+(\S[\s\S]*)$/;
 const FIELD_TEXT = /^([\s()[\]{}«»"“”]*)([\s\S]*?)([\s()[\]{}«»"“”]*)$/;
 const PROFILE_PATH = /^\/u(\d+)$/;
 const OVERVIEW_TITLE = "Ouvrir l'aperçu";
+const WARNINGS_RAW = /\[warnings\]([\s\S]*?)\[\/warnings\]\s*/i;
+const WARNINGS_HTML = /\[warnings\]([\s\S]*?)\[\/warnings\]\s*(<br\s*\/?>)?/i;
+const EDITOR_DELAY = 500;
 
 const TAB_FIELDS = {
   faces: 'face,pseudo',
@@ -422,6 +425,12 @@ const getLinkName = link => {
   const parts = qq('.prenom, .nom', link);
   return (parts.length ? parts.map(part => part.textContent) : [link.textContent]).join(' ');
 };
+
+const getEditor = textarea =>
+  (textarea &&
+    (window.sceditor?.instance?.(textarea) ??
+      window.jQuery?.(textarea).sceditor?.('instance'))) ||
+  null;
 
 const editHtml = (selector, ...replacers) =>
   qq(selector).forEach(el => {
@@ -1384,6 +1393,68 @@ function initCodeBoxes() {
   });
 }
 
+function initWarningsInput() {
+  const form = document.forms.post;
+  if (!form?.message) return;
+
+  const dl = qq('#postingbox dl').find(
+    el => q('dt label', el)?.textContent.trim() === 'WARNINGS'
+  );
+  const input = dl && q('input', dl);
+  if (!input) return;
+
+  input.removeAttribute('name');
+
+  const editor = () => getEditor(q('#text_editor_textarea'));
+  const read = () => editor()?.val() ?? form.message.value;
+  const write = value => {
+    const instance = editor();
+    if (instance) instance.val(value);
+    else form.message.value = value;
+  };
+
+  setTimeout(() => {
+    const match = read().match(WARNINGS_RAW);
+    if (!match) return;
+
+    input.value = match[1];
+    write(read().replace(WARNINGS_RAW, ''));
+  }, EDITOR_DELAY);
+
+  form.addEventListener(
+    'submit',
+    () => {
+      const warnings = input.value.trim();
+      const message = read().replace(WARNINGS_RAW, '');
+      write(warnings ? `[warnings]${warnings}[/warnings]\n${message}` : message);
+    },
+    true
+  );
+}
+
+function initPostWarnings() {
+  qq('.post').forEach(post => {
+    if (post.dataset.warnings) return;
+
+    const message = q('.post-body .message', post);
+    const target = q('.post-icons .warnings', post);
+    if (!message || !target) return;
+
+    post.dataset.warnings = 'done';
+
+    const match = message.innerHTML.match(WARNINGS_HTML);
+    if (!match) {
+      target.closest('div').style.display = 'none';
+      return;
+    }
+
+    target.textContent = new DOMParser()
+      .parseFromString(match[1], 'text/html')
+      .body.textContent.trim();
+    message.innerHTML = message.innerHTML.replace(WARNINGS_HTML, '');
+  });
+}
+
 function initAges(root = document) {
   qq('.age-perso', root).forEach(el => {
     if (el.dataset.age) return;
@@ -1767,6 +1838,8 @@ onReady(() => [
   removeSpacers,
   initQuotes,
   initCodeBoxes,
+  initWarningsInput,
+  initPostWarnings,
   () => setTimeout(applyEditorIcons, 500),
   addQueendomTab,
   unwrapTabs,

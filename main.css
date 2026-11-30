@@ -4810,7 +4810,8 @@ background: var(--dark-light) !important;
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    justify-content: space-evenly !important
+    gap: var(--large);
+    justify-content: center;
 }
 
 div.sceditor-group {
@@ -4822,7 +4823,7 @@ div.sceditor-group {
     margin: 0 !important;
     padding: 0 !important;
     align-items: center !important;
-    gap: var(--2xsmall) !important;
+    gap: var(--large) !important;
     justify-content: center !important
 }
 
@@ -4863,49 +4864,42 @@ background: var(--dark-light) !important;
     margin: 0 !important
 }
 
-.tags-panel {display: none}
+.tags-panel {
+    display: none;
+}
 
-.tags-panel.open {width: 30%;
-                  display: block;
-                 height: 300px; 
-                  padding: var(--large);
-                  background-color: var(--dark-light);
-                 overflow: hidden}
+.tags-panel.open {
+    box-sizing: border-box;
+    width: 30%;
+    display: block;
+    height: 300px;
+    padding: var(--large);
+    background-color: var(--dark-light);
+    overflow: hidden;
+}
 
-.tags-panel div {    height: 100%;
+.tags-panel div {
+    height: 100%;
     width: 100%;
     display: grid;
     gap: var(--4xsmall);
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
     overflow: auto;
-    scrollbar-width: none}
-
-.tags-panel button {font-size: var(--small) ! important;
-                width: 100%;
-                padding: var(--4xsmall)}
-
-.tags-panel button:nth-of-type(3n) {grid-column:1}
-.tags-panel button:nth-of-type(3n+1) {grid-column:2}
-.tags-panel button:nth-of-type(3n+2) {grid-column:3}
-
-.has-credit {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center
+    scrollbar-width: none;
 }
 
-.has-credit:hover::after {
-    content: "crédit: "attr(data-credit);
-    position: absolute;
-    background: var(--light-dark);
-    color: var(--light);
-    padding: var(--small);
-    text-transform: lowercase;
-    font-family: var(--mono);
-    font-size: var(--small);
-    z-index: 9999
+.tags-panel button {
+    font-size: var(--small) !important;
+    width: 100%;
+    min-width: 0;
+    padding: var(--4xsmall);
+    overflow: hidden;
 }
+
+.tags-panel button:nth-of-type(3n) { grid-column: 1; }
+.tags-panel button:nth-of-type(3n+1) { grid-column: 2; }
+.tags-panel button:nth-of-type(3n+2) { grid-column: 3; }
 
 .registration-tabs {
     display: flex;

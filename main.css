@@ -4798,6 +4798,7 @@ display: flex !important;
 div.sceditor-toolbar {
 background: var(--dark-light) !important;
     background-clip: padding-box !important;
+    width: 100%;
     border-bottom: 0 !important;
     border-radius: 0 !important;
     line-height: 0 !important;
@@ -4856,7 +4857,7 @@ background: var(--dark-light) !important;
     font-family: var(--main) !important;
     font-size: var(--medium) !important;
     padding: var(--large) !important;
-    width: 100% !important;
+    flex: 1 !important;
     height: 35% !important;
     margin: 0 !important
 }

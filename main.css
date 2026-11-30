@@ -4862,6 +4862,10 @@ background: var(--dark-light) !important;
     margin: 0 !important
 }
 
+.tags-panel.open {width: 25%;
+                 height: 200px; 
+                 overflow: auto}
+
 .has-credit {
     position: relative;
     display: flex;

@@ -4873,13 +4873,14 @@ background: var(--dark-light) !important;
                  overflow: hidden}
 
 .tags-panel div {height: 100%;
-                width: 100%;
-                                   display: flex;
-                  gap: var(--2xsmall);
-                ovefflow: auto}
+    width: 100%;
+    display: grid;
+    gap: var(--2xsmall);
+    grid-template-columns: 1fr 1fr 1fr;
+    overflow: auto}
 
 .tags-panel button {font-size: var(--medium) ! important;
-                width: calc(100% / 3.1);
+                width: 100%;
                 padding: var(--2xsmall)}
 
 .has-credit {

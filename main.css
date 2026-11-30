@@ -22,10 +22,10 @@
     --doc-size: 40rem;
     --mini-doc-size: 20rem;
 
-    --main: "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --mono: "Inconsolata", ui-monospace, monospace;
+    --main: "Open Sans", sans-serif;
+    --mono: "Inconsolata", monospace;
     --serif: "Bodoni Moda", Georgia, serif;
-    --display: "Bebas", Impact, sans-serif;
+    --display: "Bebas", sans-serif;
     --spe: "Frista", serif;
     --cursive: "Cedarville Cursive", cursive;
 

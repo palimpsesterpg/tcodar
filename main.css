@@ -4865,13 +4865,19 @@ background: var(--dark-light) !important;
 .tags-panel {display: none}
 
 .tags-panel.open {width: 25%;
-                  display: flex;
-                  gap: var(--2xsmall);
                  height: 200px; 
-                 overflow: auto}
+                  padding: var(--large);
+                  background-color: var(--dark-light);
+                 overflow: hidden}
 
-.tags-panel div {font-size: var(--medium) ! important;
-                width: calc(100% / 6);
+.tags-panel div {height: 100%;
+                width: 100%;
+                                   display: flex;
+                  gap: var(--2xsmall);
+                ovefflow: auto}
+
+.tags-panel button {font-size: var(--medium) ! important;
+                width: calc(100% / 3.1);
                 padding: var(--2xsmall)}
 
 .has-credit {

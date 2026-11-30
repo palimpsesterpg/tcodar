@@ -4772,6 +4772,14 @@ a.nav {
     width: 100% !important
 }
 
+.smiley-element {    padding: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0px;}
+
 .sceditor-container {
 display: flex !important;
     background: var(--light) !important;

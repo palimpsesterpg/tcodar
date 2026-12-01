@@ -1248,20 +1248,26 @@ a:hover {
     text-transform: uppercase
 }
 
-.forum-lastpost {width: 200px;}
-.topic-lastpost {width: 250px;}
+.forum-lastpost {
+    width: 200px;
+}
+
+.topic-lastpost {
+    width: 250px;
+}
 
 .forum-lastpost-infos,
 .topic-lastpost-infos {
     flex: 1
 }
 
-.topic-lastpost-infos {    display: flex;
+.topic-lastpost-infos {
+    display: flex;
     flex-direction: column;
     gap: var(--2xsmall);
     justify-content: center;
     align-items: center
-                      }
+}
 
 .forum-loc .forum-lastpost:not(:has(.forum-lastpost-avatar)) {
     display: none
@@ -4113,7 +4119,7 @@ season {
 }
 
 .topic-lastpost-avatar img {
-position: relative;
+    position: relative;
     margin: -1rem 0 !important;
     width: 85px;
     height: 115px;
@@ -4127,13 +4133,18 @@ position: relative;
     flex-direction: column
 }
 
-.topic-description:empty, .topic-nav:empty {display: none}
+.topic-description:empty,
+.topic-nav:empty {
+    display: none
+}
 
-.topic-description:empty {    text-align: right;
+.topic-description {
+    text-align: right;
     color: var(--darker-neutral);
     font-weight: 300;
     font-size: var(--small);
-    text-transform: lowercase}
+    text-transform: lowercase
+}
 
 .topic-icon {
     height: 25px;
@@ -4283,9 +4294,11 @@ position: relative;
     font-size: var(--medium)
 }
 
-.topic-content {    display: flex;
+.topic-content {
+    display: flex;
     flex-direction: column;
-    gap: var(--2xsmall);}
+    gap: var(--2xsmall);
+}
 
 .topic-author {
     text-transform: uppercase;
@@ -4685,7 +4698,7 @@ span[data-field="face"] {
 .page-title.h2 {
     font-size: var(--4xlarge) !important;
     margin-bottom: var(--large) !important
-               }
+}
 
 .topic-header-path {
     display: flex;
@@ -4792,16 +4805,18 @@ a.nav {
     width: 100% !important
 }
 
-.smiley-element {    padding: 0 !important;
+.smiley-element {
+    padding: 0 !important;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0px;}
+    font-size: 0px;
+}
 
 .sceditor-container {
-display: flex !important;
+    display: flex !important;
     background: var(--light) !important;
     background-clip: padding-box !important;
     border: 0 !important;
@@ -4816,7 +4831,7 @@ display: flex !important;
 }
 
 div.sceditor-toolbar {
-background: var(--dark-light) !important;
+    background: var(--dark-light) !important;
     background-clip: padding-box !important;
     width: 100%;
     border-bottom: 0 !important;
@@ -4871,7 +4886,7 @@ div.sceditor-group {
 
 .sceditor-container iframe,
 .sceditor-container textarea {
-background: var(--dark-light) !important;
+    background: var(--dark-light) !important;
     border: 0 !important;
     border-top: 0.5 solid var(--lighter-neutral) !important;
     color: var(--light-dark) !important;
@@ -4909,17 +4924,27 @@ background: var(--dark-light) !important;
 }
 
 .tags-panel button {
-width: 100%;
+    width: 100%;
     min-width: 0;
     padding: var(--4xsmall);
     background-color: var(--light)
 }
 
-.tags-panel button * {font-size: var(--small) !important}
+.tags-panel button * {
+    font-size: var(--small) !important
+}
 
-.tags-panel button:nth-of-type(3n) { grid-column: 3}
-.tags-panel button:nth-of-type(3n+1) { grid-column: 1}
-.tags-panel button:nth-of-type(3n+2) { grid-column: 2}
+.tags-panel button:nth-of-type(3n) {
+    grid-column: 3
+}
+
+.tags-panel button:nth-of-type(3n+1) {
+    grid-column: 1
+}
+
+.tags-panel button:nth-of-type(3n+2) {
+    grid-column: 2
+}
 
 .registration-tabs {
     display: flex;

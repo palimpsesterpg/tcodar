@@ -1249,14 +1249,19 @@ a:hover {
 }
 
 .forum-lastpost {width: 200px;}
-.topic-lastpost {width: 300px;}
+.topic-lastpost {width: 250px;}
 
 .forum-lastpost-infos,
 .topic-lastpost-infos {
     flex: 1
 }
 
-.topic-lastpost-infos {}
+.topic-lastpost-infos {    display: flex;
+    flex-direction: column;
+    gap: var(--2xsmall);
+    justify-content: center;
+    align-items: center
+                      }
 
 .forum-loc .forum-lastpost:not(:has(.forum-lastpost-avatar)) {
     display: none
@@ -4111,7 +4116,7 @@ season {
 position: relative;
     margin: -1rem 0 !important;
     width: 85px;
-    height: 100px;
+    height: 115px;
     clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)
 }
 
@@ -4121,6 +4126,14 @@ position: relative;
     display: flex;
     flex-direction: column
 }
+
+.topic-description:empty, .topic-nav:empty {display: none}
+
+.topic-description:empty {    text-align: right;
+    color: var(--darker-neutral);
+    font-weight: 300;
+    font-size: var(--small);
+    text-transform: lowercase}
 
 .topic-icon {
     height: 25px;

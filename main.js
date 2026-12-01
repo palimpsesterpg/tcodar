@@ -79,13 +79,11 @@ const ICONS = [{
   },
   {
     selector: 'a[href="#top"]',
-    icon: 'fi fi-ts-angle-up',
-    replace: true
+    icon: 'fi fi-ts-angle-up'
   },
   {
     selector: 'a[href="#bottom"]',
-    icon: 'fi fi-ts-angle-down',
-    replace: true
+    icon: 'fi fi-ts-angle-down'
   },
   {
     selector: 'img[src*="modernbb/arrow_right.png"]',

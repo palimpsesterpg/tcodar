@@ -4167,8 +4167,7 @@ season {
 
 .post_new .topic-icon {
     color: var(--light);
-    background: var(--group-color-200, var(--neutral));
-    border: 0.5px solid var(--group-color-200, var(--darker-neutral));
+    background: var(--group-color-200, var(--neutral))
 }
 
 .post_new .topic-icon::before {

@@ -1240,7 +1240,6 @@ a:hover {
     font-family: var(--display);
     padding-left: 0.5px;
     letter-spacing: 0.5px;
-    width: 200px;
     text-transform: lowercase
 }
 
@@ -1248,6 +1247,9 @@ a:hover {
 .topic-lastpost a {
     text-transform: uppercase
 }
+
+.forum-lastpost {width: 200px;}
+.topic-lastpost {width: 300px;}
 
 .forum-lastpost-infos,
 .topic-lastpost-infos {
@@ -4104,9 +4106,11 @@ season {
 }
 
 .topic-lastpost-avatar img {
-    height: 45px;
-    width: 45px;
-    border-radius: var(--small)
+position: relative;
+    margin: -1rem 0 !important;
+    width: 85px;
+    height: 100px;
+    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)
 }
 
 .topic-content {
@@ -4253,12 +4257,12 @@ season {
     width: var(--4xlarge);
     display: flex;
     gap: var(--4xsmall);
-    flex-direction: column;
+    width: 100%;
     justify-content: center
 }
 
 .topic-statistics div {
-    width: 100%;
+    flex: 1;
     color: var(--group-color, var(--darker-neutral));
     justify-content: space-between;
     background-color: var(--group-color-100);

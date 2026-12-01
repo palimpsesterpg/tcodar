@@ -1256,6 +1256,8 @@ a:hover {
     flex: 1
 }
 
+.topic-lastpost-infos {}
+
 .forum-loc .forum-lastpost:not(:has(.forum-lastpost-avatar)) {
     display: none
 }
@@ -4254,11 +4256,9 @@ position: relative;
 }
 
 .topic-statistics {
-    width: var(--4xlarge);
     display: flex;
-    gap: var(--4xsmall);
-    width: 100%;
-    justify-content: center
+    gap: var(--2xsmall);
+    width: 100%
 }
 
 .topic-statistics div {
@@ -4270,10 +4270,13 @@ position: relative;
     font-size: var(--medium)
 }
 
+.topic-content {    display: flex;
+    flex-direction: column;
+    gap: var(--2xsmall);}
+
 .topic-author {
     text-transform: uppercase;
-    font-family: var(--serif);
-    margin-top: var(--4xsmall)
+    font-family: var(--serif)
 }
 
 .topic-author::before {

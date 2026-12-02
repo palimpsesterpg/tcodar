@@ -1249,11 +1249,11 @@ a:hover {
 }
 
 .forum-lastpost {
-    width: 200px;
+    width: 200px
 }
 
 .topic-lastpost {
-    width: 250px;
+    width: 250px
 }
 
 .forum-lastpost-infos,
@@ -1949,7 +1949,7 @@ a:hover {
     transform: translateY(-50%) rotate(225deg);
     border-left: 0.5px solid;
     border-bottom: 0.5px solid;
-    right: -0.525rem;
+    right: -0.525rem
 }
 
 :is(.mini, .compact) .post-icons>a:hover>span::after,
@@ -4194,7 +4194,7 @@ season {
 
 .topic:hover .topictitle {
     padding-left: var(--large);
-    color: var(--group-color, var(--dark));
+    color: var(--group-color, var(--dark))
 }
 
 .topic:not(.folder_no_new):hover .topictitle {
@@ -4304,7 +4304,7 @@ season {
 .topic-content {
     display: flex;
     flex-direction: column;
-    gap: var(--2xsmall);
+    gap: var(--2xsmall)
 }
 
 .topic-author {
@@ -4830,7 +4830,7 @@ a.nav {
     justify-content: center;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0px;
+    font-size: 0px
 }
 
 .sceditor-container {
@@ -4863,7 +4863,7 @@ div.sceditor-toolbar {
     flex-wrap: wrap !important;
     align-items: center !important;
     gap: var(--large);
-    justify-content: center;
+    justify-content: center
 }
 
 div.sceditor-group {
@@ -4917,7 +4917,7 @@ div.sceditor-group {
 }
 
 .tags-panel {
-    display: none;
+    display: none
 }
 
 .tags-panel.open {
@@ -4927,7 +4927,7 @@ div.sceditor-group {
     height: 300px;
     padding: var(--large);
     background-color: var(--dark-light);
-    overflow: hidden;
+    overflow: hidden
 }
 
 .tags-panel div {
@@ -4938,7 +4938,7 @@ div.sceditor-group {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: start;
     overflow: auto;
-    scrollbar-width: none;
+    scrollbar-width: none
 }
 
 .tags-panel button {

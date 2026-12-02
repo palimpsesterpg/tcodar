@@ -4693,22 +4693,22 @@ span[data-field="face"] {
 }
 
 .page-title.h2 {
-    font-size: var(--4xlarge) !important;
-    margin-bottom: var(--large) !important
+font-size: var(--3xlarge) !important;
+    color: var(--co1) !important;
+    text-transform: uppercase !important;
 }
 
 .topic-header-path {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 75%;
     margin: 0 auto;
     gap: var(--large)
 }
 
 .topic-header-path sep {
     flex: 1;
-    background-color: var(--co2);
+    background-color: var(--co2-200);
     height: 0.5px
 }
 

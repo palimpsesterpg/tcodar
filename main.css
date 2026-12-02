@@ -4706,14 +4706,13 @@ font-size: var(--3xlarge) !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 75%;
     margin: 0 auto;
     gap: var(--large)
 }
 
 .topic-header-path sep {
     flex: 1;
-    background-color: var(--co2);
+    background-color: var(--co2-200);
     height: 0.5px
 }
 

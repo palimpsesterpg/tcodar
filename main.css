@@ -4114,10 +4114,6 @@ season {
     border: 0.5px solid var(--co3-200)
 }
 
-.topic-lastpost {
-    gap: var(--large)
-}
-
 .topic-lastpost-avatar img {
     position: relative;
     margin: -1rem 0 !important;

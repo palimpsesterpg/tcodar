@@ -4692,17 +4692,27 @@ span[data-field="face"] {
     gap: var(--large)
 }
 
+.topic-head-main {
+    margin: var(--large) auto;
+    gap: var(--2xlarge);
+    font-weight: 100;
+    display: flex;
+    font-size: var(--2xlarge);
+    align-items: center;
+    color: var(--darker-neutral)
+}
+
 .page-title.h2 {
-font-size: var(--3xlarge) !important;
     color: var(--co1) !important;
     text-transform: uppercase !important;
+    flex: 1
 }
 
 .topic-header-path {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
+    flex: 1;
     gap: var(--large)
 }
 
@@ -4717,6 +4727,7 @@ a.nav {
     padding: var(--4xsmall) var(--small);
     border-radius: var(--small);
     color: var(--light) !important;
+    font-size: var(--medium);
     background-color: var(--co2)
 }
 

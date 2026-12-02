@@ -2874,29 +2874,32 @@ a:hover {
 }
 
 #reception .tab {
-    cursor: pointer;
     background-color: var(--co1-100);
     color: var(--co1);
-    padding: var(--2xsmall) var(--4xsmall);
+    height: var(--xlarge);
+    width: var(--xlarge);
+    display: flex;
     font-family: var(--serif);
-    border-radius: var(--2xlarge)
+    border-radius: var(--2xlarge);
+    align-items: center;
+    justify-content: center
 }
 
 #reception .tab.active {
-    padding: var(--small) var(--4xsmall);
     background-color: var(--co1);
     color: var(--light)
 }
 
 #reception .tabsystem-tabs sep {
     flex: 1;
-    background: linear-gradient(var(--co1-100), var(--co1-200), var(--co1-100));
+    background: var(--gradientNeutralVertical);
     width: 0.5px
 }
 
 #reception.open .content-toggle {
     display: flex;
     gap: var(--large);
+    flex-wrap: wrap;
     width: 100%
 }
 
@@ -2905,7 +2908,7 @@ a:hover {
     align-items: center;
     gap: var(--large);
     flex-wrap: wrap;
-    width: 100%
+    flex: 1
 }
 
 #reception .seven {
@@ -2914,6 +2917,12 @@ a:hover {
     grid-template-columns: auto 0.5px auto 0.5px auto;
     grid-template-rows: auto 0.5px auto;
     gap: var(--large)
+}
+
+#reception sep {
+    width: 100%;
+    height: 0.5px;
+    background: var(--gradientNeutralHorizontal)
 }
 
 #reception .timeline,

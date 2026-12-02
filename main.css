@@ -1493,6 +1493,7 @@ a:hover {
     height: var(--2xlarge);
     border-radius: var(--small);
     background-color: var(--co3);
+    justify-content: center;
     color: var(--light)
 }
 

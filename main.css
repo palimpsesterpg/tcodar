@@ -4693,8 +4693,8 @@ span[data-field="face"] {
 }
 
 .topic-head-main {
-    margin: var(--large) auto;
-    gap: var(--2xlarge);
+    margin: 0 var(--large);
+    gap: var(--large);
     font-weight: 100;
     display: flex;
     font-size: var(--2xlarge);
@@ -4724,7 +4724,7 @@ span[data-field="face"] {
 
 a.nav {
     font-weight: 300;
-    padding: var(--4xsmall) var(--small);
+    padding: var(--4xsmall) var(--2xsmall);
     border-radius: var(--small);
     color: var(--light) !important;
     font-size: var(--medium);

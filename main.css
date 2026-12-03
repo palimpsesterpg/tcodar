@@ -1432,6 +1432,11 @@ a:hover {
     border-radius: var(--small)
 }
 
+.forums-divers .forum-lastpost:not(:has(.forum-lastpost-avatar)),
+.forums-divers:has(.forum-lastpost:not(:has(.forum-lastpost-avatar))) .forum-statistics {
+    display: none
+}
+
 .forum-loc .forum-content {
     width: 100%;
     flex-direction: column;

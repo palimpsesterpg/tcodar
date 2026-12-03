@@ -1436,6 +1436,14 @@ a:hover {
     display: none
 }
 
+.forum-divers:not(:has(.forum-lastpost-avatar, .forum-links)) .forum-title {
+    grid-area: 1 / 1 / 3 / 4
+}
+
+.forum-divers:has(:not(.forum-lastpost-avatar)) .forum-title {
+    grid-area: 1 / 1 / 2 / 4
+}
+
 .forum-loc .forum-content {
     width: 100%;
     flex-direction: column;

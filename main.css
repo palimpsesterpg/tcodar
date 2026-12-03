@@ -4300,14 +4300,12 @@ season {
 .topic:not(.folder_no_new) .topic-lastpost {
     width: 0px;
     order: -1 !important;
-    opacity: 0;
-    transition: opacity 2s
+    opacity: 0
 }
 
 .topic:not(.folder_no_new):hover .topic-lastpost {
-    width: 130px;
-    opacity: 1;
-    transition: opacity 2s
+    width: 150px;
+    opacity: 1
 }
 
 .topic-participate {

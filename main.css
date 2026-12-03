@@ -4299,13 +4299,14 @@ season {
 }
 
 .topic:not(.folder_no_new) .topic-lastpost {
-    width: 0px
+    width: 0px;
+    order: -1 !important;
+    font-size: 0px
 }
 
 .topic:not(.folder_no_new):hover .topic-lastpost {
-    display: flex;
-    order: -1 !important;
-    width: 200px
+    width: 200px;
+    font-size: var(--medium)
 }
 
 .topic-participate {

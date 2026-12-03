@@ -1431,8 +1431,8 @@ a:hover {
     border-radius: var(--small)
 }
 
-.forums-divers:has(:not(.forum-lastpost-avatar)) .forum-lastpost,
-.forums-divers:has(:not(.forum-lastpost-avatar)) .forum-statistics {
+.forum-divers:has(:not(.forum-lastpost-avatar)) .forum-lastpost,
+.forum-divers:has(:not(.forum-lastpost-avatar)) .forum-statistics {
     display: none
 }
 

@@ -1419,7 +1419,6 @@ a:hover {
 }
 
 .forum-divers .forum-lastpost {
-    width: 200px;
     display: flex;
     align-items: center;
     gap: var(--large);
@@ -1432,8 +1431,8 @@ a:hover {
     border-radius: var(--small)
 }
 
-.forums-divers .forum-lastpost:not(:has(.forum-lastpost-avatar)),
-.forums-divers:has(.forum-lastpost:not(:has(.forum-lastpost-avatar))) .forum-statistics {
+.forums-divers:not(:has(.forum-lastpost-avatar)) .forum-lastpost,
+.forums-divers:not(:has(.forum-lastpost-avatar)) .forum-statistics {
     display: none
 }
 

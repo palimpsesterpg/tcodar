@@ -4293,20 +4293,21 @@ season {
 .topic:not(.folder_no_new) .topic-participate,
 .topic:not(.folder_no_new) .topic-author,
 .topic:not(.folder_no_new) .topic-nav,
-.topic:not(.folder_no_new) .topic-lastpost-avatar,
-.topic:not(.folder_no_new) .topic-statistics {
+.topic:not(.folder_no_new) .topic-lastpost-avatar {
     display: none
 }
 
 .topic:not(.folder_no_new) .topic-lastpost {
     width: 0px;
     order: -1 !important;
-    font-size: 0px
+    opacity: 0;
+    transition: opacity 2s
 }
 
 .topic:not(.folder_no_new):hover .topic-lastpost {
-    width: 200px;
-    font-size: var(--medium)
+    width: 130px;
+    opacity: 1;
+    transition: opacity 2s
 }
 
 .topic-participate {

@@ -4109,15 +4109,8 @@ season {
     align-items: center;
     gap: var(--large);
     border: 0.5px solid var(--lighter-neutral);
-    justify-content: center
-}
-
-.topic.folder_no_new {
+    justify-content: center;
     height: 115px
-}
-
-.topic:not(.folder_no_new) {
-    height: 85px
 }
 
 .post_new {
@@ -4220,6 +4213,7 @@ season {
     text-transform: uppercase;
     text-align: right;
     height: auto;
+    font-size: var(--2xlarge);
     width: 100%
 }
 
@@ -4255,20 +4249,20 @@ season {
 }
 
 .topic:not(.folder_no_new) .topic-type {
-    height: 85px;
+    height: 115px;
+    font-size: var(--2xlarge);
     background-color: var(--light);
     display: flex;
     position: relative;
     margin: -1rem 0 !important;
-    width: calc(1445px / 23);
+    width: 85px;
     clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
     align-items: center;
     justify-content: center
 }
 
 .topic.topic:not(.folder_no_new) {
-    font-family: var(--icons-thin);
-    font-size: 1.25rem
+    font-family: var(--icons-thin)
 }
 
 .folder_locked .topic-type::before {

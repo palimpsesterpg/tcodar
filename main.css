@@ -4107,6 +4107,14 @@ season {
     justify-content: center
 }
 
+.topic.folder_no_new {
+    height: 115px
+}
+
+.topic:not(.folder_no_new) {
+    height: 85px
+}
+
 .post_new {
     border: 0.5px solid var(--group-color-200, var(--darker-neutral))
 }
@@ -4153,7 +4161,7 @@ season {
 }
 
 .topic-icon {
-    height: -webkit-fill-available;
+    height: 115px;
     margin: -1.031rem 0 -1.031rem -1.031rem;
     width: var(--2xlarge);
     font-size: var(--large);
@@ -4239,6 +4247,16 @@ season {
 .folder_sticky .topic-content,
 .folder_locked .topic-content {
     align-items: flex-end
+}
+
+.topic:not(.folder_no_new) .topic-type {
+    height: 85px;
+    background-color: var(--light);
+    display: flex;
+    position: relative;
+    margin: -1rem 0 !important;
+    width: calc(1445/23px);
+    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)
 }
 
 .folder_locked .topic-type::before {

@@ -4255,32 +4255,30 @@ season {
     display: flex;
     position: relative;
     margin: -1rem 0 !important;
-    width: calc(1445/23px);
-    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)
+    width: calc(1445px / 23);
+    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+    align-items: center;
+    justify-content: center
+}
+
+.topic.topic:not(.folder_no_new) {
+    font-family: var(--icons-thin);
+    font-size: 1.25rem
 }
 
 .folder_locked .topic-type::before {
-    font-family: var(--icons-thin);
+    content: "\ec4f";
     color: var(--co1)
 }
 
 .folder_global .topic-type::before {
-    font-family: var(--icons-thin);
-    color: var(--co2)
+    color: var(--co2);
+    content: "\e449"
 }
 
 .folder_announce .topic-type::before,
 .folder_sticky .topic-type::before {
-    font-family: var(--icons-thin);
     color: var(--co3)
-}
-
-.folder_locked .topic-type::before {
-    content: "\ec4f"
-}
-
-.folder_global .topic-type::before {
-    content: "\e449"
 }
 
 .folder_announce .topic-type::before {
@@ -4295,9 +4293,19 @@ season {
 .topic:not(.folder_no_new) .topic-participate,
 .topic:not(.folder_no_new) .topic-author,
 .topic:not(.folder_no_new) .topic-nav,
-.topic:not(.folder_no_new) .topic-lastpost,
+.topic:not(.folder_no_new) .topic-lastpost-avatar,
 .topic:not(.folder_no_new) .topic-statistics {
     display: none
+}
+
+.topic:not(.folder_no_new) .topic-lastpost {
+    width: 0px
+}
+
+.topic:not(.folder_no_new):hover .topic-lastpost {
+    display: flex;
+    order: -1 !important;
+    width: 200px
 }
 
 .topic-participate {

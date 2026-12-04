@@ -4571,6 +4571,14 @@ fieldset:has(.post-icon) {
     font-weight: 300
 }
 
+[name="jumpbox"] {
+    margin: 0 auto;
+    width: fit-content;
+    display: flex;
+    gap: var(--large);
+    align-items: center
+}
+
 .listings-table {
     border: 0.5px solid var(--lighter-neutral);
     padding: 0 !important;

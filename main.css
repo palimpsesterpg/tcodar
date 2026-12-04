@@ -4121,7 +4121,7 @@ season {
     gap: var(--large);
     border: 0.5px solid var(--lighter-neutral);
     justify-content: center;
-    height: 115px
+    height: 104.5px
 }
 
 .post_new {
@@ -4145,7 +4145,7 @@ season {
     position: relative;
     margin: -1rem 0 !important;
     width: 85px;
-    height: 115px;
+    height: 104.5px;
     clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)
 }
 
@@ -4186,7 +4186,7 @@ season {
 }
 
 .topic-status {
-    height: 115px;
+    height: 104.5px;
     margin: -1.031rem 0 -1.031rem -1.031rem;
     width: var(--2xlarge);
     font-size: var(--large);
@@ -4281,7 +4281,7 @@ season {
 }
 
 .topic:not(.folder_no_new) .topic-type {
-    height: 115px;
+    height: 104.5px;
     font-size: var(--2xlarge);
     background-color: var(--light);
     display: flex;

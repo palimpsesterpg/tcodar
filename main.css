@@ -4444,11 +4444,17 @@ fieldset {
     min-width: 0
 }
 
-.panel {    margin: 0;
+.panel {
+    margin: 0;
     padding: var(--large);
     border: 0;
     background-color: transparent;
-    min-width: 0}
+    min-width: 0
+}
+
+.panel+.panel {
+    padding-bottom: 0 !important
+}
 
 button,
 p,

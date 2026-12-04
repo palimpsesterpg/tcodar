@@ -2123,11 +2123,12 @@ a:hover {
 .post-profile .tab-content.active {
     display: flex;
     gap: var(--2xsmall);
-    flex-wrap: wrap;
     height: 100%;
     min-height: 0;
     scrollbar-width: none;
-    overflow: auto
+    overflow: auto;
+    flex-wrap: wrap;
+    align-content: flex-start
 }
 
 .post-profile .tab-content>div {

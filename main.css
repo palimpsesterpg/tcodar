@@ -4553,6 +4553,15 @@ dt required {
     gap: var(--large)
 }
 
+fieldset:has(.post-icon) {
+    display: flex;
+    justify-content: center;
+    gap: var(--large);
+    text-transform: uppercase;
+    font-size: var(--large);
+    font-weight: 300
+}
+
 .listings-table {
     border: 0.5px solid var(--lighter-neutral);
     padding: 0 !important;

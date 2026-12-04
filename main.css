@@ -2475,7 +2475,9 @@ a:hover {
     display: none
 }
 
-.pagination:empty {display: none}
+.pagination:empty {
+    display: none
+}
 
 .memberpanel {
     display: flex;
@@ -4161,7 +4163,7 @@ season {
 }
 
 .topic-description {
-display: flex;
+    display: flex;
     gap: var(--large);
     text-align: right;
     color: var(--darker-neutral);
@@ -4169,15 +4171,19 @@ display: flex;
     font-size: var(--small);
     text-transform: lowercase;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-end
 }
 
-.topic-description::after {    content: "\eb10";
-    font-family: var(--icons-solid) !important}
+.topic-description::after {
+    content: "\eb10";
+    font-family: var(--icons-thin) !important
+}
 
-.topic-icon:not(:empty)::after {    content: "\f164";
-                                 padding-left: var(--large);
-    font-family: var(--icons-solid) !important}
+.topic-icon:not(:empty)::after {
+    content: "\f164";
+    padding-left: var(--large);
+    font-family: var(--icons-thin) !important
+}
 
 .topic-status {
     height: 115px;

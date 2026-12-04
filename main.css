@@ -4182,8 +4182,8 @@ season {
 .topic:has(.topic-description:not(:empty)):not(:hover) .topictitle::before {
     content: "\f2e0";
     font-style: normal !important;
-    padding-right: var(--2xlarge);
-    font-size: var(--large);
+    padding-right: var(--large);
+    font-size: var(--small);
     font-family: var(--icons-thin) !important
 }
 

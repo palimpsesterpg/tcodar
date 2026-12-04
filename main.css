@@ -1166,11 +1166,11 @@ a:hover {
     align-self: flex-end
 }
 
-.forum-icon {
+.forum-status {
     position: absolute
 }
 
-.forum-icon::before {
+.forum-status::before {
     font-family: var(--icons-thin);
     content: "\e688";
     height: var(--xlarge);
@@ -1183,44 +1183,44 @@ a:hover {
     justify-content: center
 }
 
-.forum_new .forum-icon::before,
-.cat_new .forum-icon::before {
+.forum_new .forum-status::before,
+.cat_new .forum-status::before {
     background-color: var(--dark);
     color: var(--light)
 }
 
-.forum-admin:nth-of-type(odd) .forum-icon {
+.forum-admin:nth-of-type(odd) .forum-status {
     top: var(--large);
     right: var(--large)
 }
 
-.forum-admin:nth-of-type(even) .forum-icon {
+.forum-admin:nth-of-type(even) .forum-status {
     left: var(--large);
     bottom: var(--large)
 }
 
-.forum-off:nth-of-type(odd) .forum-icon {
+.forum-off:nth-of-type(odd) .forum-status {
     bottom: var(--large);
     right: var(--large)
 }
 
-.forum-off:nth-of-type(even) .forum-icon {
+.forum-off:nth-of-type(even) .forum-status {
     left: var(--large);
     top: var(--large)
 }
 
-.forum-loc:nth-of-type(odd) .forum-icon {
+.forum-loc:nth-of-type(odd) .forum-status {
     top: var(--large);
     left: var(--large)
 }
 
-.forum-loc:nth-of-type(even) .forum-icon {
+.forum-loc:nth-of-type(even) .forum-status {
     right: var(--large);
     bottom: var(--large)
 }
 
-.forum-divers .forum-icon,
-.forum-media .forum-icon {
+.forum-divers .forum-status,
+.forum-media .forum-status {
     position: relative
 }
 
@@ -1836,7 +1836,7 @@ a:hover {
     gap: var(--large)
 }
 
-.forum-archives .forum-icon,
+.forum-archives .forum-status,
 .forum-archives .forum-statistics,
 .forum-archives .forum-lastpost {
     display: none
@@ -4165,7 +4165,7 @@ season {
     text-transform: lowercase
 }
 
-.topic-icon {
+.topic-status {
     height: 115px;
     margin: -1.031rem 0 -1.031rem -1.031rem;
     width: var(--2xlarge);
@@ -4179,17 +4179,17 @@ season {
     color: var(--neutral)
 }
 
-.topic-icon::before {
+.topic-status::before {
     content: "\ed4f";
     font-family: var(--icons-solid) !important
 }
 
-.post_new .topic-icon {
+.post_new .topic-status {
     color: var(--group-color);
     border-color: var(--group-color-200, var(--neutral))
 }
 
-.post_new .topic-icon::before {
+.post_new .topic-status::before {
     content: "\ed61"
 }
 
@@ -4295,7 +4295,7 @@ season {
     content: "\e444"
 }
 
-.topic:not(.folder_no_new) .topic-icon,
+.topic:not(.folder_no_new) .topic-status,
 .topic:not(.folder_no_new) .topic-participate,
 .topic:not(.folder_no_new) .topic-author,
 .topic:not(.folder_no_new) .topic-nav,

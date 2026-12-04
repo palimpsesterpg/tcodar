@@ -577,6 +577,7 @@ function observeBody() {
       highlight();
       removeAdBlock();
       markProfileLinks();
+      flattenEditorToolbars();
     });
   }).observe(document.body, {
     childList: true,
@@ -812,6 +813,12 @@ function applyEditorIcons() {
       el.innerHTML = icon;
       el.style.background = 'none';
     });
+  });
+}
+
+function flattenEditorToolbars() {
+  qq('.sceditor-toolbar .sceditor-group').forEach(group => {
+    group.replaceWith(...group.children);
   });
 }
 
@@ -1833,6 +1840,7 @@ onReady(() => [
   replaceZodiacIcons,
   replaceTopicLabels,
   addTranslateButton,
+  flattenEditorToolbars,
   removeSpacers,
   initQuotes,
   initCodeBoxes,

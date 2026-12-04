@@ -4925,21 +4925,8 @@ div.sceditor-toolbar {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: var(--4xsmall);
+    gap: var(--2xsmall);
     justify-content: center
-}
-
-div.sceditor-group {
-    background: transparent !important;
-    background-clip: padding-box !important;
-    border-bottom: 0 !important;
-    border-radius: 0 !important;
-    display: flex !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    align-items: center !important;
-    gap: var(--4xsmall) !important;
-    justify-content: center !important
 }
 
 .sceditor-button {

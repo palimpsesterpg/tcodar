@@ -4226,14 +4226,16 @@ season {
 }
 
 .topic:hover .topictitle {
-    text-align:right;
+    text-align: right;
     padding-right: var(--2xlarge);
     padding-left: 0;
     color: var(--group-color, var(--dark))
 }
 
 .topic:not(.folder_no_new):hover .topictitle {
-    padding-right: var(--2xlarge)
+    text-align: left;
+    padding-right: 0;
+    padding-left: var(--2xlarge)
 }
 
 .topic:not(.folder_no_new) .topictitle {
@@ -4243,6 +4245,7 @@ season {
     text-align: right;
     height: auto;
     font-size: var(--2xlarge);
+    padding-right: var(--2xlarge);
     width: 100%
 }
 
@@ -4321,19 +4324,14 @@ season {
 .topic:not(.folder_no_new) .topic-participate,
 .topic:not(.folder_no_new) .topic-author,
 .topic:not(.folder_no_new) .topic-nav,
-.topic:not(.folder_no_new) .topic-lastpost-avatar {
+.topic:not(.folder_no_new) .topic-lastpost-avatar,
+.topic:not(.folder_no_new) .topic-lastpost {
     display: none
 }
 
-.topic:not(.folder_no_new) .topic-lastpost {
-    width: 0px;
-    order: -1 !important;
-    opacity: 0
-}
-
 .topic:not(.folder_no_new):hover .topic-lastpost {
-    width: 150px;
-    opacity: 1
+    width: 175px;
+    display: flex
 }
 
 .topic-participate {

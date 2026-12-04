@@ -4156,13 +4156,14 @@ season {
     flex-direction: column
 }
 
+.topic-description,
 .topic-description:empty,
 .topic-nav:empty,
 .topic-icon:empty {
     display: none
 }
 
-.topic-description {
+.topic:hover .topic-description {
     display: flex;
     gap: var(--large);
     text-align: right;
@@ -4174,7 +4175,7 @@ season {
     justify-content: flex-end
 }
 
-.topic-description::after {
+.topic:has(.topic-description:not(:empty)) .topictitle::before {
     content: "\eb10";
     font-family: var(--icons-thin) !important
 }

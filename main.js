@@ -642,7 +642,7 @@ function replaceZodiacIcons() {
 
 function replaceTopicLabels() {
   TOPIC_LABELS.forEach(([gif, label]) => {
-    qq(`topicinfo[style*="${gif}.gif"]`).forEach(el => {
+    qq(`.topic-icon[style*="${gif}.gif"]`).forEach(el => {
       el.removeAttribute('style');
       el.textContent = label;
     });

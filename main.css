@@ -4233,7 +4233,7 @@ season {
 }
 
 .topic:not(.folder_no_new):hover .topictitle {
-    padding-right: var(--large)
+    padding-right: var(--2xlarge)
 }
 
 .topic:not(.folder_no_new) .topictitle {

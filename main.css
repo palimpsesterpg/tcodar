@@ -4224,6 +4224,7 @@ season {
 .topictitle {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     font-family: var(--serif);
     text-transform: lowercase;
     font-size: 1.25rem;
@@ -4236,20 +4237,16 @@ season {
 }
 
 .topic:hover .topictitle {
-    text-align: center !important;
+    justify-content: center;
     font-weight: 700;
     padding: 0 !important
-}
-
-.topic.folder_no_new:hover .topictitle {
-    color: var(--group-color, var(--dark))
 }
 
 .topic:not(.folder_no_new) .topictitle {
     font-style: normal;
     padding-left: 0;
     text-transform: uppercase;
-    text-align: right;
+    justify-content: flex-end;
     height: auto;
     font-size: var(--2xlarge);
     padding-right: var(--2xlarge);
@@ -4257,8 +4254,10 @@ season {
 }
 
 .post_new .topictitle {
-    font-weight: 700;
-    padding-left: var(--small);
+    font-weight: 700
+}
+
+.topic.folder_no_new:hover .topictitle {
     color: var(--group-color, var(--dark))
 }
 
@@ -4300,7 +4299,7 @@ season {
     justify-content: center
 }
 
-.topic.topic:not(.folder_no_new) {
+.topic:not(.folder_no_new) .topic-type::before {
     font-family: var(--icons-thin)
 }
 

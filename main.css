@@ -4438,11 +4438,17 @@ textarea::placeholder {
 
 fieldset {
     margin: 0;
-    padding: var(--large);
+    padding: 0;
     border: 0;
-    background-color: var(--dark-light);
+    background-color: transparent;
     min-width: 0
 }
+
+.panel {    margin: 0;
+    padding: var(--large);
+    border: 0;
+    background-color: transparent;
+    min-width: 0}
 
 button,
 p,
@@ -4550,6 +4556,7 @@ dt required {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0 auto;
     gap: var(--large)
 }
 

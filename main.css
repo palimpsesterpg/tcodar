@@ -4546,14 +4546,11 @@ dt required {
 }
 
 .submit-buttons {
+    width: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: var(--large)
-}
-
-h2+.panel {
-    padding: var(--large)
 }
 
 .listings-table {

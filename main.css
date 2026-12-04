@@ -4189,7 +4189,7 @@ season {
 
 .topic-icon:not(:empty)::before {
     content: "\f164";
-    padding-left: var(--large);
+    padding-right: var(--large);
     font-family: var(--icons-thin) !important
 }
 

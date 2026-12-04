@@ -248,47 +248,47 @@
 .majorelle,
 .heliotrope {
     --group-color: var(--group-base);
-    --group-invert: oklch(from var(--group-base) l c calc(h + 180));
+    --group-second-color: oklch(from var(--group-base) l c calc(h + 10));
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, white);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, white);
     --group-color-300: color-mix(in srgb, var(--group-color) 60%, white);
     --group-color-400: color-mix(in srgb, var(--group-color) 80%, white);
 
-    --group-invert-100: color-mix(in srgb, var(--group-invert) 20%, white);
-    --group-invert-200: color-mix(in srgb, var(--group-invert) 40%, white);
-    --group-invert-300: color-mix(in srgb, var(--group-invert) 60%, white);
-    --group-invert-400: color-mix(in srgb, var(--group-invert) 80%, white);
+    --group-second-color-100: color-mix(in srgb, var(--group-second-color) 20%, white);
+    --group-second-color-200: color-mix(in srgb, var(--group-second-color) 40%, white);
+    --group-second-color-300: color-mix(in srgb, var(--group-second-color) 60%, white);
+    --group-second-color-400: color-mix(in srgb, var(--group-second-color) 80%, white);
 
     --group-color-600: color-mix(in srgb, var(--group-color) 80%, black);
     --group-color-700: color-mix(in srgb, var(--group-color) 60%, black);
     --group-color-800: color-mix(in srgb, var(--group-color) 40%, black);
     --group-color-900: color-mix(in srgb, var(--group-color) 20%, black);
 
-    --group-invert-600: color-mix(in srgb, var(--group-invert) 80%, black);
-    --group-invert-700: color-mix(in srgb, var(--group-invert) 60%, black);
-    --group-invert-800: color-mix(in srgb, var(--group-invert) 40%, black);
-    --group-invert-900: color-mix(in srgb, var(--group-invert) 20%, black);
+    --group-second-color-600: color-mix(in srgb, var(--group-second-color) 80%, black);
+    --group-second-color-700: color-mix(in srgb, var(--group-second-color) 60%, black);
+    --group-second-color-800: color-mix(in srgb, var(--group-second-color) 40%, black);
+    --group-second-color-900: color-mix(in srgb, var(--group-second-color) 20%, black);
 
     --group-color-op25: color-mix(in srgb, var(--group-color) 25%, transparent);
     --group-color-op50: color-mix(in srgb, var(--group-color) 50%, transparent);
     --group-color-op75: color-mix(in srgb, var(--group-color) 75%, transparent);
     --group-color-op90: color-mix(in srgb, var(--group-color) 90%, transparent);
 
-    --group-invert-op25: color-mix(in srgb, var(--group-invert) 25%, transparent);
-    --group-invert-op50: color-mix(in srgb, var(--group-invert) 50%, transparent);
-    --group-invert-op75: color-mix(in srgb, var(--group-invert) 75%, transparent);
-    --group-invert-op90: color-mix(in srgb, var(--group-invert) 90%, transparent);
+    --group-second-color-op25: color-mix(in srgb, var(--group-second-color) 25%, transparent);
+    --group-second-color-op50: color-mix(in srgb, var(--group-second-color) 50%, transparent);
+    --group-second-color-op75: color-mix(in srgb, var(--group-second-color) 75%, transparent);
+    --group-second-color-op90: color-mix(in srgb, var(--group-second-color) 90%, transparent);
 
     --gradientgc1: linear-gradient(to right, var(--group-color-400), var(--group-color-600), var(--group-color-400));
     --gradientgc2: linear-gradient(to right, var(--group-color-200), var(--group-color-400), var(--group-color-200));
     --gradientgc3: linear-gradient(transparent, var(--group-color));
     --gradientgc4: linear-gradient(to right, transparent, var(--group-color-100), transparent);
 
-    --gradientgi1: linear-gradient(to right, var(--group-invert-400), var(--group-invert-600), var(--group-invert-400));
-    --gradientgi2: linear-gradient(to right, var(--group-invert-200), var(--group-invert-400), var(--group-invert-200));
-    --gradientgi3: linear-gradient(transparent, var(--group-invert));
-    --gradientgi4: linear-gradient(to right, transparent, var(--group-invert-100), transparent)
+    --gradientgi1: linear-gradient(to right, var(--group-second-color-400), var(--group-second-color-600), var(--group-second-color-400));
+    --gradientgi2: linear-gradient(to right, var(--group-second-color-200), var(--group-second-color-400), var(--group-second-color-200));
+    --gradientgi3: linear-gradient(transparent, var(--group-second-color));
+    --gradientgi4: linear-gradient(to right, transparent, var(--group-second-color-100), transparent)
 }
 
 .family,
@@ -312,37 +312,37 @@
 
 [data-color-scheme="dark"] :is([class^="group-"], [class*=" group-"], .carmine, .bronze, .saffron, .emerald, .majorelle, .heliotrope) {
     --group-color: color-mix(in srgb, var(--group-base) 80%, white);
-    --group-invert: oklch(from var(--group-color) l c calc(h + 180));
+    --group-second-color: oklch(from var(--group-color) l c calc(h + 180));
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, black);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, black);
     --group-color-300: color-mix(in srgb, var(--group-color) 60%, black);
     --group-color-400: var(--group-base);
 
-    --group-invert-100: color-mix(in srgb, var(--group-invert) 20%, black);
-    --group-invert-200: color-mix(in srgb, var(--group-invert) 40%, black);
-    --group-invert-300: color-mix(in srgb, var(--group-invert) 60%, black);
-    --group-invert-400: var(--group-invert);
+    --group-second-color-100: color-mix(in srgb, var(--group-second-color) 20%, black);
+    --group-second-color-200: color-mix(in srgb, var(--group-second-color) 40%, black);
+    --group-second-color-300: color-mix(in srgb, var(--group-second-color) 60%, black);
+    --group-second-color-400: var(--group-second-color);
 
     --group-color-600: color-mix(in srgb, var(--group-color) 80%, white);
     --group-color-700: color-mix(in srgb, var(--group-color) 60%, white);
     --group-color-800: color-mix(in srgb, var(--group-color) 40%, white);
     --group-color-900: color-mix(in srgb, var(--group-color) 20%, white);
 
-    --group-invert-600: color-mix(in srgb, var(--group-invert) 80%, white);
-    --group-invert-700: color-mix(in srgb, var(--group-invert) 60%, white);
-    --group-invert-800: color-mix(in srgb, var(--group-invert) 40%, white);
-    --group-invert-900: color-mix(in srgb, var(--group-invert) 20%, white);
+    --group-second-color-600: color-mix(in srgb, var(--group-second-color) 80%, white);
+    --group-second-color-700: color-mix(in srgb, var(--group-second-color) 60%, white);
+    --group-second-color-800: color-mix(in srgb, var(--group-second-color) 40%, white);
+    --group-second-color-900: color-mix(in srgb, var(--group-second-color) 20%, white);
 
     --group-color-op25: color-mix(in srgb, var(--group-color) 75%, transparent);
     --group-color-op50: color-mix(in srgb, var(--group-color) 50%, transparent);
     --group-color-op75: color-mix(in srgb, var(--group-color) 25%, transparent);
     --group-color-op90: color-mix(in srgb, var(--group-color) 10%, transparent);
 
-    --group-invert-op25: color-mix(in srgb, var(--group-invert) 75%, transparent);
-    --group-invert-op50: color-mix(in srgb, var(--group-invert) 50%, transparent);
-    --group-invert-op75: color-mix(in srgb, var(--group-invert) 25%, transparent);
-    --group-invert-op90: color-mix(in srgb, var(--group-invert) 10%, transparent)
+    --group-second-color-op25: color-mix(in srgb, var(--group-second-color) 75%, transparent);
+    --group-second-color-op50: color-mix(in srgb, var(--group-second-color) 50%, transparent);
+    --group-second-color-op75: color-mix(in srgb, var(--group-second-color) 25%, transparent);
+    --group-second-color-op90: color-mix(in srgb, var(--group-second-color) 10%, transparent)
 }
 
 [data-color-scheme="dark"] :is(.family, .corporation, .fam-row) {
@@ -2667,7 +2667,7 @@ a:hover {
     display: flex;
     text-transform: lowercase;
     font-size: var(--2xlarge);
-    color: var(--group-invert-300);
+    color: var(--group-second-color-300);
     border-left: var(--2xsmall) solid var(--light);
     padding-left: var(--large);
     flex: 1;
@@ -2675,8 +2675,8 @@ a:hover {
 }
 
 .profile-body .tab.active {
-    color: var(--group-invert);
-    border-color: var(--group-invert-100)
+    color: var(--group-second-color);
+    border-color: var(--group-second-color-100)
 }
 
 .profile-pseudo {
@@ -2766,8 +2766,8 @@ a:hover {
     align-items: center;
     justify-content: center;
     background: var(--light);
-    border: var(--small) solid var(--group-invert-100);
-    outline: 0.5px solid var(--group-invert)
+    border: var(--small) solid var(--group-second-color-100);
+    outline: 0.5px solid var(--group-second-color)
 }
 
 .profile-second-avatar img {
@@ -5097,11 +5097,11 @@ div.sceditor-toolbar {
 .character-details,
 .player-details {
     align-items: center;
-    background-color: var(--group-invert-100);
+    background-color: var(--group-second-color-100);
     padding: var(--large) 0;
     display: flex;
     justify-content: center;
-    color: var(--group-invert);
+    color: var(--group-second-color);
     font-family: var(--display);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -5275,8 +5275,8 @@ div.sceditor-toolbar {
     font-family: var(--serif);
     font-size: var(--large);
     font-weight: 700;
-    text-shadow: 0.5px 0.5px var(--group-invert-100);
-    color: var(--group-invert)
+    text-shadow: 0.5px 0.5px var(--group-second-color-100);
+    color: var(--group-second-color)
 }
 
 .tab-content .field_uneditable {
@@ -5372,11 +5372,11 @@ div.sceditor-toolbar {
 
 #field_id19 .field_uneditable {
     padding: var(--large);
-    border: 0.5px solid var(--group-invert-100)
+    border: 0.5px solid var(--group-second-color-100)
 }
 
 .tab-content[data-tab="profile-character"]>div:nth-of-type(2) .profile-field-label {
-    border-right: var(--2xsmall) solid var(--group-invert-100);
+    border-right: var(--2xsmall) solid var(--group-second-color-100);
     padding-right: var(--large);
     margin: 0 var(--large);
     text-align: right
@@ -5391,7 +5391,7 @@ div.sceditor-toolbar {
 
 .tab-content[data-tab="profile-settings"]>div:nth-of-type(2) .profile-field-label::after {
     content: '';
-    border-bottom: 0.5px solid var(--group-invert-100);
+    border-bottom: 0.5px solid var(--group-second-color-100);
     flex: 1
 }
 

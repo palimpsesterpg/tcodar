@@ -4166,19 +4166,24 @@ season {
 .topic:hover .topic-description {
     display: flex;
     gap: var(--large);
-    text-align: right;
     color: var(--darker-neutral);
     font-weight: 300;
     font-size: var(--small);
     text-transform: lowercase;
     align-items: center;
-    justify-content: space-between
+    justify-content: flex-start
 }
 
-.topic:has(.topic-description:not(:empty)):not(:hover) .topictitle::before,
 .topic:hover .topic-description::before {
     content: "\eb10";
+    font-family: var(--icons-thin) !important
+}
+
+.topic:has(.topic-description:not(:empty)):not(:hover) .topictitle::before {
+    content: "\f2e0";
     font-style: normal !important;
+    padding-right: var(--2xlarge);
+    font-size: var(--large);
     font-family: var(--icons-thin) !important
 }
 
@@ -4217,6 +4222,8 @@ season {
 }
 
 .topictitle {
+    display: flex;
+    align-items: center;
     font-family: var(--serif);
     text-transform: lowercase;
     font-size: 1.25rem;
@@ -4229,8 +4236,9 @@ season {
 }
 
 .topic:hover .topictitle {
-    text-align: center;
-    padding: 0
+    text-align: center !important;
+    font-weight: 700;
+    padding: 0 !important
 }
 
 .topic.folder_no_new:hover .topictitle {

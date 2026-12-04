@@ -105,6 +105,11 @@ const ICONS = [{
     icon: 'fi fi-ts-sparkles',
     replace: true
   },
+    {
+    selector: 'img[src*="modernbb/icon_topic_newest.png"]',
+    icon: 'fi fi-ts-sparkles',
+    replace: true
+  },
   {
     selector: '.topic-participate img',
     icon: 'fi fi-ts-galaxy-star',

@@ -1253,7 +1253,7 @@ a:hover {
 }
 
 .topic-lastpost {
-    width: 250px
+    width: 275px
 }
 
 .forum-lastpost-infos,
@@ -2883,6 +2883,12 @@ a:hover {
     width: 100%
 }
 
+#reception .title-toggle {
+    text-transform: uppercase;
+    letter-spacing: var(--4xsmall);
+    padding-left: var(--4xsmall)
+}
+
 #reception .tabsystem-tabs {
     gap: var(--large);
     display: flex;
@@ -4357,9 +4363,9 @@ season {
 
 .topic-statistics div {
     flex: 1;
-    color: var(--group-color, var(--darker-neutral));
+    color: var(--lighter-dark);
     justify-content: space-between;
-    background-color: var(--group-color-100);
+    background-color: var(--darker-light);
     padding: var(--4xsmall);
     font-size: var(--medium)
 }
@@ -4385,15 +4391,15 @@ season {
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-    background-color: var(--group-color-100, var(--darker-light));
+    background-color: var(--darker-light);
     padding: 1px var(--4xsmall);
     font-size: var(--small);
     font-family: var(--display);
-    color: var(--group-color, var(--lighter-dark));
+    color: var(--lighter-dark);
 }
 
 .topic-nav a {
-    color: var(--group-color, var(--lighter-dark))
+    color: var(--lighter-dark)
 }
 
 .title-toggle {
@@ -4955,12 +4961,12 @@ div.sceditor-toolbar {
 
 .sceditor-button {
     background-clip: padding-box !important;
-    border-radius: 0 !important;
     float: none !important;
     display: flex !important;
-    height: var(--2xlarge) !important;
+    height: 1.75rem !important;
+    border-radius: var(--small) !important;
     padding: 0 !important;
-    width: var(--2xlarge) !important;
+    width: 1.75rem !important;
     align-items: center !important;
     justify-content: center !important;
     text-indent: 0 !important;

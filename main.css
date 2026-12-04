@@ -248,7 +248,7 @@
 .majorelle,
 .heliotrope {
     --group-color: var(--group-base);
-    --group-second-color: oklch(from var(--group-base) l c calc(h + 10));
+    --group-second-color: oklch(from var(--group-base) l c calc(h + 60));
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, white);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, white);

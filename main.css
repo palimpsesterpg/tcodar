@@ -2462,18 +2462,20 @@ a:hover {
     justify-content: space-between
 }
 
-.topic-actions .pagination {
+.pagination {
     font-size: 0
 }
 
-.topic-actions .pagination span {
+.pagination span {
     font-size: var(--medium);
     font-family: var(--display)
 }
 
-.topic-actions .pagination .pag-img {
+.pagination .pag-img {
     display: none
 }
+
+.pagination:empty {display: none}
 
 .memberpanel {
     display: flex;

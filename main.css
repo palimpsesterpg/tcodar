@@ -4383,16 +4383,17 @@ season {
 .topic-nav:not(:empty) {
     position: absolute;
     right: 0;
-    bottom: 0;
-    background-color: var(--group-color-100);
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--group-color-100, var(--darker-light));
     padding: 1px var(--4xsmall);
     font-size: var(--small);
     font-family: var(--display);
-    color: var(--group-color)
+    color: var(--group-color, var(--lighter-dark));
 }
 
 .topic-nav a {
-    color: var(--group-color)
+    color: var(--group-color, var(--lighter-dark))
 }
 
 .title-toggle {

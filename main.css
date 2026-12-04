@@ -2245,7 +2245,7 @@ a:hover {
 :is(.mini, .sms, .compact) .tabsystem,
 .post:not(.mini, .compact) #label_gif,
 .post:not(.sms) #label_icon,
-:is(#label_gif, #label_icon) .label,
+:is(#label_gif, #label_icon, #label_aes) .label,
 .post:not(.compact) .post-profile-details,
 .sms #label_celebrite,
 .sms #label_pseudo {

@@ -4172,11 +4172,13 @@ season {
     font-size: var(--small);
     text-transform: lowercase;
     align-items: center;
-    justify-content: flex-end
+    justify-content: space-between
 }
 
-.topic:has(.topic-description:not(:empty)) .topictitle::before {
+.topic:has(.topic-description:not(:empty)):not(:hover) .topictitle::before,
+.topic:hover .topic-description::before {
     content: "\eb10";
+    font-style: normal !important;
     font-family: var(--icons-thin) !important
 }
 
@@ -4227,16 +4229,12 @@ season {
 }
 
 .topic:hover .topictitle {
-    text-align: right;
-    padding-right: var(--2xlarge);
-    padding-left: 0;
-    color: var(--group-color, var(--dark))
+    text-align: center;
+    padding: 0
 }
 
-.topic:not(.folder_no_new):hover .topictitle {
-    text-align: left;
-    padding-right: 0;
-    padding-left: var(--large)
+.topic.folder_no_new:hover .topictitle {
+    color: var(--group-color, var(--dark))
 }
 
 .topic:not(.folder_no_new) .topictitle {

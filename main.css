@@ -2462,6 +2462,14 @@ a:hover {
     justify-content: space-between
 }
 
+.topiclist-actions {
+    display: flex;
+    padding: var(--large);
+    align-items: center;
+    flex-direction: column;
+    padding: var(--large)
+}
+
 .pagination {
     font-size: 0
 }

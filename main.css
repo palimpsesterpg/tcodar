@@ -5206,9 +5206,9 @@ div.sceditor-toolbar {
     min-height: 0;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: var(--2xsmall);
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: var(--large);
     justify-items: stretch;
     align-content: space-between
 }
@@ -5216,7 +5216,12 @@ div.sceditor-toolbar {
 .profile-moodboard .field_uneditable img {
     width: 100%;
     border-radius: var(--small);
+    filter: grayscale(1);
     aspect-ratio: 1
+}
+
+.profile-moodboard:hover .field_uneditable img {
+    filter: grayscale(0)
 }
 
 .tab-content.profile-fields {

@@ -4167,15 +4167,16 @@ display: flex;
     color: var(--darker-neutral);
     font-weight: 300;
     font-size: var(--small);
-    text-transform: lowercase
+    text-transform: lowercase;
+    align-items: center;
+    justify-content: flex-end;
 }
 
-.topic-description::before {    content: "\ed4f";
-                            padding-right: var(--large);
+.topic-description::after {    content: "\eb10";
     font-family: var(--icons-solid) !important}
 
-.topic-icon:not(:empty)::before {    content: "\ed4f";
-                                 padding-right: var(--large);
+.topic-icon:not(:empty)::after {    content: "\f164";
+                                 padding-left: var(--large);
     font-family: var(--icons-solid) !important}
 
 .topic-status {

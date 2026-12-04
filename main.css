@@ -2067,7 +2067,7 @@ a:hover {
     text-align: justify;
     -webkit-hyphens: auto;
     hyphens: auto;
-    line-height: 1.2;
+    line-height: 1.35;
     overflow-wrap: break-word
 }
 
@@ -2128,6 +2128,7 @@ a:hover {
     scrollbar-width: none;
     overflow: auto;
     flex-wrap: wrap;
+    line-height: 1.35;
     align-content: flex-start
 }
 

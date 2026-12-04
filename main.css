@@ -4925,7 +4925,7 @@ div.sceditor-toolbar {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: var(--large);
+    gap: var(--4xsmall);
     justify-content: center
 }
 
@@ -4938,7 +4938,7 @@ div.sceditor-group {
     margin: 0 !important;
     padding: 0 !important;
     align-items: center !important;
-    gap: var(--large) !important;
+    gap: var(--4xsmall) !important;
     justify-content: center !important
 }
 

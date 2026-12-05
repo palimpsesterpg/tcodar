@@ -583,6 +583,7 @@ function observeBody() {
       removeAdBlock();
       markProfileLinks();
       flattenEditorToolbars();
+      addWarningsInput();
     });
   }).observe(document.body, {
     childList: true,
@@ -825,6 +826,22 @@ function flattenEditorToolbars() {
   qq('.sceditor-toolbar .sceditor-group').forEach(group => {
     group.replaceWith(...group.children);
   });
+}
+
+function addWarningsInput() {
+  const toolbar = q('.sceditor-toolbar');
+  if (!toolbar || q('#warnings_input')) return;
+
+  const input = document.createElement('input');
+  input.className = 'inputbox warnings';
+  input.type = 'text';
+  input.id = 'warnings_input';
+  input.placeholder = 'avertissements de contenu';
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') e.preventDefault();
+  });
+
+  toolbar.after(input);
 }
 
 function initTabs() {
@@ -1846,6 +1863,7 @@ onReady(() => [
   replaceTopicLabels,
   addTranslateButton,
   flattenEditorToolbars,
+  addWarningsInput,
   removeSpacers,
   initQuotes,
   initCodeBoxes,

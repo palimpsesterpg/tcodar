@@ -3010,19 +3010,27 @@ a:hover {
 }
 
 #reception .intels>strong:first-of-type::before {
-    content: "1"
+    content: "1";
+    color: var(--co2-700);
+    font-size: var(--large)
 }
 
-#reception .intels>strong:first-of-type::before {
-    content: "3"
+#reception .intels>strong:last-of-type::before {
+    content: "3";
+    color: var(--co2-700);
+    font-size: var(--large)
 }
 
 #reception .intels>i:first-of-type::after {
-    content: "2"
+    content: "2";
+    color: var(--co3-700);
+    font-size: var(--large)
 }
 
-#reception .intels>i:first-of-type::after {
-    content: "4"
+#reception .intels>i:last-of-type::after {
+    content: "4";
+    color: var(--co3-700);
+    font-size: var(--large)
 }
 
 #reception .intels>i {
@@ -3033,6 +3041,7 @@ a:hover {
 
 #reception .intels>* {
     display: flex;
+    align-items: center;
     gap: var(--2xsmall)
 }
 

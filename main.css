@@ -2290,6 +2290,8 @@ a:hover {
 
 group-rank {
     text-align: center;
+    display: inline-block;
+    width: 100%;
     color: var(--group-color);
     font-family: var(--serif)
 }

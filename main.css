@@ -139,9 +139,9 @@
 [data-color-scheme="dark"] {
     color-scheme: dark;
 
-    --co1-base: #725794;
-    --co2-base: #6184d8;
-    --co3-base: #50c5b7;
+    --co1-base: #49545F;
+    --co2-base: #6A9B99;
+    --co3-base: #BB9278;
 
     --co1: color-mix(in srgb, var(--co1-base) 80%, white);
     --co2: color-mix(in srgb, var(--co2-base) 80%, white);

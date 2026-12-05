@@ -248,7 +248,7 @@
 .majorelle,
 .heliotrope {
     --group-color: var(--group-base);
-    --group-second-color: oklch(from var(--group-base) l c calc(h + 60));
+    --group-second-color: oklch(from var(--group-color) 0.65 0.15 h);
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, white);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, white);
@@ -312,7 +312,7 @@
 
 [data-color-scheme="dark"] :is([class^="group-"], [class*=" group-"], .carmine, .bronze, .saffron, .emerald, .majorelle, .heliotrope) {
     --group-color: color-mix(in srgb, var(--group-base) 80%, white);
-    --group-second-color: oklch(from var(--group-color) l c calc(h + 180));
+    --group-second-color: oklch(from var(--group-color) 0.65 0.15 h);
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, black);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, black);

@@ -2094,8 +2094,8 @@ a:hover {
     left: -0.5rem;
     content: "\e974";
     font-family: var(--icons-thin);
-    background-color: var(--darker-light);
-    color: var(--group-color, var(--co1));
+    background-color: var(--group-color-100, var(--darker-light));
+    color: var(--group-color, var(--dark));
     display: flex;
     align-items: center;
     font-size: var(--small);

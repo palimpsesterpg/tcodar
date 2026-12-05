@@ -3016,8 +3016,10 @@ a:hover {
 
 #reception .intels {
     display: flex;
-    width: 50%;
-    flex-direction: column
+    flex: 1 1 calc(100% / 2.1);
+    flex-direction: column;
+    text-align:justify;
+    gap: var(--2xsmall)
 }
 
 #reception .admins {
@@ -3032,8 +3034,8 @@ a:hover {
 }
 
 #reception .timeline {
-    width: 50%;
-    background-color: var(--light);
+    flex: 1 1 calc(100% / 2.1);
+    background-color: var(--dark-light);
     padding: var(--large);
     height: 200px
 }

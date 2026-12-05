@@ -4923,6 +4923,12 @@ a.nav,
     color: var(--light) !important;
 }
 
+#privmsgs-menu {
+    width: 75%;
+    margin: 0 auto;
+    margin-bottom: var(--large)
+}
+
 .topic-buttons {
     display: flex;
     align-items: center;

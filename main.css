@@ -1141,9 +1141,12 @@ a:hover {
     justify-content: center;
     font-style: italic;
     color: var(--dark-neutral);
-    font-size: var(--medium);
-    width: 90%;
-    font-weight: 300
+    font-size: var(--large);
+    width: 85%;
+    font-weight: 300;
+    letter-spacing: var(--4xsmall);
+    overflow: hidden;
+    height: 64.5px
 }
 
 #f1.forum::before {
@@ -1546,6 +1549,7 @@ a:hover {
 }
 
 .forum-admin {
+    justify-content: space-between;
     align-items: flex-start;
     border: 0 !important;
     gap: var(--2xlarge)

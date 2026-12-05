@@ -1144,7 +1144,7 @@ a:hover {
     font-size: var(--large);
     width: 90%;
     font-weight: 300;
-    letter-spacing: var(--4xsmall);
+    letter-spacing: 1px;
     overflow: hidden;
     height: 64.5px
 }

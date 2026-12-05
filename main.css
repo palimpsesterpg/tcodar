@@ -4909,7 +4909,7 @@ span[data-field="face"] {
 }
 
 a.nav,
-#privmsgs-menu a {
+#privmsgs-menu div {
     font-weight: 300;
     padding: var(--4xsmall) var(--2xsmall);
     border-radius: var(--small);
@@ -4917,6 +4917,10 @@ a.nav,
     font-size: var(--medium);
     text-transform: uppercase;
     background-color: var(--co2)
+}
+
+#privmsgs-menu a {
+    color: var(--light) !important;
 }
 
 .topic-buttons {

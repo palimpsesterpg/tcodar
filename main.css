@@ -550,11 +550,6 @@ img {
     visibility: visible
 }
 
-.panel {
-    margin: 0;
-    padding: 0
-}
-
 p {
     line-height: inherit;
     margin: 0
@@ -4540,6 +4535,14 @@ fieldset {
     padding-top: 0 !important
 }
 
+.panel.elegant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-transform: uppercase;
+    font-weight: 300
+}
+
 button,
 p,
 form {
@@ -4889,7 +4892,8 @@ span[data-field="face"] {
     flex: 1
 }
 
-.topic-header-path, #privmsgs-menu {
+.topic-header-path,
+#privmsgs-menu {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4897,13 +4901,15 @@ span[data-field="face"] {
     gap: var(--large)
 }
 
-.topic-header-path sep, #privmsgs-menu sep {
+.topic-header-path sep,
+#privmsgs-menu sep {
     flex: 1;
     background-color: var(--co2-200);
     height: 0.5px
 }
 
-a.nav, #privmsgs-menu div {
+a.nav,
+#privmsgs-menu div {
     font-weight: 300;
     padding: var(--4xsmall) var(--2xsmall);
     border-radius: var(--small);

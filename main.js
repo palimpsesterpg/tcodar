@@ -59,7 +59,7 @@ const TAB_PROFILE = {
   '.profile-moodboard': 'field_id11',
   '.post-header': 'label_celebrite, label_pseudo',
   '.post-profile': 'label_icon, label_gif',
-  '.tab-content[data-tab="post-profile-settings"]': 'label_presence, label_comptes, label_credits, label_habitudes, label_themes-abordes, label_rps',
+  '.tab-content[data-tab="post-profile-settings"]': 'label_presence, label_credits, label_comptes, label_habitudes, label_themes-abordes, label_rps',
   '.tab-content[data-tab="post-profile-aesthetic"]': 'label_aes'
 };
 

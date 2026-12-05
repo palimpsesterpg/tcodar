@@ -2335,10 +2335,6 @@ a:hover {
     text-align: center !important
 }
 
-#label_comptes img {
-    height: var(--medium)
-}
-
 .post-profile .tabsystem-tabs {
     display: flex;
     align-items: center;
@@ -5336,11 +5332,18 @@ div.sceditor-toolbar {
     gap: var(--large)
 }
 
+#label_comptes .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--4xsmall);
+}
+
 #field_id-20 .field_uneditable a,
 #label_comptes .content a {
     display: flex;
     align-items: center;
     justify-content: flex-start;
+    height: var(--2xlarge);
     gap: var(--large)
 }
 

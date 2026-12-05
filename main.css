@@ -33,16 +33,16 @@
     --icons-solid: "uicons-solid-straight";
     --icons-custom: "uicons-custom-tcodar";
 
-    --co1: #5F5449;
+    --co1: #7f7162;
     --co2: #9B6A6C;
     --co3: #78A1BB;
 
     --admin: #333333;
-    --test: #94576e;
+    --test: #843F6E;
     --carmine: #960018;
     --bronze: #cd5700;
     --saffron: #bf920d;
-    --emerald: #2c7e65;
+    --emerald: #3F846F;
     --majorelle: #6050dc;
     --heliotrope: #8e3fab;
 
@@ -139,9 +139,9 @@
 [data-color-scheme="dark"] {
     color-scheme: dark;
 
-    --co1-base: #49545F;
-    --co2-base: #6A9B99;
-    --co3-base: #BB9278;
+    --co1-base: #62707f;
+    --co2-base: #699b99;
+    --co3-base: #bb9177;
 
     --co1: color-mix(in srgb, var(--co1-base) 80%, white);
     --co2: color-mix(in srgb, var(--co2-base) 80%, white);
@@ -1491,7 +1491,9 @@ a:hover {
 
 .forum-description span:before {
     content: "\ea36";
-    font-family: var(--icons-thin)
+    font-family: var(--icons-thin);
+    font-size: var(--2xsmall);
+    color: var(--dark-neutral)
 }
 
 .forum-loc .forum-statistics {

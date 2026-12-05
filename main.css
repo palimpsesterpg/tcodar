@@ -2980,7 +2980,16 @@ a:hover {
 }
 
 #reception .context span {
+    display: block;
     text-align: justify
+}
+
+#reception .rules div,
+#reception .context span,
+#reception .timeline div {
+    height: 100%;
+    width: 100%;
+    overflow: auto
 }
 
 #reception .rules {
@@ -3004,47 +3013,6 @@ a:hover {
     font-weight: 300
 }
 
-#reception .intels>strong {
-    color: var(--co2);
-    font-family: var(--mono);
-}
-
-#reception .intels>strong:first-of-type::before {
-    content: "1";
-    color: var(--co2-700);
-    font-size: var(--large)
-}
-
-#reception .intels>strong:last-of-type::before {
-    content: "3";
-    color: var(--co2-700);
-    font-size: var(--large)
-}
-
-#reception .intels>i:first-of-type::after {
-    content: "2";
-    color: var(--co3-700);
-    font-size: var(--large)
-}
-
-#reception .intels>i:last-of-type::after {
-    content: "4";
-    color: var(--co3-700);
-    font-size: var(--large)
-}
-
-#reception .intels>i {
-    color: var(--co3);
-    font-family: var(--serif);
-    text-align: right
-}
-
-#reception .intels>* {
-    display: flex;
-    align-items: center;
-    gap: var(--2xsmall)
-}
-
 #reception .intels {
     display: flex;
     flex: 1 1 calc(100% / 2.1);
@@ -3054,18 +3022,55 @@ a:hover {
     border-image: var(--gradient23) 1;
     border-width: 0.5px;
     border-style: solid;
+    text-align: justify;
     justify-content: space-between
 }
 
-#reception .admins {
-    width: 100%;
+#reception .intels>* {
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
-    gap: var(--2xsmall);
-    margin: 0 auto;
-    padding: var(--2xsmall);
-    background-color: var(--co1-100)
+    gap: var(--2xsmall)
+}
+
+#reception .intels>i {
+    color: var(--co3);
+    font-family: var(--serif);
+}
+
+#reception .intels>strong {
+    color: var(--co2);
+    font-family: var(--mono);
+}
+
+#reception .intels>*::before,
+#reception .intels>*::after {
+    height: var(--xlarge);
+    font-family: var(--display);
+    display: flex;
+    align-items: center;
+    width: var(--xlarge);
+    border-radius: 100%;
+    font-size: var(--large)
+}
+
+#reception .intels>strong:first-of-type::before {
+    content: "1";
+    color: var(--co2-100)
+}
+
+#reception .intels>strong:last-of-type::before {
+    content: "3";
+    color: var(--co2-100)
+}
+
+#reception .intels>i:first-of-type::after {
+    content: "2";
+    color: var(--co3-100)
+}
+
+#reception .intels>i:last-of-type::after {
+    content: "4";
+    color: var(--co3-100)
 }
 
 #reception .timeline {
@@ -3079,18 +3084,6 @@ a:hover {
     display: flex;
     flex-direction: column;
     align-items: flex-start
-}
-
-#reception .timeline div,
-#reception .rules div,
-#reception .context span {
-    height: 100%;
-    width: 100%;
-    overflow: auto
-}
-
-#reception .context span {
-    display: block
 }
 
 #reception .timeline span {
@@ -3143,6 +3136,17 @@ a:hover {
 
 #reception .timeline .ipt intel {
     font-weight: 500
+}
+
+#reception .admins {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: var(--2xsmall);
+    margin: 0 auto;
+    padding: var(--2xsmall);
+    background-color: var(--co1-100)
 }
 
 .admin-modal,

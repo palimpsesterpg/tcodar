@@ -2267,7 +2267,7 @@ a:hover {
 }
 
 #label_famille li {
-    flex: 1 1 calc(100% / 2.1);
+    flex: 1;
     text-align: center;
     text-transform: uppercase;
     font-family: var(--display);
@@ -2280,6 +2280,10 @@ a:hover {
 #label_gif {
     flex: 1
 }
+
+.post-profile-rank {width: 100%;
+    padding-bottom: var(--2xsmall);
+    border-bottom: 0.5px solid var(--group-color-100);}
 
 group-rank {
     text-align: center;

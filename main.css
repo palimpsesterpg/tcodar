@@ -4333,7 +4333,7 @@ season {
     font-weight: 700
 }
 
-.folder_no_new:hover .topictitle,
+:is(.folder_no_new, .folder_pm):hover .topictitle,
 .folder_new .topictitle {
     color: var(--group-color, var(--dark));
     padding-left: var(--3xlarge)

@@ -3004,12 +3004,12 @@ a:hover {
     font-weight: 300
 }
 
-#reception .intels strong {
+#reception .intels > strong {
     color: var(--co2);
     font-family: var(--mono);
 }
 
-#reception .intels i {
+#reception .intels > i {
     color: var(--co3);
     font-family: var(--serif)
 }

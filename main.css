@@ -3015,7 +3015,7 @@ a:hover {
 
 #reception .intels {
     display: flex;
-    flex: 1 1 calc(100% / 2.1);
+    width: 60%;
     flex-direction: column;
     height: 182px;
     padding: var(--large);
@@ -3048,33 +3048,34 @@ a:hover {
     font-family: var(--display);
     display: flex;
     align-items: center;
-    width: var(--xlarge);
+    aspect-ratio: 1;
     border-radius: 100%;
+    justify-content: center;
     font-size: var(--large)
 }
 
 #reception .intels>strong:first-of-type::before {
     content: "1";
-    color: var(--co2-100)
+    background-color: var(--co2-100)
 }
 
 #reception .intels>strong:last-of-type::before {
     content: "3";
-    color: var(--co2-100)
+    background-color: var(--co2-100)
 }
 
 #reception .intels>i:first-of-type::after {
     content: "2";
-    color: var(--co3-100)
+    background-color: var(--co3-100)
 }
 
 #reception .intels>i:last-of-type::after {
     content: "4";
-    color: var(--co3-100)
+    background-color: var(--co3-100)
 }
 
 #reception .timeline {
-    flex: 1 1 calc(100% / 2.1);
+    width: calc(40% - var(--large));
     background-color: var(--dark-light);
     padding: var(--large);
     height: 182px

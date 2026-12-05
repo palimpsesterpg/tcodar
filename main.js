@@ -829,11 +829,10 @@ function flattenEditorToolbars() {
 }
 
 function addWarningsInput() {
-  const toolbar = q('.sceditor-toolbar');
+  const toolbar = q('#quick_reply .sceditor-toolbar');
   if (!toolbar || q('#warnings_input')) return;
 
   const input = document.createElement('input');
-  input.className = 'inputbox';
   input.type = 'text';
   input.id = 'warnings_input';
   input.placeholder = 'avertissements de contenu';

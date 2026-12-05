@@ -3004,22 +3004,48 @@ a:hover {
     font-weight: 300
 }
 
-#reception .intels > strong {
+#reception .intels>strong {
     color: var(--co2);
     font-family: var(--mono);
 }
 
-#reception .intels > i {
+#reception .intels>strong:first-of-type::before {
+    content: "1"
+}
+
+#reception .intels>strong:first-of-type::before {
+    content: "3"
+}
+
+#reception .intels>i:first-of-type::after {
+    content: "2"
+}
+
+#reception .intels>i:first-of-type::after {
+    content: "4"
+}
+
+#reception .intels>i {
     color: var(--co3);
-    font-family: var(--serif)
+    font-family: var(--serif);
+    text-align: right
+}
+
+#reception .intels>* {
+    display: flex;
+    gap: var(--2xsmall)
 }
 
 #reception .intels {
     display: flex;
     flex: 1 1 calc(100% / 2.1);
     flex-direction: column;
-    text-align:justify;
-    gap: var(--2xsmall)
+    height: 182px;
+    padding: var(--large);
+    border-image: var(--gradient23) 1;
+    border-width: 0.5px;
+    border-style: solid;
+    justify-content: space-between
 }
 
 #reception .admins {
@@ -3037,7 +3063,7 @@ a:hover {
     flex: 1 1 calc(100% / 2.1);
     background-color: var(--dark-light);
     padding: var(--large);
-    height: 200px
+    height: 182px
 }
 
 #reception .timeline div {

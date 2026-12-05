@@ -2281,6 +2281,12 @@ a:hover {
     flex: 1
 }
 
+group-rank {
+    text-align: center;
+    color: var(--group-color);
+    font-family: var(--serif)
+}
+
 #label_icon .content {
     height: var(--5xlarge);
     width: var(--5xlarge);

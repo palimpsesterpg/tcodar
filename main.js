@@ -84,6 +84,8 @@ const ICONS = [
   { selector: 'a.last-post-icon', icon: 'fi fi-ts-sparkles', replace: true },
   { selector: 'img[src*="modernbb/icon_topic_latest.png"]', icon: 'fi fi-ts-sparkles', replace: true },
   { selector: 'img[src*="modernbb/icon_topic_newest.png"]', icon: 'fi fi-ts-sparkles', replace: true },
+  { selector: 'img[src*="modernbb/topic_unread.png"]', icon: 'fi fi-ts-money-wings', replace: true },
+  { selector: 'img[src*="modernbb/topic_read.png"]', icon: 'fi fi-ts-money-bill-wave', replace: true },
   { selector: '.topic-participate img', icon: 'fi fi-ts-galaxy-star', replace: true },
   { selector: '#i_icon_profile, .i_icon_profile', icon: 'fi fi-ts-user', replace: true },
   { selector: '.memberlistmp img, .i_icon_pm, #i_icon_pm', icon: 'fi fi-ts-envelope', replace: true },

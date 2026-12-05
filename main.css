@@ -4909,12 +4909,13 @@ span[data-field="face"] {
 }
 
 a.nav,
-#privmsgs-menu div {
+#privmsgs-menu a {
     font-weight: 300;
     padding: var(--4xsmall) var(--2xsmall);
     border-radius: var(--small);
     color: var(--light) !important;
     font-size: var(--medium);
+    text-transform: uppercase;
     background-color: var(--co2)
 }
 

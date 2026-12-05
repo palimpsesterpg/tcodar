@@ -4889,7 +4889,7 @@ span[data-field="face"] {
     flex: 1
 }
 
-.topic-header-path {
+.topic-header-path, #privmsgs-menu {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4897,13 +4897,13 @@ span[data-field="face"] {
     gap: var(--large)
 }
 
-.topic-header-path sep {
+.topic-header-path sep, #privmsgs-menu sep {
     flex: 1;
     background-color: var(--co2-200);
     height: 0.5px
 }
 
-a.nav {
+a.nav, #privmsgs-menu div {
     font-weight: 300;
     padding: var(--4xsmall) var(--2xsmall);
     border-radius: var(--small);

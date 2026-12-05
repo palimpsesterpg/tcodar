@@ -4317,7 +4317,7 @@ season {
     font-weight: 500
 }
 
-.topic:not(.folder_no_new, .folder_new) .topictitle {
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topictitle {
     font-style: normal;
     padding-left: 0;
     text-transform: uppercase;
@@ -4339,7 +4339,7 @@ season {
     padding-left: var(--3xlarge)
 }
 
-.topic:not(.folder_no_new, .folder_new):hover .topictitle {
+.topic:not(.folder_no_new, .folder_new, .folder_pm):hover .topictitle {
     padding-right: var(--3xlarge)
 }
 
@@ -4356,7 +4356,7 @@ season {
     color: var(--co1) !important
 }
 
-:is(.folder_no_new, .folder_new) .topic-type,
+:is(.folder_no_new, .folder_new, .folder_pm) .topic-type,
 .topic-participate:empty {
     display: none
 }
@@ -4368,7 +4368,7 @@ season {
     align-items: flex-end
 }
 
-.topic:not(.folder_no_new, .folder_new) .topic-type {
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-type {
     height: 103.5px;
     font-size: var(--2xlarge);
     background-color: var(--light);
@@ -4381,7 +4381,7 @@ season {
     justify-content: center
 }
 
-.topic:not(.folder_no_new, .folder_new) .topic-type::before {
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-type::before {
     font-family: var(--icons-thin)
 }
 
@@ -4408,16 +4408,16 @@ season {
     content: "\e444"
 }
 
-.topic:not(.folder_no_new, .folder_new) .topic-status,
-.topic:not(.folder_no_new, .folder_new) .topic-participate,
-.topic:not(.folder_no_new, .folder_new) .topic-author,
-.topic:not(.folder_no_new, .folder_new) .topic-nav,
-.topic:not(.folder_no_new, .folder_new) .topic-lastpost-avatar,
-.topic:not(.folder_no_new, .folder_new) .topic-lastpost {
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-status,
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-participate,
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-author,
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-nav,
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-lastpost-avatar,
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-lastpost {
     display: none
 }
 
-.topic:not(.folder_no_new, .folder_new):hover .topic-lastpost {
+.topic:not(.folder_no_new, .folder_new, .folder_pm):hover .topic-lastpost {
     flex: 0 1 164.5px;
     order: -1 !important;
     display: flex;

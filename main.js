@@ -659,7 +659,7 @@ function replaceTopicLabels() {
 
 function replaceEmojis() {
   qq('img.emojione').forEach(img => img.replaceWith(img.alt));
-  qq('.sceditor-button-twemojifa').forEach(el => el.remove());
+  qq('.sceditor-button-twemojifa, .sceditor-button-source, .sceditor-button-removeformat, .sceditor-button-servimg, .sceditor-button-embed, .sceditor-button-youtube').forEach(el => el.remove());
 }
 
 function removeSpacers() {
@@ -1048,7 +1048,7 @@ function initGroupClasses() {
 
   const color = String(user.groupcolor ?? '').replace('#', '').toUpperCase();
   const groupClass = GROUP_COLORS[color] ?? 'group-test';
-  qq('.sceditor-toolbar, #notiffi_panel').forEach(el => el.classList.add(groupClass));
+  qq('.sceditor-container, #notiffi_panel').forEach(el => el.classList.add(groupClass));
 }
 
 function setFieldValue(el, field, value) {

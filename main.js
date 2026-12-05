@@ -833,7 +833,7 @@ function addWarningsInput() {
   if (!toolbar || q('#warnings_input')) return;
 
   const input = document.createElement('input');
-  input.className = 'inputbox warnings';
+  input.className = 'inputbox';
   input.type = 'text';
   input.id = 'warnings_input';
   input.placeholder = 'avertissements de contenu';

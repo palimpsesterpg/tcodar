@@ -2281,9 +2281,12 @@ a:hover {
     flex: 1
 }
 
-.post-profile-rank {width: 100%;
-    padding-bottom: var(--2xsmall);
-    border-bottom: 0.5px solid var(--group-color-100);}
+.post-profile-rank {
+    width: 100%;
+    padding-bottom: var(--large);
+    padding-top: var(--2xsmall);
+    border-bottom: 0.5px solid var(--group-color-100)
+}
 
 group-rank {
     text-align: center;

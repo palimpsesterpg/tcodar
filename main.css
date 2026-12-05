@@ -2252,11 +2252,29 @@ a:hover {
 :is(.mini, .sms, .compact) .tabsystem,
 .post:not(.mini, .compact) #label_gif,
 .post:not(.sms) #label_icon,
-:is(#label_gif, #label_icon, #label_aes) .label,
+:is(#label_gif, #label_icon, #label_aes, #label_famille) .label,
 .post:not(.compact) .post-profile-details,
 .sms #label_celebrite,
 .sms #label_pseudo {
     display: none
+}
+
+#label_famille .profile_field_list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: var(--2xsmall)
+}
+
+#label_famille li {
+    flex: 1 1 calc(100% / 2.1);
+    text-align: center;
+    text-transform: uppercase;
+    font-family: var(--display);
+    background-color: var(--group-color-100);
+    color: var(--group-color);
+    padding: var(--4xsmall);
+    display: block
 }
 
 #label_gif {

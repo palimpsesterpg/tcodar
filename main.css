@@ -1142,7 +1142,7 @@ a:hover {
     font-style: italic;
     color: var(--dark-neutral);
     font-size: var(--large);
-    width: 85%;
+    width: 90%;
     font-weight: 300;
     letter-spacing: var(--4xsmall);
     overflow: hidden;

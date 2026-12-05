@@ -5336,19 +5336,22 @@ div.sceditor-toolbar {
     gap: var(--large)
 }
 
-#field_id-20 .field_uneditable a {
+#field_id-20 .field_uneditable a,
+#label_comptes .content a {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: var(--large)
 }
 
-#field_id-20 .field_uneditable img {
+#field_id-20 .field_uneditable img,
+#label_comptes .content img {
     width: var(--2xlarge);
     aspect-ratio: 1
 }
 
-#field_id-20 .field_uneditable strong {
+#field_id-20 .field_uneditable strong,
+#label_comptes .content strong {
     font-weight: 300;
     text-transform: uppercase
 }

@@ -193,7 +193,7 @@ const GROUP_COLORS = {
   '960018': 'group-3',
   'CD5700': 'group-4',
   'BF920D': 'group-5',
-  '2C7E65': 'group-6',
+  '3F846F': 'group-6',
   '6050DC': 'group-7',
   '8E3FAB': 'group-8',
 };

@@ -3915,15 +3915,7 @@ season {
 .alert_close {
     background: transparent;
     border: 0 !important;
-    font-size: var(--large)
-}
-
-.notif_close {
-    opacity: 0
-}
-
-.notification:hover .notif_close {
-    opacity: 1
+    font-size: var(--medium)
 }
 
 .notification.unread .notif_close {

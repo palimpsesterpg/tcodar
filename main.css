@@ -2763,7 +2763,8 @@ group-rank {
 
 .profile-pseudo .prenom {
     font-size: var(--3xlarge);
-    letter-spacing: var(--2xsmall);
+    letter-spacing: var(--4xsmall);
+    padding-left: var(--4xsmall);
     text-transform: uppercase
 }
 
@@ -2859,13 +2860,18 @@ group-rank {
 .profile-presence {
     grid-area: 2 / 2 / 3 / 3;
     color: var(--light);
-    background-color: var(--group-color);
+    background-color: var(--group-color-300);
     border-radius: var(--small);
     padding-right: var(--2xlarge);
     letter-spacing: var(--2xsmall);
     padding-left: calc(var(--2xlarge) + var(--2xsmall));
     text-transform: uppercase;
-    font-weight: 300
+    font-weight: 300;
+    height: var(--xlarge);
+    text-shadow: 0.5px 0.5px var(--group-color);
+    display: flex;
+    align-items: center;
+    justify-content: center
 }
 
 .profile-contact i::before {
@@ -5188,7 +5194,6 @@ div.sceditor-toolbar {
     text-transform: uppercase;
     letter-spacing: 1px;
     font-size: var(--large);
-    gap: var(--large);
     flex-direction: row !important
 }
 

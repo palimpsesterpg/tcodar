@@ -1568,7 +1568,7 @@ function buildOverview(link, sourceHead) {
   profile.rel = 'noopener';
   profile.textContent = 'profil';
 
-  q('.profile-statistics', head)?.append(profile);
+  q('.profile-statistics', head)?.prepend(profile);
 
   q('.profile-details', head)?.append(
     ...OVERVIEW_FIELDS.map(([field, text, className = '']) => {

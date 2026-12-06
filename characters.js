@@ -14,11 +14,12 @@ const CHARACTERS = {
     status: 'célibataire',
     groupId: 2
   },
-  pippaJennings: {
+  philippaJennings: {
     id: '2',
     face: 'Jodie Comer',
-    pseudo: 'Pippa Jennings',
-    firstNames: 'Philippa, Pippa',
+    pseudo: 'Philippa Jennings',
+    nickname: 'Pippa',
+    firstNames: 'Philippa, Diane',
     lastNames: ['Jennings', 'de Vaucelles'],
     families: ['Durham', 'de Ferrières'],
     dateOfBirth: '07.02.1993',

@@ -3742,9 +3742,14 @@ season {
 }
 
 .notiffi_personal_links a {
-    color: var(--light);
+    color: var(--group-color);
     font-family: var(--display);
-    text-transform: lowercase
+    text-transform: lowercase;
+    display: flex;
+    background-color: var(--light);
+    padding: var(--4xsmall);
+    align-items: center;
+    justify-content: flex-start
 }
 
 .notiffi_personal_links .profile-field-label {

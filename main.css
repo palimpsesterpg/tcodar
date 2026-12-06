@@ -3079,28 +3079,28 @@ group-rank {
     display: flex;
     align-items: center;
     aspect-ratio: 1;
-    border-radius: 100%;
+    border-radius: var(--4xsmall);
     justify-content: center;
     font-size: var(--large)
 }
 
 #reception .intels>strong:first-of-type::before {
-    content: "1";
+    content: "⚀";
     background-color: var(--co2-100)
 }
 
 #reception .intels>strong:last-of-type::before {
-    content: "3";
+    content: "⚂";
     background-color: var(--co2-100)
 }
 
 #reception .intels>i:first-of-type::after {
-    content: "2";
+    content: "⚁";
     background-color: var(--co3-100)
 }
 
 #reception .intels>i:last-of-type::after {
-    content: "4";
+    content: "⚃";
     background-color: var(--co3-100)
 }
 

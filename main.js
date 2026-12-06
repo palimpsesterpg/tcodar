@@ -56,6 +56,7 @@ const TAB_PROFILE = {
   'player-details': 'field_id14, field_id12, field_id1',
   'profile-quote': 'field_id22',
   'profile-family': 'field_id24',
+  '#field_id-5': 'field_id-12',
   '.tab-content[data-tab="profile-extra"]': 'field_id19',
   '.tab-content[data-tab="profile-roleplay"]': 'field_id8, field_id9, field_id10, field_id23',
   '.profile-moodboard': 'field_id11',

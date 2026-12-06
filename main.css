@@ -3665,7 +3665,7 @@ season {
     border-radius: var(--large);
     border-image: var(--gradientgc1) 2;
     border-width: 0.5px;
-    padding: var(--small);
+    padding: var(--2xsmall);
     border-style: solid
 }
 
@@ -3674,6 +3674,7 @@ season {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    margin-right: var(--3xlarge);
     gap: var(--large)
 }
 
@@ -3728,7 +3729,7 @@ season {
     padding: var(--large);
     background-color: var(--dark-light);
     grid-area: 3 / 1 / 6 / 2;
-    justify-content: space-evenly
+    justify-content: flex-start
 }
 
 .notiffi_links a {
@@ -3738,7 +3739,7 @@ season {
 .notiffi_personal_links {
     grid-area: 1 / 1 / 3 / 2;
     padding: var(--large);
-    background-color: var(--group-color-300)
+    background-color: var(--group-color-100)
 }
 
 .notiffi_personal_links a {
@@ -3746,10 +3747,16 @@ season {
     font-family: var(--display);
     text-transform: lowercase;
     display: flex;
-    background-color: var(--light);
-    padding: var(--4xsmall);
+    background-color: var(--dark-light);
+    padding: var(--4xsmall) var(--2xsmall);
     align-items: center;
+    border: 0.5px solid;
     justify-content: flex-start
+}
+
+.notiffi_personal_links a {
+    background-color: var(--group-color);
+    color: var(--light)
 }
 
 .notiffi_personal_links .profile-field-label {
@@ -3938,8 +3945,8 @@ season {
     position: relative;
     display: grid;
     place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 3rem;
+    height: 3rem;
     color: var(--group-color, var(--co1));
     border-radius: 100%;
     cursor: pointer;
@@ -3958,8 +3965,8 @@ season {
 }
 
 .switcheroo__avatar img {
-    width: 3rem;
-    height: 3rem;
+    width: 2.5rem;
+    height: 2.5rem;
     object-position: center;
     border-radius: 100%;
     position: relative;
@@ -4020,33 +4027,40 @@ season {
     transform: translateX(50%)
 }
 
+.monomer-modal__content {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--3xlarge);
+    background-color: var(--co1-100)
+}
+
 .switcheroo__form {
+    display: flex;
+    gap: var(--large);
+    height: 100%;
+    width: 100%;
     padding: var(--2xlarge);
-    background: var(--co2-100)
+    background: var(--dark-light);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center
 }
 
 .switcheroo__form-row {
     display: flex;
+    gap: var(--large);
     flex-flow: column;
-    align-items: flex-start;
-    margin-bottom: var(--large)
-}
-
-.switcheroo__form-row:last-child {
-    margin-bottom: 0
+    align-items: flex-start
 }
 
 .switcheroo__form-label {
-    margin-bottom: var(--medium);
     font-size: var(--large);
     text-transform: uppercase;
     font-weight: 300;
-    color: var(--co2)
-}
-
-.switcheroo__form-input {
-    width: 100%;
-    background-color: var(--co2-100) !important
+    color: var(--co1)
 }
 
 .switcheroo__form-button {
@@ -4058,21 +4072,21 @@ season {
     text-transform: lowercase;
     font-size: var(--large);
     font-family: var(--serif);
-    font-weight: 700;
+    font-weight: 300;
     font-style: italic;
-    color: var(--co2);
+    color: var(--co1);
     cursor: pointer;
     background-color: transparent;
     align-self: center
 }
 
 .switcheroo__form-button:hover {
-    color: var(--co2-700)
+    font-weight: 700
 }
 
 .monomer-overlay {
     position: fixed;
-    z-index: 999;
+    z-index: 99999;
     top: 0;
     left: 0;
     opacity: 0;
@@ -4083,13 +4097,15 @@ season {
 
 .monomer-modal {
     position: fixed;
-    z-index: 999;
+    z-index: 99999;
+    height: 50%;
+    max-width: 100% !important;
     top: 50%;
     left: 50%;
     opacity: 0;
-    width: 100%;
+    width: 50%;
     -webkit-transform: translate(-100%, -100%);
-    transform: translate(-100%, -100%)
+    transform: translate(-50%, -50%)
 }
 
 .monomer-modal.monomer-open,
@@ -4098,7 +4114,8 @@ season {
 }
 
 .monomer-close {
-    font-size: var(--2xlarge);
+    font-size: var(--large);
+    font-weight: 100;
     display: flex;
     place-items: center;
     width: var(--large);
@@ -4110,16 +4127,16 @@ season {
     color: var(--light);
     border: 0;
     outline: none;
-    background: var(--co2);
+    background: var(--co1);
     border-radius: 100%;
     align-items: center;
     justify-content: center;
-    padding: 0 !important
+    padding: 0 !important;
 }
 
 .monomer-close:hover {
     background: var(--light);
-    color: var(--co2);
+    color: var(--co1);
     border: 0 !important
 }
 

@@ -2083,6 +2083,13 @@ a:hover {
     position: relative
 }
 
+.search .post-profile {
+    text-transform: uppercase;
+    font-weight: 300;
+    padding-right: var(--large);
+    border-right: 0.5px solid var(--lighter-neutral)
+}
+
 .post.online .post-profile::before {
     position: absolute;
     top: -0.5rem;

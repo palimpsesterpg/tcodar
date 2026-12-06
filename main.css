@@ -3973,8 +3973,8 @@ season {
 }
 
 .switcheroo__avatar img {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     object-position: center;
     border-radius: 100%;
     position: relative;
@@ -4012,10 +4012,16 @@ season {
     transform: scale(1)
 }
 
+.switcheroo__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
 .switcheroo__popper {
     background-color: var(--group-color, var(--co1));
     color: var(--light);
-    padding: var(--3xsmall);
+    padding: var(--2xsmall);
     position: absolute;
     width: max-content;
     font-size: var(--small);
@@ -4023,16 +4029,11 @@ season {
     opacity: 0;
     pointer-events: none;
     text-transform: uppercase;
-    font-weight: 300;
-    bottom: var(--large);
-    transform: translateX(50%);
-    right: 50%
+    font-weight: 300
 }
 
 .switcheroo .switcheroo__squircle:hover .switcheroo__popper {
-    opacity: 1;
-    -webkit-transform: translateX(50%);
-    transform: translateX(50%)
+    opacity: 1
 }
 
 .monomer-modal__content {

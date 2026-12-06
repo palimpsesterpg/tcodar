@@ -3059,12 +3059,12 @@ group-rank {
 
 #reception .intels>i {
     color: var(--co3);
-    font-family: var(--serif);
+    font-family: var(--serif)
 }
 
 #reception .intels>strong {
     color: var(--co2);
-    font-family: var(--mono);
+    font-family: var(--mono)
 }
 
 #reception .intels>*::before,
@@ -3197,7 +3197,7 @@ group-rank {
     width: 100%;
     aspect-ratio: 2;
     -webkit-filter: grayscale(0.5);
-    filter: grayscale(1);
+    filter: grayscale(1)
 }
 
 .admin-modal>.modal-content {
@@ -4465,7 +4465,7 @@ season {
     padding: 1px var(--4xsmall);
     font-size: var(--small);
     font-family: var(--display);
-    color: var(--lighter-dark);
+    color: var(--lighter-dark)
 }
 
 .topic-nav a {
@@ -4917,7 +4917,7 @@ a.nav,
 }
 
 #privmsgs-menu a {
-    color: var(--light) !important;
+    color: var(--light) !important
 }
 
 #privmsgs-menu {
@@ -5424,7 +5424,7 @@ div.sceditor-toolbar {
 #label_comptes .content {
     display: flex;
     flex-direction: column;
-    gap: var(--4xsmall);
+    gap: var(--4xsmall)
 }
 
 #field_id-20 .field_uneditable a,
@@ -5514,7 +5514,6 @@ div.sceditor-toolbar {
     display: flex !important
 }
 
-
 div.award {
     position: relative;
     display: inline-block;
@@ -5535,7 +5534,7 @@ div.award::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--group-color);
+    background-color: var(--light);
     -webkit-mask-image: var(--award-image);
     mask-image: var(--award-image);
     -webkit-mask-size: cover;
@@ -5557,7 +5556,7 @@ div.award::before {
     background-color: var(--light);
     text-align: center;
     padding: var(--2xsmall);
-    border: 0.5px solid var;
+    border: 0.5px solid;
     z-index: 6;
     opacity: 0;
     word-break: break-word;

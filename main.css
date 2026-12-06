@@ -2717,8 +2717,7 @@ group-rank {
     text-shadow: 1px 1px var(--group-color-100, var(--co1-100))
 }
 
-.profile-first-quote,
-.profile-second-quote {
+.profile-quote {
     width: 85%;
     font-size: var(--large);
     margin: var(--large) auto;
@@ -2727,25 +2726,21 @@ group-rank {
     color: var(--darker-neutral)
 }
 
-.profile-first-quote .profile-field-label,
-.profile-second-quote .profile-field-label {
+.profile-quote .profile-field-label,
+.profile-family .profile-field-label {
     display: none
 }
 
 .blank-quote,
-.profile-first-quote .empty,
-.profile-second-quote .empty {
+.profile-quote .empty {
     display: none
 }
 
-.profile-first-quote:has(.empty) .blank-quote,
-.profile-second-quote:has(.empty) .blank-quote {
+.profile-quote:has(.empty) .blank-quote {
     display: block
 }
 
-.profile-second-quote {
-    text-align: right
-}
+
 
 [id^="field_id"],
 [id^="label_"] {

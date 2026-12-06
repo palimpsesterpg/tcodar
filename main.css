@@ -3656,7 +3656,14 @@ season {
 
 .notiffi_notepad {
     grid-area: 4 / 4 / 6 / 4;
-    background-color: var(--group-color-100)
+    background-color: var(--group-color-100);
+    padding: var(--large)
+}
+
+.notepad {
+    height: 100%;
+    width: 100% !important;
+    background-color: transparent
 }
 
 .notiffi_head img {
@@ -4131,7 +4138,7 @@ season {
     border-radius: 100%;
     align-items: center;
     justify-content: center;
-    padding: 0 !important;
+    padding: 0 !important
 }
 
 .monomer-close:hover {

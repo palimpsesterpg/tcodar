@@ -3081,6 +3081,8 @@ group-rank {
     aspect-ratio: 1;
     border-radius: var(--4xsmall);
     justify-content: center;
+    font-style: normal !important;
+    font-weight: 300 !important;
     font-size: var(--large)
 }
 

@@ -51,12 +51,11 @@ const TAB_FIELDS = {
 const TAB_PROFILE = {
   'profile-details': 'field_id-6, field_id-13, field_id-8, field_id-9',
   'profile-second-avatar': 'field_id7',
-  'character-details': 'field_id2, field_id-5, field_id-2',
+  'character-details': 'field_id2, field_id-5, field_id-12, field_id-2',
   '.tab-content[data-tab="profile-settings"] > div:nth-of-type(2)': 'field_id-11, field_id-20, field_id18',
   'player-details': 'field_id14, field_id12, field_id1',
   'profile-quote': 'field_id22',
   'profile-family': 'field_id24',
-  '#field_id-5': 'field_id-12',
   '.tab-content[data-tab="profile-extra"]': 'field_id19',
   '.tab-content[data-tab="profile-roleplay"]': 'field_id8, field_id9, field_id10, field_id23',
   '.profile-moodboard': 'field_id11',

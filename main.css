@@ -3671,7 +3671,8 @@ season {
     height: 100%;
     width: 100% !important;
     border: 0px !important;
-    background-color: transparent
+    background: transparent;
+    color: var(--group-color) !important
 }
 
 .notiffi_head img {
@@ -4061,7 +4062,9 @@ season {
     display: flex;
     gap: var(--large);
     flex-flow: column;
-    align-items: flex-start
+    align-items: center;
+    width: 100%;
+    justify-content: center
 }
 
 .switcheroo__form-label {
@@ -4129,8 +4132,8 @@ season {
     width: var(--large);
     height: var(--large);
     position: absolute;
-    top: var(--large);
-    right: var(--large);
+    top: 1.25rem;
+    right: 1.25rem;
     cursor: pointer;
     color: var(--light);
     border: 0;
@@ -4526,7 +4529,7 @@ season {
 input,
 select,
 textarea {
-    background-color: var(--light);
+    background: var(--light) !important;
     border: 0.5px solid var(--lighter-neutral);
     border-radius: 0;
     font-family: var(--mono);

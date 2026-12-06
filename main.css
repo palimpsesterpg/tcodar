@@ -3663,6 +3663,7 @@ season {
 .notepad {
     height: 100%;
     width: 100% !important;
+    border: 0px !important;
     background-color: transparent
 }
 
@@ -3761,7 +3762,7 @@ season {
     justify-content: flex-start
 }
 
-.notiffi_personal_links a {
+.notiffi_personal_links a:hover {
     background-color: var(--group-color);
     color: var(--light)
 }

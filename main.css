@@ -871,6 +871,7 @@ a:hover {
 .profile,
 #reception,
 #hub,
+#activities,
 #textarea_content,
 .registration {
     padding: var(--large);

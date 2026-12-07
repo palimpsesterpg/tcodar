@@ -3664,14 +3664,15 @@ season {
 .notiffi_notepad {
     grid-area: 4 / 4 / 6 / 4;
     background-color: var(--group-color-100);
-    padding: var(--large)
+    padding: var(--2xsmall)
 }
 
 .notepad {
     height: 100%;
     width: 100% !important;
     border: 0px !important;
-    background: transparent;
+    background: var(--white-op50) !important;
+    padding: var(--2xsmall) !important;
     color: var(--group-color) !important
 }
 

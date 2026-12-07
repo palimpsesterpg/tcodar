@@ -5561,11 +5561,11 @@ div.award {
     display: inline-block;
     width: 40px;
     height: 40px;
-    border: 10px solid var(--group-color-100);
+    border: 10px solid var(--group-color-100, var(--light-neutral));
     border-radius: 50%;
     flex-shrink: 0;
     scroll-snap-align: center;
-    background-color: var(--group-color-100);
+    background-color: var(--group-color-100, var(--light-neutral));
     background-image: none
 }
 
@@ -5644,7 +5644,10 @@ div.award::before {
     align-items: center;
     gap: var(--large)}
 
-.activity-text {flex: 1}
+.activity-text {flex: 1;
+                   display: flex;
+    align-items: center;
+    gap: var(--4xsmall);}
 
 .activity-avatar {    height: var(--3xlarge);
     aspect-ratio: 1;

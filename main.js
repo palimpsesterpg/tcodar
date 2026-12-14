@@ -588,6 +588,22 @@ function formatFieldLabels() {
   });
 }
 
+function simplifyImageFields() {
+  qq('input[id$="_alternative"]').forEach(alternative => {
+    const dd = alternative.closest('dd');
+    if (!dd || dd.dataset.simplified) return;
+
+    dd.dataset.simplified = 'done';
+    alternative.type = 'hidden';
+
+    qq(':scope > br', dd).forEach(br => br.remove());
+
+    [...dd.childNodes]
+      .filter(node => node.nodeType === Node.TEXT_NODE && /Adresse de l.image|Texte alternatif/i.test(node.nodeValue))
+      .forEach(node => node.remove());
+  });
+}
+
 function initProfileLabels() {
   qq('.post .post-profile-field').forEach(field => {
     const label = q('.label', field);
@@ -1721,6 +1737,7 @@ onReady(() =>
     addQueendomTab,
     unwrapTabs,
     formatFieldLabels,
+    simplifyImageFields,
     trimForumLinks,
     moveAdminLinks,
     initProfileLabels,

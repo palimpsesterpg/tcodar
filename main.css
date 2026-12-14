@@ -5082,11 +5082,11 @@ a.nav,
     font-size: 0px
 }
 
-.postingbox {
+.postingbox,
+#parent_editor_simple {
     display: flex;
     gap: var(--large)
 }
-
 
 .sceditor-container {
     display: flex !important;

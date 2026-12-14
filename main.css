@@ -4533,7 +4533,7 @@ season {
 input,
 select,
 textarea {
-    background: var(--light) !important;
+    background: var(--dark-light) !important;
     border: 0.5px solid var(--lighter-neutral);
     border-radius: 0;
     font-family: var(--mono);

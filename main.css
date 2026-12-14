@@ -4653,6 +4653,7 @@ dl {
 dt {
     margin: 0;
     width: 15rem;
+    text-align: center;
     font-family: var(--mono);
     font-size: var(--large);
     color: var(--co1);
@@ -4678,11 +4679,12 @@ dd br {
 dt required {
     background-color: var(--co1-100);
     color: var(--co1);
-    width: var(--large);
-    height: var(--large);
+    width: var(--2xsmall);
+    height: var(--2xsmall);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-size: var(--small);
     font-weight: 100;
     border-radius: 100%
 }

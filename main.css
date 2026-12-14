@@ -4540,7 +4540,7 @@ textarea {
     font-weight: 300;
     padding: var(--4xsmall);
     width: auto !important;
-    flex: 1 1 100%;
+    flex: 1 1 0;
     color: inherit
 }
 
@@ -4666,6 +4666,7 @@ dd {
     align-items: center;
     flex-wrap: wrap;
     text-transform: uppercase;
+    gap: var(--2xsmall);
     font-weight: 300
 }
 
@@ -5209,12 +5210,27 @@ div.sceditor-toolbar {
     border-radius: var(--small)
 }
 
-.registration {
+.registration form {
     gap: var(--large)
+}
+
+.registration .panel {
+    padding: 0 !important
 }
 
 .registration-details {
     width: 100%
+}
+
+.registration-details:empty {
+    display: none
+}
+
+.registration-details::first-letter {
+    font-size: 200%;
+    font-weight: bold;
+    color: #8A2BE2;
+    display: inline
 }
 
 .profile #field_id17,

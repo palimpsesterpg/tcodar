@@ -4544,6 +4544,10 @@ textarea {
     color: inherit
 }
 
+input[type=radio] {
+    flex: 0 1 0
+}
+
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 textarea,
 button {
@@ -4677,7 +4681,8 @@ dd {
     flex-wrap: wrap;
     text-transform: uppercase;
     gap: var(--2xsmall);
-    font-weight: 300
+    font-weight: 300;
+    justify-content: center
 }
 
 dd br {

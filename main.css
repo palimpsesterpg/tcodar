@@ -4651,14 +4651,17 @@ dl {
 }
 
 dt {
+    display: flex;
     margin: 0;
-    width: 15rem;
-    text-align: center;
+    width: 17.5rem;
+    gap: var(--large);
     font-family: var(--mono);
     font-size: var(--large);
     color: var(--co1);
     font-weight: 700;
-    text-transform: uppercase
+    text-transform: uppercase;
+    align-items: center;
+    justify-content: center
 }
 
 dd {
@@ -5224,19 +5227,25 @@ div.sceditor-toolbar {
 }
 
 .registration-details {
-    width: 100%
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--large)
 }
 
 .registration-details:empty {
     display: none
 }
 
-.registration-details:not(:empty)::before {
+.registration-details:not(:empty)::before,
+.registration-details:not(:empty)::after {
     content: '!';
     background-color: var(--co1-100);
     color: var(--co1);
-    width: var(--large);
-    height: var(--large);
+    width: var(--2xsmall);
+    height: var(--2xsmall);
+    font-size: var(--small);
     display: inline-flex;
     align-items: center;
     justify-content: center;

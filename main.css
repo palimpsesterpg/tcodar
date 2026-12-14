@@ -26,7 +26,7 @@
     --mono: "Inconsolata", monospace;
     --serif: "Bodoni Moda", Georgia, serif;
     --display: "Bebas", sans-serif;
-    --spe: "Frista", serif;
+    --special: "Frista", serif;
     --cursive: "Cedarville Cursive", cursive;
 
     --icons-thin: "uicons-thin-straight";
@@ -674,7 +674,7 @@ a:hover {
     -webkit-text-stroke: 0.5px var(--light);
     -webkit-text-fill-color: transparent;
     font-size: var(--5xlarge);
-    font-family: var(--spe);
+    font-family: var(--special);
     color: transparent;
     display: flex;
     text-shadow: 0 0 5px var(--white-op75);
@@ -1462,7 +1462,7 @@ a:hover {
 }
 
 .forum-loc .forumtitle {
-    font-family: var(--spe)
+    font-family: var(--special)
 }
 
 .forum-description {
@@ -2233,7 +2233,7 @@ a:hover {
     display: flex;
     font-size: var(--2xlarge);
     height: var(--xlarge);
-    font-family: var(--spe);
+    font-family: var(--special);
     width: 100%;
     text-transform: uppercase;
     letter-spacing: var(--2xsmall);
@@ -2647,7 +2647,7 @@ group-rank {
 
 .member-pseudo {
     text-align: center;
-    font-family: var(--spe)
+    font-family: var(--special)
 }
 
 .member-pseudo .prenom {
@@ -2720,7 +2720,7 @@ group-rank {
 
 .profile-pseudo {
     grid-area: 1 / 2 / 2 / 3;
-    font-family: var(--spe);
+    font-family: var(--special);
     font-size: var(--4xlarge);
     color: var(--group-color, var(--co1));
     text-shadow: 1px 1px var(--group-color-100, var(--co1-100))
@@ -3544,7 +3544,7 @@ season {
 }
 
 #newest-user {
-    font-family: var(--spe);
+    font-family: var(--special);
     font-size: var(--2xlarge);
     text-align: center
 }
@@ -3699,7 +3699,7 @@ season {
 
 .notiffi_head_pseudo {
     font-size: var(--4xlarge);
-    font-family: var(--spe);
+    font-family: var(--special);
     color: var(--group-base)
 }
 
@@ -4215,7 +4215,7 @@ season {
     width: fit-content;
     border: 0 !important;
     background: transparent !important;
-    font-family: var(--spe);
+    font-family: var(--special);
     font-size: var(--2xlarge);
     text-transform: lowercase;
     margin: 0 auto
@@ -4893,7 +4893,7 @@ span[data-field="face"] {
 }
 
 .fam-row [data-field="name"] {
-    font-family: var(--spe);
+    font-family: var(--special);
     font-size: var(--large)
 }
 
@@ -5384,7 +5384,7 @@ div.sceditor-toolbar {
     display: flex;
     width: 100%;
     text-align: center;
-    font-family: var(--spe);
+    font-family: var(--special);
     font-size: var(--2xlarge);
     align-items: center;
     justify-content: center
@@ -5640,7 +5640,7 @@ div.award::before {
 .activity-title {
     text-transform: uppercase;
     font-size: var(--2xlarge);
-    font-family: var(--spe);
+    font-family: var(--special);
 }
 
 .activity-item {

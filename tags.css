@@ -45,7 +45,7 @@ h6,
     display: block;
     color: var(--dark) !important;
     margin: 0 !important;
-    font-family: var(--spe)
+    font-family: var(--special)
 }
 
 upp,
@@ -2534,7 +2534,7 @@ spe3,
 spen,
 sped,
 spegc {
-    font-family: var(--spe);
+    font-family: var(--special);
     font-weight: 100;
     font-size: var(--large);
     letter-spacing: 1px
@@ -2629,7 +2629,7 @@ majd::first-letter,
 majgc::first-letter {
     font-size: var(--large) !important;
     text-transform: lowercase !important;
-    font-family: var(--spe)
+    font-family: var(--special)
 }
 
 hr11,

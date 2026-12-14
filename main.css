@@ -4647,14 +4647,15 @@ dl {
     margin: 0;
     width: 100%;
     display: flex;
-    align-items: center;
-    gap: var(--large)
+    align-items: center
 }
 
 dt {
     margin: 0;
-    width: 250px;
+    width: 15rem;
     font-family: var(--mono);
+    font-size: var(--large);
+    color: var(--co1);
     font-weight: 700;
     text-transform: uppercase
 }
@@ -5230,7 +5231,15 @@ div.sceditor-toolbar {
 
 .registration-details:not(:empty)::before {
     content: '!';
-    color: var(--co1)
+    background-color: var(--co1-100);
+    color: var(--co1);
+    width: var(--large);
+    height: var(--large);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 100;
+    border-radius: 100%
 }
 
 .profile #field_id17,

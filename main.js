@@ -577,7 +577,7 @@ function unwrapTabs() {
 }
 
 function formatFieldLabels() {
-  qq('dt > label').forEach(label => {
+  qq('dt > dt').forEach(label => {
     if (q('required', label)) return;
 
     label.innerHTML = label.innerHTML

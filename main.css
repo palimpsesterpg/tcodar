@@ -4646,6 +4646,7 @@ button3 span,
 dl {
     margin: 0;
     width: 100%;
+    gap: var(--large);
     display: flex;
     align-items: center
 }
@@ -4653,15 +4654,19 @@ dl {
 dt {
     display: flex;
     margin: 0;
-    width: 17.5rem;
-    gap: var(--large);
+    width: 15rem;
+    gap: var(--2xsmall);
     font-family: var(--mono);
-    font-size: var(--large);
+    background-color: var(--co1-100);
     color: var(--co1);
+    border-radius: var(--small);
     font-weight: 700;
     text-transform: uppercase;
     align-items: center;
-    justify-content: center
+    justify-content: center;
+    padding: var(--2xsmall);
+    flex-wrap: wrap;
+    text-align: center
 }
 
 dd {
@@ -4680,14 +4685,13 @@ dd br {
 }
 
 dt required {
-    background-color: var(--co1-100);
-    color: var(--co1);
-    width: var(--2xsmall);
-    height: var(--2xsmall);
+    color: var(--light);
+    background-color: var(--co1);
+    width: var(--large);
+    height: var(--large);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--small);
     font-weight: 100;
     border-radius: 100%
 }
@@ -5230,7 +5234,7 @@ div.sceditor-toolbar {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     gap: var(--large)
 }
 
@@ -5243,9 +5247,9 @@ div.sceditor-toolbar {
     content: '!';
     background-color: var(--co1-100);
     color: var(--co1);
-    width: var(--2xsmall);
-    height: var(--2xsmall);
-    font-size: var(--small);
+    width: var(--small);
+    height: var(--small);
+    font-size: var(--xsmall);
     display: inline-flex;
     align-items: center;
     justify-content: center;

@@ -5211,7 +5211,9 @@ div.sceditor-toolbar {
 }
 
 .registration form {
-    gap: var(--large)
+    display: flex;
+    gap: var(--large);
+    flex-direction: column
 }
 
 .registration .panel {

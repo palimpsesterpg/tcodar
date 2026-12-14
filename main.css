@@ -5063,6 +5063,12 @@ a.nav,
     font-size: 0px
 }
 
+.postingbox {
+    display: flex;
+    gap: var(--large)
+}
+
+
 .sceditor-container {
     display: flex !important;
     background: var(--light) !important;

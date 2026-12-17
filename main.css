@@ -3512,13 +3512,15 @@ season {
     justify-content: center
 }
 
+#hub .data strong {
+    font-size: var(--xlarge);
+    color: var(--dark)
+}
+
 #hub .online {
     display: flex;
     flex-direction: column;
     grid-area: 2 / 1 / 4 / 2;
-    gap: var(--large);
-    height: auto;
-    width: 100%;
     justify-content: center;
     align-items: center
 }

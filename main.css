@@ -3425,14 +3425,15 @@ season {
 }
 
 #hub {
-    display: flex;
+    display: grid;
     position: relative;
     gap: var(--large);
-    flex-wrap: wrap;
+    grid-template-columns: 150px 1fr 150px 1fr;
+    grid-template-rows: var(--2xlarge) var(--3xlarge) 1fr var(--2xlarge);
     margin-top: var(--large)
 }
 
-#hub .one {
+#hub .list {
     flex: 1;
     background-color: var(--dark-light);
     border: 0.5px solid var(--lighter-neutral);
@@ -3452,18 +3453,18 @@ season {
     overflow: auto
 }
 
-#hub .one a {
+#hub .list a {
     text-transform: uppercase;
     font-family: var(--display);
     letter-spacing: 0.25px;
     padding-left: 0.25px
 }
 
-#hub .one a strong {
+#hub .list a strong {
     font-weight: 700
 }
 
-#hub .two {
+#hub .groups {
     width: 100%;
     height: auto;
     display: flex;
@@ -3471,7 +3472,7 @@ season {
     gap: var(--large)
 }
 
-#hub .two div {
+#hub .groups div {
     height: var(--3xlarge);
     height: var(--2xlarge);
     display: flex;
@@ -3494,15 +3495,25 @@ season {
     flex-direction: column
 }
 
-#hub .four {
+#hub .data {
     display: flex;
     gap: var(--large);
     height: auto;
     width: 100%
 }
 
-#hub .four div {
-    height: var(--3xlarge);
+#hub .online {
+    display: flex;
+    gap: var(--large);
+    height: auto;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-weight: 700;
+    width: 100%
+}
+
+#hub .online div {
+    height: var(--2xlarge);
     display: flex;
     padding: 0 var(--large);
     padding-left: calc(var(--large) + 2.5px);
@@ -3513,13 +3524,13 @@ season {
     background-color: var(--co1-100);
     font-family: var(--display);
     text-transform: lowercase;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 2.5px;
     border: 0.5px solid var(--co1);
     outline: 2.5px solid var(--white-op50)
 }
 
-#hub .four strong {
+#hub .online strong {
     font-weight: 900
 }
 

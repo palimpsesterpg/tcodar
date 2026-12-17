@@ -3428,7 +3428,7 @@ season {
     display: grid;
     position: relative;
     gap: var(--large);
-    grid-template-columns: 150px 1fr 150px 1fr;
+    grid-template-columns: 100px 1fr 150px 1.25fr;
     grid-template-rows: var(--2xlarge) var(--3xlarge) 1fr var(--2xlarge);
     margin-top: var(--large)
 }

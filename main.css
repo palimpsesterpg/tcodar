@@ -3747,6 +3747,7 @@ season {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    text-align: center;
     color: var(--group-color)
 }
 
@@ -3768,13 +3769,14 @@ season {
 }
 
 .notiffi_head_links a {
-    color: var(--group-color-300)
+    color: var(--group-color-400)
 }
 
 .notiffi_head_details {
     display: flex;
     flex-direction: column;
     gap: var(--large);
+    flex: 1;
     align-items: center
 }
 
@@ -3784,12 +3786,13 @@ season {
     color: var(--group-color);
     text-transform: lowercase;
     font-size: var(--xlarge);
+    font-weight: 700;
     font-family: var(--serif)
 }
 
 .notiffi_head_data span:after {
     font-size: var(--2xlarge);
-    color: var(--group-color-300)
+    color: var(--group-color-400)
 }
 
 .notiffi_head_msg:after {

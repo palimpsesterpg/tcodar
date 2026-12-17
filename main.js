@@ -1396,7 +1396,7 @@ function initBoardStats() {
   );
 
   const online = q('#total-users-online');
-  const hub = q('#hub .four');
+  const hub = q('#hub .data');
 
   if (online && hub) {
     const text = online.textContent.replace(/\d+\s*Invisible\s*,?\s*/g, '');

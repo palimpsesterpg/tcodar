@@ -1135,19 +1135,30 @@ function setCharacterKeys(selector, nameSelector) {
 }
 
 function splitPseudonyme(root = document) {
-  qq('.member-pseudo, .profile-pseudo, #newest-user .usr_grp_clr', root).forEach(el => {
-    if (q('.prenom', el)) return;
+  qq('.member-pseudo, .profile-pseudo, #newest-user .usr_grp_clr', root)
+    .forEach(el => {
+      if (q('.prenom', el)) return;
 
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const walker = document.createTreeWalker(
+        el,
+        NodeFilter.SHOW_TEXT
+      );
 
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const [, first, rest] = node.textContent.match(NAME_PATTERN) ?? [];
-      if (!first) continue;
+      for (let node; (node = walker.nextNode());) {
+        const match = node.textContent.match(NAME_PATTERN);
+        if (!match) continue;
 
-      node.replaceWith(createSpan('prenom', first), createSpan('nom', rest.trim()));
-      return;
-    }
-  });
+        const [, first, rest] = match;
+
+        if (!first || !rest) continue;
+
+        const prenom = createSpan('prenom', first);
+        const nom = createSpan('nom', rest.trim());
+
+        node.replaceWith(prenom, document.createTextNode(' '), nom);
+        break;
+      }
+    });
 }
 
 function prefixPseudos() {

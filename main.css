@@ -3744,7 +3744,18 @@ season {
 .notiffi_head_pseudo {
     font-size: var(--4xlarge);
     font-family: var(--special);
-    color: var(--group-base)
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--group-color)
+}
+
+.notiffi_head_pseudo .prenom {
+    text-transform: capitalize
+}
+
+.notiffi_head_pseudo .nom {
+    text-transform: uppercase
 }
 
 .notiffi_head_links {

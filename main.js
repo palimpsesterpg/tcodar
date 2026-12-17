@@ -1149,13 +1149,20 @@ function splitPseudonyme(root = document) {
         if (!match) continue;
 
         const [, first, rest] = match;
-
         if (!first || !rest) continue;
 
-        const prenom = createSpan('prenom', first);
-        const nom = createSpan('nom', rest.trim());
+        const prenom = document.createElement('span');
+        prenom.className = 'prenom';
+        prenom.textContent = first;
 
-        node.replaceWith(prenom, document.createTextNode(' '), nom);
+        const nom = document.createElement('span');
+        nom.className = 'nom';
+        nom.textContent = rest.trim();
+
+        const fragment = document.createDocumentFragment();
+        fragment.append(prenom, document.createTextNode(' '), nom);
+
+        node.replaceWith(fragment);
         break;
       }
     });

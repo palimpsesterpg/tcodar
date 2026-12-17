@@ -3483,7 +3483,7 @@ season {
 }
 
 #hub .groups div {
-    height: var(--3xlarge);
+    gap: var(--large);
     height: var(--2xlarge);
     display: flex;
     background-color: var(--group-color-100);
@@ -3497,6 +3497,11 @@ season {
     font-style: italic;
     align-items: center;
     justify-content: center
+}
+
+.nb-users-badge {
+    font-style: normal !important;
+    opacity: 0.8
 }
 
 #hub .data {

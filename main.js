@@ -1135,7 +1135,7 @@ function setCharacterKeys(selector, nameSelector) {
 }
 
 function splitPseudonyme(root = document) {
-  qq('.member-pseudo, .profile-pseudo, #newest-user .usr_grp_clr', root)
+  qq('.member-pseudo, .profile-pseudo, #newest-user .usr_grp_clr, .notiffi_head_pseudo', root)
     .forEach(el => {
       if (q('.prenom', el)) return;
 

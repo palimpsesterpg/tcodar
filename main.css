@@ -3483,7 +3483,7 @@ season {
 }
 
 #hub .groups div {
-    gap: var(--large);
+    gap: var(--2xsmall);
     height: var(--2xlarge);
     display: flex;
     background-color: var(--group-color-100);
@@ -3501,7 +3501,7 @@ season {
 
 .group-nb-users {
     font-style: normal !important;
-    opacity: 0.8
+    opacity: 0.75
 }
 
 #hub .data {

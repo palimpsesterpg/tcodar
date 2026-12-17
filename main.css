@@ -5333,6 +5333,25 @@ div.sceditor-toolbar {
     display: none
 }
 
+#field_id24 .profile_field_list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: space-evenly
+}
+
+#field_id24 .profile_field_list li {
+    font-size: var(--2xlarge);
+    color: var(--group-color);
+    text-transform: uppercase;
+    font-family: var(--serif)
+}
+
+#field_id24 .profile_field_list li::marker {
+    display: none
+}
+
 .profile-details .profile-field-label,
 .profile-second-avatar .profile-field-label,
 .profile-moodboard .profile-field-label,

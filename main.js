@@ -1384,8 +1384,11 @@ function initBoardStats() {
   q('#logged-in-user-list div br')?.remove();
 
   editHtml('#logged-in-user-list', [/Utilisateurs enregistrés\s*:\s*/i, '']);
-  editHtml('#total-posts', [/^Nos membres ont posté un total de\s*/i, '']);
-  editHtml('#total-posts', [/^messages\s*/i, ' contrats']);
+  editHtml(
+    '#total-posts',
+    [/^Nos membres ont posté un total de\s*/i, ''],
+    [/\s*messages/i, ' contrats']
+  );
   editHtml('#l-connected-members div', [/Membres connectés au cours des 192 dernières heures\s*:\s*/i, '']);
   editHtml('#newest-user', [/^L'utilisateur enregistré le plus récent est\s*/i, '']);
   editHtml(

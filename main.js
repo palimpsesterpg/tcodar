@@ -1412,7 +1412,7 @@ function initBoardStats() {
   editHtml(
     '#total-users',
     [/Nous avons\s*/i, ''],
-    [/\s*membres enregistrés/i, ' millionnaires et milliardaires'],
+    [/\s*membres enregistrés/i, ' millionnaires et milliardaires,'],
     [/:\s*$/, '']
   );
 

@@ -3513,7 +3513,7 @@ season {
 }
 
 #hub .data strong {
-    font-size: 1.25;
+    font-size: 1.25rem;
     font-weight: 900;
     color: var(--dark)
 }

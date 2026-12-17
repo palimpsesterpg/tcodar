@@ -1144,7 +1144,7 @@ function splitPseudonyme(root = document) {
       const [, first, rest] = node.textContent.match(NAME_PATTERN) ?? [];
       if (!first) continue;
 
-      node.replaceWith(createDiv('prenom', first), createDiv('nom', rest.trim()));
+      node.replaceWith(createSpan('prenom', first), createSpan('nom', rest.trim()));
       return;
     }
   });

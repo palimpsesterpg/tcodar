@@ -3507,6 +3507,7 @@ season {
     width: 100%;
     display: flex;
     font-size: var(--large);
+    gap: var(--4xsmall);
     align-items: center;
     justify-content: center
 }

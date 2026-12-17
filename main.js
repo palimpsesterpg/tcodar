@@ -1405,7 +1405,7 @@ function initBoardStats() {
   editHtml(
     '#total-posts',
     [/^Nos membres ont posté un total de\s*/i, ''],
-    [/\s*messages/i, ' marchés']
+    [/\s*messages/i, ' pactes sanglants']
   );
   editHtml('#l-connected-members div', [/Membres connectés au cours des 192 dernières heures\s*:\s*/i, '']);
   editHtml('#newest-user', [/^L'utilisateur enregistré le plus récent est\s*/i, '']);

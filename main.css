@@ -3549,12 +3549,7 @@ season {
 }
 
 #newest-user-avatar {
-    font-family: var(--special);
-    font-size: var(--3xlarge);
-    grid-area: 2 / 2 / 3 / 4;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start
+    grid-area: 3 / 3 / 4 / 4
 }
 
 #newest-user-avatar img {
@@ -3574,9 +3569,19 @@ season {
 
 #newest-user {
     font-family: var(--special);
-    font-size: var(--2xlarge);
+    font-size: var(--3xlarge);
     grid-area: 2 / 2 / 3 / 4;
-    text-align: center
+    display: flex;
+    align-items: center;
+    justify-content: flex-start
+}
+
+#newest-user .prenom {
+    text-transform: capitalize
+}
+
+#newest-user .nom {
+    text-transform: uppercase
 }
 
 #newest-user *::before {

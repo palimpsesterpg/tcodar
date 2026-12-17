@@ -3517,6 +3517,12 @@ season {
     color: var(--dark)
 }
 
+#hub .data>span {
+    display: flex;
+    align-items: center;
+    gap: var(--4xsmall)
+}
+
 #hub .online {
     display: flex;
     flex-direction: column;

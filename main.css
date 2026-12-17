@@ -3499,7 +3499,7 @@ season {
     justify-content: center
 }
 
-.nb-users-badge {
+.group-nb-users {
     font-style: normal !important;
     opacity: 0.8
 }

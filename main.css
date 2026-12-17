@@ -3473,15 +3473,17 @@ season {
 
 #hub .two div {
     height: var(--3xlarge);
+    height: var(--2xlarge);
     display: flex;
     background-color: var(--group-color-100);
     color: var(--group-color);
-    border: 0.5px solid var(--group-color);
+    border-radius: var(--2xlarge);
+    font-size: var(--large);
+    text-shadow: 0.5px 0.5px var(--light);
     flex: 1;
     text-align: center;
     font-family: var(--serif);
     font-style: italic;
-    outline: 2.5px solid var(--white-op50);
     align-items: center;
     justify-content: center
 }
@@ -4557,8 +4559,12 @@ button {
 
 input::placeholder,
 textarea::placeholder {
-    color: var(--neutral);
+    color: var(--dark-neutral);
     opacity: 1
+}
+
+#warnings_input {
+    flex: 1 1 100%
 }
 
 fieldset {
@@ -5694,7 +5700,7 @@ div.award::before {
 .activity-title {
     text-transform: uppercase;
     font-size: var(--2xlarge);
-    font-family: var(--special);
+    font-family: var(--special)
 }
 
 .activity-item {
@@ -5709,7 +5715,7 @@ div.award::before {
     flex: 1;
     display: flex;
     align-items: center;
-    gap: var(--4xsmall);
+    gap: var(--4xsmall)
 }
 
 .activity-avatar {

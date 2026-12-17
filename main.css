@@ -3440,11 +3440,11 @@ season {
     padding: var(--large)
 }
 
-.list#logged {
+.logged {
     grid-area: 3 / 2 / 4 / 3
 }
 
-.list#l-connected {
+.l-connected {
     grid-area: 2 / 4 / 4 / 5
 }
 
@@ -3526,7 +3526,6 @@ season {
 #hub .online div {
     height: 100%;
     display: flex;
-    padding-left: var(--4xsmall);
     align-items: center;
     width: 100%;
     justify-content: center;
@@ -3534,8 +3533,7 @@ season {
     font-family: var(--mono);
     text-transform: lowercase;
     gap: var(--large);
-    font-weight: 700;
-    letter-spacing: var(--4xsmall);
+    font-weight: 300;
     flex-direction: column
 }
 

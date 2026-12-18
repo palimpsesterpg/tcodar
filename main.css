@@ -5730,13 +5730,14 @@ div.award::before {
     pointer-events: none
 }
 
-.award_tooltiptext {
+.award_tooltiptext.profile {
+    display: block;
     visibility: collapse;
     position: absolute;
     display: flex;
     width: 200px;
     top: 50%;
-    left: var(--4xlarge);
+    left: 3.5rem;
     transform: translateY(-50%);
     background-color: var(--light);
     text-align: center;
@@ -5749,7 +5750,7 @@ div.award::before {
     justify-content: center
 }
 
-.award_tooltiptext.profile {
+.award_tooltiptext {
     display: none !important
 }
 

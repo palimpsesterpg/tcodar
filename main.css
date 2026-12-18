@@ -5731,17 +5731,16 @@ div.award::before {
 }
 
 .award_tooltiptext {
-    color: var(--group-color);
     visibility: collapse;
     position: absolute;
     display: flex;
     width: 200px;
     top: 50%;
-    left: 3.5rem;
+    left: 3.25rem;
     transform: translateY(-50%);
     background-color: var(--light);
     text-align: center;
-    padding: var(--2xsmall);
+    padding: var(--2xsmall) 0 ;
     border: 0.5px solid;
     z-index: 9999;
     opacity: 0;
@@ -5750,7 +5749,9 @@ div.award::before {
     justify-content: center
 }
 
-.award:hover .award_tooltiptext.profile {
+.award_tooltiptext.profile {display: none !important}
+
+.award:hover .award_tooltiptext {
     visibility: visible;
     opacity: 1
 }

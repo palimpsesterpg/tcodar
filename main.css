@@ -5732,6 +5732,7 @@ div.award::before {
 
 .award_tooltiptext.profile {
     display: block;
+    color: var(--group-color);
     visibility: collapse;
     position: absolute;
     display: flex;

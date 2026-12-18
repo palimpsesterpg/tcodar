@@ -5730,7 +5730,7 @@ div.award::before {
     pointer-events: none
 }
 
-.award_tooltiptext.profile {
+.award_tooltiptext {
     color: var(--group-color);
     visibility: collapse;
     position: absolute;

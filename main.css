@@ -5360,11 +5360,13 @@ div.sceditor-toolbar {
 }
 
 #field_id24 .profile_field_list li {
-    font-size: var(--2xlarge);
+    font-size: var(--large);
     letter-spacing: var(--2xsmall);
     color: var(--darker-neutral);
     text-transform: uppercase;
     font-family: var(--serif);
+    font-weight: 700;
+    text-shadow: 0.5px 0.5px var(--darker-light);
     padding: var(--large) 0 var(--large) var(--2xsmall)
 }
 
@@ -5788,7 +5790,7 @@ div.award::before {
     transform: translateX(-50%) rotate(45deg);
     background-color: var(--light);
     height: var(--large);
-    width: var(--large);
+    width: var(--large)
 }
 
 .activity-feed {

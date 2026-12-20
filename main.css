@@ -5749,16 +5749,15 @@ div.award::before {
     position: absolute;
     display: flex;
     width: 200px;
-    top: 50%;
-    left: 3.25rem;
-    transform: translateY(-50%);
+    left: 50%;
+    top: 3.5rem;
+    transform: translateX(-50%);
     background-color: var(--light);
     text-align: center;
     padding: var(--2xsmall) 0;
     border: 0.5px solid;
     z-index: 9999;
     opacity: 0;
-    transition: opacity .4s;
     align-items: center;
     justify-content: center
 }
@@ -5774,20 +5773,22 @@ div.award::before {
 
 .award_tooltiptext_title {
     font-weight: 300;
-    text-transform: uppercase
+    text-transform: uppercase;
+    font-family: var(--display);
+    font-size: var(--small)
 }
 
-.award_tooltiptext::after {
+.award_tooltiptext::before {
     content: "";
     position: absolute;
     border-left: 0.5px solid;
-    border-bottom: 0.5px solid;
-    top: 50%;
-    left: -0.525rem;
-    transform: translateY(-50%) rotate(45deg);
+    border-top: 0.5px solid;
+    left: 50%;
+    top: -0.525rem;
+    transform: translateX(-50%) rotate(45deg);
     background-color: var(--light);
     height: var(--large);
-    width: var(--large)
+    width: var(--large);
 }
 
 .activity-feed {

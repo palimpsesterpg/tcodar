@@ -2725,12 +2725,14 @@ group-rank {
     font-size: var(--4xlarge);
     color: var(--group-color, var(--co1));
     text-shadow: 1px 1px var(--group-color-100, var(--co1-100));
-    flex-direction: column
+    flex-direction: column;
+    align-items: center
 }
 
 .profile-pseudo strong {
     display: flex;
-    flex-direction: column
+    flex-direction: column;
+    align-items: center
 }
 
 .profile-quote {

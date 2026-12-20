@@ -121,23 +121,17 @@ const EDITOR_ICONS = {
   'sceditor-button-code': '<i class="fi fi-ts-code-simple"></i>',
   'sceditor-button-faspoiler': '<i class="fi fi-ts-eye-crossed"></i>',
   'sceditor-button-fahide': '<i class="fi fi-ts-low-vision"></i>',
-  'sceditor-button-servimg': '<i class="fi fi-ts-picture"></i>',
   'sceditor-button-image': '<i class="fi fi-ts-images"></i>',
   'sceditor-button-link': '<i class="fi fi-ts-link"></i>',
-  'sceditor-button-embed': '<i class="fi fi-ts-link-alt"></i>',
   'sceditor-button-translate': '<i class="fi fi-ts-france-country-code"></i>',
-  'sceditor-button-youtube': '<i class="fi fi-ts-screen-play"></i>',
   'sceditor-button-headers': '<i class="fi fi-ts-heading"></i>',
   'sceditor-button-size': '<i class="fi fi-ts-text-size"></i>',
   'sceditor-button-color': '<i class="fi fi-ts-palette"></i>',
   'sceditor-button-font': '<i class="fi fi-ts-text"></i>',
-  'sceditor-button-removeformat': '<i class="fi fi-ts-cross-small"></i>',
   'sceditor-button-mention': '<i class="fi fi-ts-at"></i>',
   'sceditor-button-emoticon': '<i class="fi fi-ts-face-smile-upside-down" style="transform:rotate(180deg)"></i>',
   'sceditor-button-date': '<i class="fi fi-ts-calendar"></i>',
   'sceditor-button-time': '<i class="fi fi-ts-clock"></i>',
-  'sceditor-button-source': '<i class="fi fi-ts-terminal"></i>',
-  'sceditor-button-table': '<i class="fi fi-ts-table"></i>',
   'sceditor-button-bulletlist': '<i class="fi fi-ts-list"></i>',
   'sceditor-button-orderedlist': '<i class="fi fi-ts-list-check"></i>',
   'sceditor-button-pastetext': '<i class="fi fi-ts-clipboard"></i>',
@@ -157,6 +151,7 @@ const REMOVED_EDITOR_BUTTONS = [
   'servimg',
   'embed',
   'youtube',
+  'table',
 ]
   .map(name => `.sceditor-button-${name}`)
   .join(', ');
@@ -211,7 +206,7 @@ const DICE_RULES = {
     9: 'votre caisse de vacances vous rapporte = + 100 points',
     10: 'frais de scolarité = - 50 points',
     11: 'erreur de la banque en votre faveur = + 200 points',
-    12: "c'est votre anniversaire = + 10 points x nombre de membres (pnj compris)",
+    12: "c'est votre anniversaire = + 10 points x nombre de comptes du forum",
     13: 'honoraires du médecin = - 50 points',
     14: 'vous héritez = + 100 points',
     15: 'vous avez gagné le deuxième prix du concours de beauté = + 10 points',
@@ -252,12 +247,12 @@ const SEASON_LABELS = {
 };
 
 const CLIMATES = {
-  london: { winter: [5, 12], spring: [7, 21], summer: [15, 20], autumn: [5, 16] },
-  sydney: { winter: [8, 17], spring: [12, 23], summer: [19, 27], autumn: [14, 24] },
-  rio: { winter: [8, 17], spring: [12, 23], summer: [19, 27], autumn: [14, 24] },
-  singapore: { winter: [8, 17], spring: [12, 23], summer: [19, 27], autumn: [14, 24] },
-  marrakech: { winter: [8, 17], spring: [12, 23], summer: [19, 27], autumn: [14, 24] },
-  newyork: { winter: [8, 17], spring: [12, 23], summer: [19, 27], autumn: [14, 24] },
+  london:    { winter: [3, 8],   spring: [6, 15],  summer: [13, 23], autumn: [7, 16]  },
+  sydney:    { winter: [8, 17],  spring: [13, 23], summer: [19, 26], autumn: [14, 23] },
+  rio:       { winter: [18, 26], spring: [20, 27], summer: [23, 30], autumn: [21, 29] },
+  singapore: { winter: [24, 30], spring: [25, 32], summer: [25, 31], autumn: [25, 31] },
+  marrakech: { winter: [6, 19],  spring: [12, 26], summer: [20, 36], autumn: [14, 28] },
+  newyork:   { winter: [-3, 4],  spring: [6, 16],  summer: [20, 29], autumn: [9, 18]  },
 };
 
 const FORUM_TAB_CLASSES = {

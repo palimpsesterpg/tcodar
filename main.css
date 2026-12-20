@@ -248,7 +248,7 @@
 .majorelle,
 .heliotrope {
     --group-color: var(--group-base);
-    --group-second-color: oklch(from var(--group-color) 0.5 0.15 h);
+    --group-second-color: oklch(from var(--group-color) l c 0.5);
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, white);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, white);
@@ -312,7 +312,7 @@
 
 [data-color-scheme="dark"] :is([class^="group-"], [class*=" group-"], .carmine, .bronze, .saffron, .emerald, .majorelle, .heliotrope) {
     --group-color: color-mix(in srgb, var(--group-base) 80%, white);
-    --group-second-color: oklch(from var(--group-color) 0.5 0.15 h);
+    --group-second-color: oklch(from var(--group-base) l c 0.5);
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, black);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, black);
@@ -2719,11 +2719,18 @@ group-rank {
 }
 
 .profile-pseudo {
+    display: flex;
     grid-area: 1 / 2 / 2 / 3;
     font-family: var(--special);
     font-size: var(--4xlarge);
     color: var(--group-color, var(--co1));
-    text-shadow: 1px 1px var(--group-color-100, var(--co1-100))
+    text-shadow: 1px 1px var(--group-color-100, var(--co1-100));
+    flex-direction: column
+}
+
+.profile-pseudo strong {
+    display: flex;
+    flex-direction: column
 }
 
 .profile-quote {
@@ -5740,7 +5747,7 @@ div.award::before {
     transform: translateY(-50%);
     background-color: var(--light);
     text-align: center;
-    padding: var(--2xsmall) 0 ;
+    padding: var(--2xsmall) 0;
     border: 0.5px solid;
     z-index: 9999;
     opacity: 0;
@@ -5749,7 +5756,9 @@ div.award::before {
     justify-content: center
 }
 
-.award_tooltiptext.profile {display: none !important}
+.award_tooltiptext.profile {
+    display: none !important
+}
 
 .award:hover .award_tooltiptext {
     visibility: visible;

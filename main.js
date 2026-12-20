@@ -41,6 +41,9 @@ const PROFILE_PATH = /^\/u(\d+)$/;
 const WARNINGS_RAW = /\[warnings\]([\s\S]*?)\[\/warnings\]\s*/i;
 const WARNINGS_HTML = /\[warnings\]([\s\S]*?)\[\/warnings\]\s*(<br\s*\/?>)?/i;
 
+const PSEUDO_SELECTOR = '.member-pseudo, .profile-pseudo, #newest-user .usr_grp_clr, .notiffi_head_pseudo';
+const GROUP_TARGETS = '.member, .forumrow, .post, .profile, .tooltip-content, .relation';
+
 const TAB_FIELDS = {
   faces: 'face,pseudo',
   jobs: 'job,pseudo',
@@ -82,8 +85,8 @@ const ICONS = [
   { selector: 'img[src*="modernbb/arrow_right.png"]', icon: 'fi fi-ts-angle-right', replace: true },
   { selector: 'img[src*="modernbb/arrow_left.png"]', icon: 'fi fi-ts-angle-left', replace: true },
   { selector: 'a.last-post-icon', icon: 'fi fi-ts-sparkles', replace: true },
-  { selector: 'img[src*="modernbb/icon_topic_latest.png"]', icon: 'fi fi-ts-sparkles'},
-  { selector: 'img[src*="modernbb/icon_topic_newest.png"]', icon: 'fi fi-ts-sparkles'},
+  { selector: 'img[src*="modernbb/icon_topic_latest.png"]', icon: 'fi fi-ts-sparkles' },
+  { selector: 'img[src*="modernbb/icon_topic_newest.png"]', icon: 'fi fi-ts-sparkles' },
   { selector: 'img[src*="modernbb/topic_unread.png"]', icon: 'fi fi-ts-money-wings', replace: true },
   { selector: 'img[src*="modernbb/topic_read.png"]', icon: 'fi fi-ts-money-bill-wave', replace: true },
   { selector: '.topic-participate img', icon: 'fi fi-ts-galaxy-star', replace: true },
@@ -180,8 +183,6 @@ const TOPIC_LABELS = [
   ['default18', 'reservé'],
   ['default35', 'délai supplémentaire'],
 ];
-
-const GROUP_TARGETS = '.member, .forumrow, .post, .profile, .tooltip-content, .relation';
 
 const GROUP_COLORS = {
   '333333': 'group-2',
@@ -280,14 +281,15 @@ const slugCache = new Map();
 
 const fieldSpan = f => `<span data-field="${f}"></span>`;
 
-const createDiv = (className, text) =>
-  Object.assign(document.createElement('div'), { className, textContent: text });
-
-const strongEl = text => {
-  const el = document.createElement('strong');
-  el.textContent = text;
+const createEl = (tag, className, text) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
   return el;
 };
+
+const createDiv = (className, text) => createEl('div', className, text);
+const strongEl = text => createEl('strong', '', text);
 
 const own = (system, selector) =>
   qq(selector, system).filter(
@@ -320,6 +322,14 @@ const editHtml = (selector, ...replacers) =>
       (html, [pattern, value]) => html.replace(pattern, value),
       el.innerHTML
     );
+  });
+
+const editText = (selector, pattern, value) =>
+  qq(selector).forEach(el => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      node.nodeValue = node.nodeValue.replace(pattern, value);
+    }
   });
 
 const isMention = el => Boolean(el.closest('.mentiontag'));
@@ -464,7 +474,7 @@ function observeBody() {
       highlight();
       removeAdBlock();
       markProfileLinks();
-      flattenEditorToolbars();
+      enhanceEditors();
     });
   }).observe(document.body, { childList: true, subtree: true });
 }
@@ -515,9 +525,7 @@ function applyIcons(map, root = document) {
 function replaceZodiacIcons() {
   ZODIAC_SIGNS.forEach(sign => {
     qq(`img[src*="icon_zodiac_${sign}_2.gif"]`).forEach(img => {
-      const icon = document.createElement('i');
-      icon.className = `icon-tcodar-${sign}`;
-      img.replaceWith(icon);
+      img.replaceWith(createEl('i', `icon-tcodar-${sign}`));
     });
   });
 }
@@ -535,7 +543,6 @@ function replaceTopicLabels() {
 
 function replaceEmojis() {
   qq('img.emojione').forEach(img => img.replaceWith(img.alt));
-  qq(REMOVED_EDITOR_BUTTONS).forEach(el => el.remove());
 }
 
 function removeSpacers() {
@@ -572,11 +579,13 @@ function unwrapTabs() {
 }
 
 function formatFieldLabels() {
-  qq('dt').forEach(label => {
-    if (q('required', label)) return;
+  qq('dt').forEach(dt => {
+    if (dt.dataset.formatted || dt.closest('.codebox')) return;
+    dt.dataset.formatted = 'done';
 
+    const label = q(':scope > label', dt) ?? dt;
     label.innerHTML = label.innerHTML
-      .replace(/[\s\u00A0]+/g, ' ')
+      .replace(/(?:&nbsp;|\s)+/g, ' ')
       .replace(/\s*:\s*$/, '')
       .replace(/\s*\*/, ' <required>*</required>')
       .trim();
@@ -638,9 +647,7 @@ function markEmptyFields() {
 }
 
 function trimForumLinks() {
-  qq('.forum-links').forEach(bloc => {
-    bloc.innerHTML = bloc.innerHTML.replace(/,\s*/g, '');
-  });
+  editText('.forum-links', /,\s*/g, '');
 }
 
 function addContactSpans(root = document) {
@@ -674,10 +681,21 @@ function hideAdminTools() {
   qq('.admin .post-sep-three, .admin .post-icons, .listings .post-icons').forEach(el => el.remove());
 }
 
+function removeEditorButtons() {
+  qq(REMOVED_EDITOR_BUTTONS).forEach(el => el.remove());
+}
+
+function flattenEditorToolbars() {
+  qq('.sceditor-toolbar .sceditor-group').forEach(group => {
+    group.replaceWith(...group.children);
+  });
+}
+
 function addTranslateButton() {
   qq('.sceditor-button-fahide').forEach(fahide => {
-    const btn = document.createElement('a');
-    btn.className = 'sceditor-button sceditor-button-translate';
+    if (fahide.nextElementSibling?.classList.contains('sceditor-button-translate')) return;
+
+    const btn = createEl('a', 'sceditor-button sceditor-button-translate');
     btn.setAttribute('unselectable', 'on');
     btn.title = 'Traduire';
     btn.innerHTML = '<div unselectable="on"></div>';
@@ -700,16 +718,22 @@ function addTranslateButton() {
 function applyEditorIcons() {
   Object.entries(EDITOR_ICONS).forEach(([cls, icon]) => {
     qq(`.${cls}`).forEach(el => {
+      if (el.dataset.icon === cls) return;
+
       el.innerHTML = icon;
       el.style.background = 'none';
+      el.dataset.icon = cls;
     });
   });
 }
 
-function flattenEditorToolbars() {
-  qq('.sceditor-toolbar .sceditor-group').forEach(group => {
-    group.replaceWith(...group.children);
-  });
+function enhanceEditors() {
+  if (!q('.sceditor-toolbar')) return;
+
+  removeEditorButtons();
+  flattenEditorToolbars();
+  addTranslateButton();
+  applyEditorIcons();
 }
 
 function addWarningsInput() {
@@ -721,8 +745,7 @@ function addWarningsInput() {
     if (!toolbar) return false;
     if (q('#warnings_input', form)) return true;
 
-    const input = document.createElement('input');
-    input.className = 'inputbox';
+    const input = createEl('input', 'inputbox');
     input.type = 'text';
     input.id = 'warnings_input';
     input.placeholder = 'avertissements de contenu';
@@ -746,8 +769,8 @@ function initWarningsInput() {
   const form = document.forms.post;
   if (!form?.message) return;
 
-  const legacy = qq('#postingbox dl').find(
-    el => q('dt label', el)?.textContent.trim() === 'WARNINGS'
+  const legacy = qq('#postingbox dl').find(el =>
+    q('dt label', el)?.textContent.trim().startsWith('WARNINGS')
   );
   const legacyInput = legacy && q('input', legacy);
   legacyInput?.removeAttribute('name');
@@ -891,8 +914,7 @@ function initBlockToggles() {
 }
 
 function initAdminPanels() {
-  const overlay = document.createElement('div');
-  overlay.className = 'admin-overlay';
+  const overlay = createEl('div', 'admin-overlay');
 
   document.addEventListener('click', e => {
     if (e.target.closest('.admin-close')) {
@@ -1130,37 +1152,19 @@ function setCharacterKeys(selector, nameSelector) {
 }
 
 function splitPseudonyme(root = document) {
-  qq('.member-pseudo, .profile-pseudo, #newest-user .usr_grp_clr, .notiffi_head_pseudo', root)
-    .forEach(el => {
-      if (q('.prenom', el)) return;
+  qq(PSEUDO_SELECTOR, root).forEach(el => {
+    if (q('.prenom', el)) return;
 
-      const walker = document.createTreeWalker(
-        el,
-        NodeFilter.SHOW_TEXT
-      );
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
 
-      for (let node; (node = walker.nextNode());) {
-        const match = node.textContent.match(NAME_PATTERN);
-        if (!match) continue;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const [, first, rest] = node.textContent.match(NAME_PATTERN) ?? [];
+      if (!first) continue;
 
-        const [, first, rest] = match;
-        if (!first || !rest) continue;
-
-        const prenom = document.createElement('span');
-        prenom.className = 'prenom';
-        prenom.textContent = first;
-
-        const nom = document.createElement('span');
-        nom.className = 'nom';
-        nom.textContent = rest.trim();
-
-        const fragment = document.createDocumentFragment();
-        fragment.append(prenom, document.createTextNode(' '), nom);
-
-        node.replaceWith(fragment);
-        break;
-      }
-    });
+      node.replaceWith(createEl('span', 'prenom', first), ' ', createEl('span', 'nom', rest.trim()));
+      return;
+    }
+  });
 }
 
 function prefixPseudos() {
@@ -1177,13 +1181,11 @@ function prefixPseudos() {
       return;
     }
 
-    const a = document.createElement('a');
+    const a = createEl('a', 'mentiontag', `@${name}`);
     a.href = `/u${data.id}`;
     a.rel = 'nofollow';
     a.dataset.id = data.id;
-    a.className = 'mentiontag';
     a.title = `Voir le profil : ${name}`;
-    a.textContent = `@${name}`;
     el.replaceChildren(a);
   });
 }
@@ -1241,9 +1243,7 @@ function countToggleRows() {
     const title = q('.list-row.title-toggle span', bloc);
     if (!title || q('count', title)) return;
 
-    const count = document.createElement('count');
-    count.textContent = qq('.content-toggle .list-row', bloc).length;
-    title.append(count);
+    title.append(createEl('count', '', qq('.content-toggle .list-row', bloc).length));
   });
 }
 
@@ -1297,12 +1297,10 @@ function transformDiceMessage(el) {
   }
   if (!dice.length) return;
 
-  const title = document.createElement('div');
-  title.className = 'dice-title';
+  const title = createDiv('dice-title');
   title.append(strongEl(player.textContent), ' a lancé le dé ', ...(type ? [strongEl(type)] : []));
 
-  const list = document.createElement('div');
-  list.className = 'dice-results';
+  const list = createDiv('dice-results');
   dice.forEach(value => {
     const row = document.createElement('div');
     row.append('Face ', strongEl(value), rules ? `: ${rules[value] ?? DICE_DEFAULT}` : '');
@@ -1338,8 +1336,7 @@ function initCodeBoxes() {
     if (title) title.style.display = 'none';
     if (!code || q('.copy-code', code)) return;
 
-    const btn = document.createElement('span');
-    btn.className = 'copy-code';
+    const btn = createEl('span', 'copy-code');
     btn.innerHTML = COPY_ICONS.copy;
     code.prepend(btn);
 
@@ -1426,7 +1423,7 @@ function initBoardStats() {
   }
   online?.remove();
 
-  editHtml('#l-connected-members, #logged-in-user-list', [/,\s+/g, ' · ']);
+  editText('#l-connected-members, #logged-in-user-list', /,\s+/g, ' · ');
 }
 
 function initPageContext() {
@@ -1527,20 +1524,6 @@ function initForumList() {
   qq('.forum-off').forEach(forum => {
     forum.prepend(...qq('.forum-lastpost-avatar', forum));
   });
-
-  qq('.forum-loc').forEach(forum => {
-    const list = forum.closest('.forumlist');
-    if (!list) return;
-
-    forum.addEventListener('mouseenter', () => {
-      const src = q('.forum-description img', forum)?.getAttribute('src');
-      if (src) list.style.setProperty('--forum-bg', `url("${src}")`);
-    });
-
-    forum.addEventListener('mouseleave', () => {
-      list.style.removeProperty('--forum-bg');
-    });
-  });
 }
 
 function initForumPreviews() {
@@ -1549,9 +1532,7 @@ function initForumPreviews() {
     list.dataset.previews = 'done';
 
     const forums = qq('.forum-loc', list);
-    const box = document.createElement('div');
-    box.className = 'forum-previews';
-
+    const box = createDiv('forum-previews');
     const previews = new Map();
 
     forums.forEach(forum => {
@@ -1595,16 +1576,15 @@ function buildOverview(link, sourceHead) {
   const userId = link.pathname.match(PROFILE_PATH)?.[1];
   const head = document.importNode(sourceHead, true);
 
-  const profile = document.createElement('a');
+  const profile = createEl('a', '', 'profil');
   profile.href = link.href;
   profile.target = '_blank';
   profile.rel = 'noopener';
-  profile.textContent = 'profil';
 
   q('.profile-statistics', head)?.prepend(profile);
 
   q('.profile-details', head)?.append(
-    ...OVERVIEW_FIELDS.map(([field, text, className = '']) => {
+    ...OVERVIEW_FIELDS.map(([field, text, className]) => {
       const div = createDiv(className, text);
       div.dataset.field = field;
       return div;
@@ -1613,8 +1593,8 @@ function buildOverview(link, sourceHead) {
 
   fillCard(head, getCharacters()[key]);
 
-  const overview = document.createElement('div');
-  overview.classList.add('profile', 'overview', ...(sourceHead.closest('.profile')?.classList ?? []));
+  const overview = createDiv('profile overview');
+  overview.classList.add(...(sourceHead.closest('.profile')?.classList ?? []));
   overview.dataset.character = key;
   if (userId) overview.id = `u${userId}`;
   overview.append(head);
@@ -1635,8 +1615,7 @@ function markProfileLinks() {
 }
 
 function initProfileOverview() {
-  const overlay = document.createElement('div');
-  overlay.className = 'profile-overlay';
+  const overlay = createDiv('profile-overlay');
 
   let overview = null;
   let requestId = 0;
@@ -1742,15 +1721,13 @@ onReady(() =>
     () => applyIcons(ICONS),
     replaceZodiacIcons,
     replaceTopicLabels,
-    addTranslateButton,
-    flattenEditorToolbars,
+    enhanceEditors,
     addWarningsInput,
     removeSpacers,
     initQuotes,
     initCodeBoxes,
     initWarningsInput,
     initPostWarnings,
-    () => setTimeout(applyEditorIcons, EDITOR_DELAY),
     addQueendomTab,
     unwrapTabs,
     formatFieldLabels,
@@ -1764,13 +1741,13 @@ onReady(() =>
     organizeProfileElements,
     initContactReveal,
     addContactSpans,
+    initCategoriesToggle,
     initTabs,
     initTabsInline,
     initHeaderNav,
     initClockWall,
     initBlockToggles,
     initAdminPanels,
-    initCategoriesToggle,
     markProfileLinks,
     initProfileOverview,
     addUsernameToNotiffiButton,

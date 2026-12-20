@@ -3384,6 +3384,7 @@ group-rank {
     font-size: var(--small);
     font-family: var(--display);
     background-color: var(--dark-light);
+    text-align: center
 }
 
 .phseven-city {

@@ -2839,7 +2839,7 @@ group-rank {
     justify-content: center
 }
 
-.profile.en.ligne .profile-avatar::before {
+.En.ligne .profile-avatar::before {
     content: "\e974";
     background-color: var(--group-color, var(--co1));
     color: var(--light)

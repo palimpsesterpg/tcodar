@@ -5571,7 +5571,7 @@ div.sceditor-toolbar {
     text-transform: lowercase
 }
 
-.tab-content[data-tab="profile-settings"] .profile-field-label {
+.tab-content[data-tab="profile-player"] .profile-field-label {
     text-transform: uppercase;
     letter-spacing: var(--4xsmall);
     padding-left: var(--4xsmall)
@@ -5594,12 +5594,12 @@ div.sceditor-toolbar {
 }
 
 .tab-content[data-tab="profile-character"],
-.tab-content[data-tab="profile-settings"] {
+.tab-content[data-tab="profile-player"] {
     overflow: hidden
 }
 
 .tab-content[data-tab="profile-character"]>div:nth-of-type(2),
-.tab-content[data-tab="profile-settings"]>div:nth-of-type(2) {
+.tab-content[data-tab="profile-player"]>div:nth-of-type(2) {
     flex: 1;
     display: flex;
     gap: var(--large);
@@ -5611,7 +5611,7 @@ div.sceditor-toolbar {
 }
 
 .tab-content[data-tab="profile-character"] sep,
-.tab-content[data-tab="profile-settings"] sep {
+.tab-content[data-tab="profile-player"] sep {
     width: 100%;
     height: 0.5px;
     background: var(--gradientgi4)
@@ -5678,7 +5678,7 @@ div.sceditor-toolbar {
     color: var(--group-second-color)
 }
 
-.tab-content[data-tab="profile-settings"]>div:nth-of-type(2) .profile-field-label {
+.tab-content[data-tab="profile-player"]>div:nth-of-type(2) .profile-field-label {
     display: flex;
     gap: var(--large);
     margin: 0 var(--large);
@@ -5686,7 +5686,7 @@ div.sceditor-toolbar {
     color: var(--group-second-color)
 }
 
-.tab-content[data-tab="profile-settings"]>div:nth-of-type(2) .profile-field-label::after {
+.tab-content[data-tab="profile-player"]>div:nth-of-type(2) .profile-field-label::after {
     content: '';
     border-bottom: 0.5px solid var(--group-second-color-100);
     flex: 1

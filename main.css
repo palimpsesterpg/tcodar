@@ -3377,6 +3377,15 @@ group-rank {
     padding-right: 0 !important
 }
 
+.credits-modal {
+    width: 100%;
+    padding: var(--2xsmall);
+    text-transform: uppercase;
+    font-size: var(--small);
+    font-family: var(--display);
+    background-color: var(--dark-light);
+}
+
 .phseven-city {
     display: flex;
     color: var(--dark);

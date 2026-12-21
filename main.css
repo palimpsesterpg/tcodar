@@ -2647,6 +2647,9 @@ group-rank {
 
 .member-pseudo {
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     font-family: var(--special)
 }
 
@@ -2729,7 +2732,8 @@ group-rank {
     align-items: center
 }
 
-.profile-pseudo strong {
+.profile-pseudo strong,
+.member-pseudo strong {
     display: flex;
     flex-direction: column;
     align-items: center
@@ -5837,8 +5841,8 @@ div.award::before {
     border-radius: var(--small)
 }
 
-#hub a.lea strong::before,
-.member a.lea span::before,
+#hub a.lea>strong::before,
+.member a.lea>span::before,
 .lea .profile-avatar::before,
 .lea.online .post-profile::before {
     content: "\ecb9" !important;

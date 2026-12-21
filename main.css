@@ -2535,7 +2535,12 @@ group-rank {
     gap: var(--large);
     text-transform: uppercase;
     text-align: center;
+    margin: var(--large) 0;
     font-weight: 300
+}
+
+.memberpanel input {
+    background-color: var(--light)
 }
 
 .memberlist {
@@ -5849,8 +5854,8 @@ div.award::before {
     font-family: var(--icons-thin)
 }
 
-#hub a.cam > strong::before,
-.member a.cam > span::before,
+#hub a.cam>strong::before,
+.member a.cam>span::before,
 .cam .profile-avatar::before,
 .cam.online .post-profile::before {
     content: "\e1d5" !important;

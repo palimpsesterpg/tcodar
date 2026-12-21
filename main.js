@@ -463,6 +463,31 @@ function removeAdBlock() {
   qq('div[style*="min-width: 728px"]').forEach(el => el.remove());
 }
 
+let LIGHT;
+
+const parentBackground = el => {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const color = getComputedStyle(p).backgroundColor;
+    if (color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') return color;
+  }
+};
+
+function fixFieldBackgrounds() {
+  LIGHT ??= (() => {
+    const probe = createEl('div');
+    probe.style.cssText = 'background:var(--light);display:none';
+    document.body.append(probe);
+    const color = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return color;
+  })();
+
+  qq('input, select, textarea').forEach(el => {
+    const bg = parentBackground(el) === LIGHT ? 'var(--dark-light)' : 'var(--light)';
+    el.style.setProperty('background', bg, 'important');
+  });
+}
+
 function observeBody() {
   let queued = false;
 
@@ -475,6 +500,7 @@ function observeBody() {
       removeAdBlock();
       markProfileLinks();
       enhanceEditors();
+      fixFieldBackgrounds();
     });
   }).observe(document.body, { childList: true, subtree: true });
 }
@@ -1722,6 +1748,7 @@ onReady(() =>
     replaceZodiacIcons,
     replaceTopicLabels,
     enhanceEditors,
+    fixFieldBackgrounds,
     addWarningsInput,
     removeSpacers,
     initQuotes,

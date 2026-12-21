@@ -2539,10 +2539,6 @@ group-rank {
     font-weight: 300
 }
 
-.memberpanel input {
-    background-color: var(--light)
-}
-
 .memberlist {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -4646,16 +4642,9 @@ input[type=radio] {
     flex: 0 1 0
 }
 
-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
-textarea,
-button {
-    -webkit-appearance: none;
-    appearance: none
-}
-
 input::placeholder,
 textarea::placeholder {
-    color: var(--dark-neutral);
+    color: var(--darker-neutral);
     opacity: 1
 }
 

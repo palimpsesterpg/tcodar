@@ -2547,26 +2547,6 @@ group-rank {
     gap: var(--large)
 }
 
-.memberlist:has(.member:nth-child(5n+1):hover) {
-    grid-template-columns: 1.5fr repeat(4, 1fr)
-}
-
-.memberlist:has(.member:nth-child(5n+2):hover) {
-    grid-template-columns: 1fr 1.5fr repeat(3, 1fr)
-}
-
-.memberlist:has(.member:nth-child(5n+3):hover) {
-    grid-template-columns: repeat(2, 1fr) 1.5fr repeat(2, 1fr)
-}
-
-.memberlist:has(.member:nth-child(5n+4):hover) {
-    grid-template-columns: repeat(3, 1fr) 1.5fr 1fr
-}
-
-.memberlist:has(.member:nth-child(5n):hover) {
-    grid-template-columns: repeat(4, 1fr) 1.5fr
-}
-
 .member {
     gap: var(--2xsmall);
     display: flex;
@@ -2586,30 +2566,27 @@ group-rank {
     width: 100%
 }
 
-.member-avatar {
-    flex: 0 0 100%;
-    min-width: 0;
-    overflow: hidden
+.member:hover .member-bloc {
+    flex-direction: column;
+    gap: var(--large)
 }
 
 .member-avatar img {
     display: block;
     width: 100%;
-    height: 250px;
-    object-fit: cover
+    height: 250px
 }
 
-.member:hover .member-avatar {
-    flex-basis: 20%;
+.member:hover .member-avatar img {
+    width: 100px;
+    height: 100px;
     filter: grayscale(1)
 }
 
 .member-infos {
     display: flex;
     flex-direction: column;
-    flex: 0 0 0%;
-    min-width: 0;
-    height: 250px;
+    flex: 0;
     gap: var(--2xsmall);
     padding: 0;
     overflow: hidden;
@@ -2618,8 +2595,8 @@ group-rank {
 }
 
 .member:hover .member-infos {
-    flex-basis: 80%;
     padding: var(--2xsmall);
+    flex: 1;
     opacity: 1
 }
 

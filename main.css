@@ -2555,9 +2555,11 @@ group-rank {
     min-width: 0;
     overflow: hidden;
     padding: var(--2xsmall);
+    background: linear-gradient(var(--light), var(--dark-light));
     border-width: 0.5px !important;
     border-style: solid;
-    border-image: var(--gradientgc3, var(--gradientLight)) 1
+    border-image: var(--gradientgc3, var(--gradientLight)) 1;
+    border-top: 0px !important
 }
 
 .member-bloc {
@@ -2568,6 +2570,7 @@ group-rank {
 
 .member:hover .member-bloc {
     flex-direction: column;
+    align-items: center;
     gap: var(--large)
 }
 
@@ -2578,20 +2581,27 @@ group-rank {
 }
 
 .member:hover .member-avatar img {
-    width: 100px;
-    height: 100px;
-    filter: grayscale(1)
+    width: 75px;
+    height: 75px;
+    border-radius: 100%;
+    padding: var(--2xsmall);
+    border: 0.5px solid var(--group-color);
+    background-color: var(--light);
 }
 
 .member-infos {
     display: flex;
     flex-direction: column;
+    border-radius: var(--small);
     flex: 0;
     gap: var(--2xsmall);
     padding: 0;
     overflow: hidden;
     opacity: 0;
-    background-color: var(--group-color-100, var(--light))
+    background-color: var(--light);
+    border: 0.5px solid;
+    color: var(--group-color-100);
+    width: 100%
 }
 
 .member:hover .member-infos {
@@ -2620,7 +2630,7 @@ group-rank {
 
 .member-infos>div:not(:last-of-type) {
     padding-bottom: var(--2xsmall);
-    border-bottom: 0.5px solid
+    border-bottom: 0.5px solid var(--group-color-100)
 }
 
 .member-pseudo {

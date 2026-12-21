@@ -5849,8 +5849,8 @@ div.award::before {
     font-family: var(--icons-thin)
 }
 
-#hub a.cam strong::before,
-.member a.cam span::before,
+#hub a.cam > strong::before,
+.member a.cam > span::before,
 .cam .profile-avatar::before,
 .cam.online .post-profile::before {
     content: "\e1d5" !important;

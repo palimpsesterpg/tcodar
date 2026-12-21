@@ -4721,7 +4721,7 @@ button2,
     font-family: var(--display);
     font-weight: 700;
     font-size: var(--large);
-    flex: 1;
+    flex: 0 !important;
     text-transform: uppercase
 }
 

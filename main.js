@@ -1273,6 +1273,21 @@ function countToggleRows() {
   });
 }
 
+function formatMemberPosts() {
+  qq('.member-posts').forEach(el => {
+    if (el.dataset.formatted) return;
+
+    const value = parseFloat(el.textContent.replace(/[^\d.]/g, ''));
+    if (Number.isNaN(value)) return;
+
+    el.dataset.formatted = 'done';
+    el.textContent =
+      value < 1000
+        ? `$${value}M`
+        : `$${String(value / 1000).replace('.', ',')}B`;
+  });
+}
+
 function cloneMemberPseudo() {
   const pm = q('.fc-player-pseudo');
   const cm = q('.fc-player-content');
@@ -1743,6 +1758,7 @@ onReady(() =>
     groupPlayers,
     sortListRows,
     countToggleRows,
+    formatMemberPosts,
     highlight,
     () => applyIcons(ICONS),
     replaceZodiacIcons,

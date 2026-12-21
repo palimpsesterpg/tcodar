@@ -2614,7 +2614,7 @@ group-rank {
     padding: 0;
     overflow: hidden;
     opacity: 0;
-    background: var(--group-color-100, var(--light))
+    background-color: var(--group-color-100, var(--light))
 }
 
 .member:hover .member-infos {
@@ -2814,7 +2814,7 @@ group-rank {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--light);
+    background-color: var(--light);
     border: var(--small) solid var(--group-second-color-100);
     outline: 0.5px solid var(--group-second-color)
 }
@@ -3255,7 +3255,7 @@ group-rank {
     outline: var(--large) solid var(--group-color-100);
     width: calc(1000px - var(--2xlarge));
     padding: var(--2xlarge);
-    background: var(--light)
+    background-color: var(--light)
 }
 
 .admin-modal.open>.modal-content>div {
@@ -3746,7 +3746,7 @@ season {
     height: 100%;
     width: 100% !important;
     border: 0px !important;
-    background: var(--white-op50) !important;
+    background-color: var(--white-op50) !important;
     padding: var(--2xsmall) !important;
     color: var(--group-color) !important
 }
@@ -3934,7 +3934,7 @@ season {
     align-items: center;
     bottom: var(--large);
     right: var(--large);
-    background: var(--black-op90);
+    background-color: var(--black-op90);
     -webkit-transform: translateY(100%);
     transform: translateY(100%);
     opacity: 0;
@@ -4149,7 +4149,7 @@ season {
     height: 100%;
     width: 100%;
     padding: var(--2xlarge);
-    background: var(--dark-light);
+    background-color: var(--dark-light);
     flex-direction: column;
     justify-content: center;
     border: 0.5px solid var(--co1);
@@ -4201,7 +4201,7 @@ season {
     opacity: 0;
     width: 100%;
     height: 100%;
-    background: var(--white-op75)
+    background-color: var(--white-op75)
 }
 
 .monomer-modal {
@@ -4236,7 +4236,7 @@ season {
     color: var(--light);
     border: 0;
     outline: none;
-    background: var(--co1);
+    background-color: var(--co1);
     border-radius: 100%;
     align-items: center;
     justify-content: center;
@@ -4244,7 +4244,7 @@ season {
 }
 
 .monomer-close:hover {
-    background: var(--light);
+    background-color: var(--light);
     color: var(--co1);
     border: 0 !important
 }
@@ -4413,7 +4413,7 @@ season {
     margin: -1.031rem 0 -1.031rem -1.031rem;
     width: var(--2xlarge);
     font-size: var(--large);
-    background: var(--dark-light);
+    background-color: var(--dark-light);
     background-color: var(--light);
     border-right: 0.5px solid var(--lighter-neutral);
     display: flex;
@@ -4627,7 +4627,6 @@ season {
 input,
 select,
 textarea {
-    background: var(--dark-light) !important;
     border: 0.5px solid var(--lighter-neutral);
     border-radius: 0;
     font-family: var(--mono);
@@ -5181,7 +5180,7 @@ a.nav,
 
 .sceditor-container {
     display: flex !important;
-    background: var(--light) !important;
+    background-color: var(--light) !important;
     background-clip: padding-box !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -5195,7 +5194,7 @@ a.nav,
 }
 
 div.sceditor-toolbar {
-    background: var(--dark-light) !important;
+    background-color: var(--dark-light) !important;
     background-clip: padding-box !important;
     width: 100%;
     border-bottom: 0 !important;
@@ -5237,7 +5236,7 @@ div.sceditor-toolbar {
 
 .sceditor-container iframe,
 .sceditor-container textarea {
-    background: var(--dark-light) !important;
+    background-color: var(--dark-light) !important;
     border: 0 !important;
     border-top: 0.5 solid var(--lighter-neutral) !important;
     color: var(--light-dark) !important;
@@ -5710,7 +5709,7 @@ div.sceditor-toolbar {
     width: 100%;
     height: 100%;
     transition: 0.2s opacity ease;
-    background: var(--white-op75);
+    background-color: var(--white-op75);
     opacity: 1
 }
 

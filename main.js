@@ -475,7 +475,7 @@ const parentBackground = el => {
 function fixFieldBackgrounds() {
   LIGHT ??= (() => {
     const probe = createEl('div');
-    probe.style.cssText = 'background:var(--light);display:none';
+    probe.style.cssText = 'background-color:var(--light);display:none';
     document.body.append(probe);
     const color = getComputedStyle(probe).backgroundColor;
     probe.remove();
@@ -484,7 +484,7 @@ function fixFieldBackgrounds() {
 
   qq('input, select, textarea').forEach(el => {
     const bg = parentBackground(el) === LIGHT ? 'var(--dark-light)' : 'var(--light)';
-    el.style.setProperty('background', bg, 'important');
+    el.style.setProperty('background-color', bg);
   });
 }
 

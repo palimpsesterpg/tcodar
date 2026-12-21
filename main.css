@@ -4637,13 +4637,17 @@ textarea {
     color: inherit
 }
 
+select {
+    text-transform: lowercase
+}
+
 input[type=radio] {
     flex: 0 1 0
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: var(--darker-neutral);
+    color: var(--dark-neutral);
     opacity: 1
 }
 

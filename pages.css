@@ -118,6 +118,10 @@ html body {
     display: none
 }
 
+.families div:hover {
+    border-radius: var(--small)
+}
+
 .families div:hover span {
     display: flex;
     background-color: var(--co1-100);
@@ -125,7 +129,6 @@ html body {
     align-items: center;
     justify-content: center;
     font-size: var(--small);
-    border-radius: var(--small);
     font-family: var(--main)
 }
 

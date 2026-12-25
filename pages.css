@@ -108,7 +108,8 @@ html body {
 }
 
 .families div {
-    position: relative
+    position: relative;
+    transition-duration: 0s
 }
 
 .families div span {
@@ -119,7 +120,8 @@ html body {
 }
 
 .families div:hover {
-    border-radius: var(--small)
+    background-color: transparent !important;
+    transition-duration: 0s
 }
 
 .families div:hover span {
@@ -130,6 +132,8 @@ html body {
     justify-content: center;
     border-radius: var(--small);
     font-size: var(--small);
+    font-weight: 700;
+    letter-spacing: 0;
     font-family: var(--main)
 }
 

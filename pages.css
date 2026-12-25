@@ -4,6 +4,21 @@
     --green: #0c6521;
 }
 
+@media (max-width: 1000px) {
+    .page-filters {
+        width: 25% !important
+    }
+
+    itemsnb {
+        height: var(--2xlarge) !important;
+        padding: 0 !important
+    }
+
+    .page-search label {
+        display: none !important
+    }
+}
+
 body {
     margin: 0px !important;
     padding: 0px !important
@@ -38,7 +53,7 @@ html body {
 .page-filters {
     display: flex;
     flex-direction: column;
-    width: 100px;
+    width: 125px;
     overflow: auto;
     gap: var(--2xsmall)
 }
@@ -90,6 +105,36 @@ html body {
 
 .filter .active {
     border-radius: var(--small)
+}
+
+.families div {
+    position: relative;
+    transition-duration: 0s
+}
+
+.families div span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none
+}
+
+.families div:hover {
+    background-color: transparent !important;
+    transition-duration: 0s
+}
+
+.families div:hover span {
+    display: flex;
+    background-color: var(--co1-100);
+    color: var(--co1);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--small);
+    font-size: var(--small);
+    font-weight: 700;
+    letter-spacing: 0;
+    font-family: var(--main)
 }
 
 .page-items {
@@ -404,6 +449,9 @@ html body {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    width: 90%;
+    margin: 0 auto;
     gap: var(--large)
 }
 

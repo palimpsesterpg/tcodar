@@ -294,6 +294,8 @@
 .family,
 .corporation,
 .fam-row {
+    --fam-color: var(--fam-base);
+
     --fam-color-100: color-mix(in srgb, var(--fam-color) 20%, white);
     --fam-color-200: color-mix(in srgb, var(--fam-color) 40%, white);
     --fam-color-300: color-mix(in srgb, var(--fam-color) 60%, white);
@@ -346,6 +348,8 @@
 }
 
 [data-color-scheme="dark"] :is(.family, .corporation, .fam-row) {
+    --fam-color: color-mix(in srgb, var(--fam-base) 80%, white);
+
     --fam-color-100: color-mix(in srgb, var(--fam-color) 20%, black);
     --fam-color-200: color-mix(in srgb, var(--fam-color) 40%, black);
     --fam-color-300: color-mix(in srgb, var(--fam-color) 60%, black);

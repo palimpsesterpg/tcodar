@@ -4,6 +4,17 @@
     --green: #0c6521;
 }
 
+@media (max-width: 1000px) {
+    .page-filters {
+        width: 25% !important
+    }
+
+    itemsnb {
+        height: var(--2xlarge) !important;
+        padding: 0 !important
+    }
+}
+
 body {
     margin: 0px !important;
     padding: 0px !important

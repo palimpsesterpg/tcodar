@@ -13,6 +13,10 @@
         height: var(--2xlarge) !important;
         padding: 0 !important
     }
+
+    .page-search label {
+        display: none !important
+    }
 }
 
 body {
@@ -437,6 +441,9 @@ html body {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    width: 90%;
+    margin: 0 auto;
     gap: var(--large)
 }
 

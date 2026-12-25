@@ -38,7 +38,7 @@ html body {
 .page-filters {
     display: flex;
     flex-direction: column;
-    width: 100px;
+    width: 125px;
     overflow: auto;
     gap: var(--2xsmall)
 }
@@ -90,6 +90,28 @@ html body {
 
 .filter .active {
     border-radius: var(--small)
+}
+
+.families div {
+    position: relative
+}
+
+.families div span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none
+}
+
+.families div:hover span {
+    display: flex;
+    background-color: var(--co1-100);
+    color: var(--co1);
+    align-items: center;
+    justify-content: center;
+    font-size: var(--small);
+    border-radius: var(--small);
+    font-family: var(--main)
 }
 
 .page-items {

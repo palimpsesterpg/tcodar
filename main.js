@@ -1755,7 +1755,7 @@ function initProfileOverview() {
 
 const MONTHS = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'];
 const DATE_PATTERN = /(\d{1,2})\s+([^\s\d,.-]+)\.?\s+(\d{4})/;
-const RP_REGISTERED = ['personnage à recenser', 'personnage recensé'];
+const RP_REGISTERED = ['non recensé.e', 'recensé.e'];
 
 const RP_SEARCHES = [
   {

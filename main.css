@@ -3818,10 +3818,15 @@ season {
     flex-wrap: wrap
 }
 
-.notiffi_head_data span:after,
-.notiffi_head_registered {
+.notiffi_head_data span:after {
     font-size: var(--2xlarge);
     color: var(--group-color-400)
+}
+
+.notiffi_head_registered {
+    color: var(--group-color-600);
+    text-transform: uppercase;
+    font-weight: 300
 }
 
 .notiffi_head_msg:after {

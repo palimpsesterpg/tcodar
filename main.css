@@ -38,13 +38,13 @@
     --co3: #78A1BB;
 
     --admin: #333333;
-    --test: #A62A72;   
-    --carmine: #A62A34;   
-    --bronze: #A65E2A;     
-    --saffron: #A68D2A;    
-    --emerald: #2AA668;   
-    --majorelle: #2A53A6;  
-    --heliotrope: #722AA6; 
+    --test: #843F6E;
+    --carmine: #960018;
+    --bronze: #cd5700;
+    --saffron: #BF920D;
+    --emerald: #3F846F;
+    --majorelle: #6050dc;
+    --heliotrope: #8e3fab;
 
     --co1-100: color-mix(in srgb, var(--co1) 20%, white);
     --co1-200: color-mix(in srgb, var(--co1) 40%, white);

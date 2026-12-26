@@ -1760,9 +1760,9 @@ const RP_REGISTERED = ['non recensé', 'recensé'];
 const CENSUS_TOPIC = '271';
 const CENSUS_POST = '702';
 const CENSUS_SECTIONS = [
-  ['registered', 'recensés'],
-  ['unregistered', 'non recensés'],
-  ['unvalidated', 'non validés'],
+  ['registered', 'recensés.e.s'],
+  ['unregistered', 'non recensé.e.s'],
+  ['unvalidated', 'non validé.e.s'],
 ];
 const CENSUS_CONCURRENCY = 4;
 

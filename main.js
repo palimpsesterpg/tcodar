@@ -1714,6 +1714,59 @@ function initProfileOverview() {
   });
 }
 
+const RP_FORUM_MIN = 20;
+const RP_FORUM_MAX = 50;
+
+const RP_SEARCHES = [
+  { path: 'st', rows: '.topic', className: 'rp-topics', label: ' sujet' },
+  { path: 'spa', rows: '.post', className: 'rp-posts', label: ' message' },
+];
+
+const isRpForum = href => {
+  const id = Number(href.match(/^\/f(\d+)/)?.[1]);
+  return id >= RP_FORUM_MIN && id <= RP_FORUM_MAX;
+};
+
+async function countRpRows(userId, { path, rows }) {
+  const queue = [new URL(`/${path}/u${userId}`, location.origin).href];
+  const seen = new Set(queue);
+  let count = 0;
+
+  while (queue.length) {
+    const doc = await fetchProfileDoc(queue.shift());
+    if (!doc) return null;
+
+    count += qq(rows, doc).filter(row =>
+      qq('a[href^="/f"]', row).some(a => isRpForum(a.getAttribute('href')))
+    ).length;
+
+    qq('a[href*="start="]', doc).forEach(a => {
+      const url = new URL(a.getAttribute('href'), location.origin);
+      if (!url.pathname.startsWith(`/${path}/`) || seen.has(url.href)) return;
+
+      seen.add(url.href);
+      queue.push(url.href);
+    });
+  }
+  return count;
+}
+
+async function initRpStats() {
+  const userId = location.pathname.match(PROFILE_PATH)?.[1];
+  const box = q('.rp-details');
+  if (!userId || !box) return;
+
+  const counts = await Promise.all(RP_SEARCHES.map(search => countRpRows(userId, search)));
+
+  RP_SEARCHES.forEach((search, i) => {
+    if (counts[i] === null) return;
+
+    const div = buildCount(counts[i], search.label);
+    div.className = search.className;
+    box.append(div);
+  });
+}
+
 const safe = fn => {
   try {
     fn();
@@ -1793,6 +1846,7 @@ onReady(() =>
     initAdminPanels,
     markProfileLinks,
     initProfileOverview,
+    initRpStats,
     addUsernameToNotiffiButton,
   ].forEach(safe)
 );

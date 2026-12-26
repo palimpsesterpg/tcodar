@@ -139,13 +139,13 @@
 [data-color-scheme="dark"] {
     color-scheme: dark;
 
-    --co1-base: #62707f;
-    --co2-base: #699b99;
-    --co3-base: #bb9177;
+    --co1-base: #7f7162;
+    --co2-base: #9B6A6C;
+    --co3-base: #78A1BB;
 
-    --co1: color-mix(in srgb, var(--co1-base) 80%, white);
-    --co2: color-mix(in srgb, var(--co2-base) 80%, white);
-    --co3: color-mix(in srgb, var(--co3-base) 80%, white);
+    --co1: color-mix(in srgb, oklch(from var(--co1-base) l c calc(h + 180)) 80%, white);
+    --co2: color-mix(in srgb, oklch(from var(--co2-base) l c calc(h + 180)) 80%, white);
+    --co3: color-mix(in srgb, oklch(from var(--co3-base) l c calc(h + 180)) 80%, white);
 
     --co1-100: color-mix(in srgb, var(--co1) 20%, black);
     --co1-200: color-mix(in srgb, var(--co1) 40%, black);
@@ -248,7 +248,7 @@
 .majorelle,
 .heliotrope {
     --group-color: var(--group-base);
-    --group-second-color: oklch(from var(--group-color) l c calc(h + 180));;
+    --group-second-color: oklch(from var(--group-color) l c calc(h + 180));
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, white);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, white);
@@ -314,7 +314,7 @@
 
 [data-color-scheme="dark"] :is([class^="group-"], [class*=" group-"], .carmine, .bronze, .saffron, .emerald, .majorelle, .heliotrope) {
     --group-color: color-mix(in srgb, var(--group-base) 80%, white);
-    --group-second-color: oklch(from var(--group-color) l c calc(h + 180));;
+    --group-second-color: oklch(from var(--group-color) l c calc(h + 180));
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, black);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, black);
@@ -354,7 +354,7 @@
     --fam-color-200: color-mix(in srgb, var(--fam-color) 40%, black);
     --fam-color-300: color-mix(in srgb, var(--fam-color) 60%, black);
     --fam-color-400: var(--fam-base);
-    
+
     --fam-color-600: color-mix(in srgb, var(--fam-color) 80%, white);
     --fam-color-700: color-mix(in srgb, var(--fam-color) 60%, white);
     --fam-color-800: color-mix(in srgb, var(--fam-color) 40%, white);

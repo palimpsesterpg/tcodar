@@ -1534,7 +1534,8 @@ a:hover {
 .forum-loc .forum-lastpost {
     gap: var(--large);
     width: auto;
-    max-width: 300px
+    max-width: 300px;
+    text-align: center
 }
 
 .forum-loc .forum-lastpost-avatar img {

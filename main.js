@@ -1740,12 +1740,12 @@ async function countRpRows(userId, { path, rows }) {
       qq('a[href^="/f"]', row).some(a => isRpForum(a.getAttribute('href')))
     ).length;
 
-    qq('a[href*="start="]', doc).forEach(a => {
-      const url = new URL(a.getAttribute('href'), location.origin);
-      if (!url.pathname.startsWith(`/${path}/`) || seen.has(url.href)) return;
+    qq(`a[href^="/${path}/u${userId}"]`, doc).forEach(a => {
+      const url = new URL(a.getAttribute('href'), location.origin).href;
+      if (seen.has(url)) return;
 
-      seen.add(url.href);
-      queue.push(url.href);
+      seen.add(url);
+      queue.push(url);
     });
   }
   return count;

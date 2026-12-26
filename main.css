@@ -3792,13 +3792,13 @@ season {
     display: flex;
     gap: var(--large);
     font-size: var(--2xlarge);
-    text-transform: uppercase;
+    text-transform: lowercase;
     font-family: var(--display);
     font-weight: 900
 }
 
 .notiffi_head_links a {
-    color: var(--group-color-400)
+    color: var(--group-color)
 }
 
 .notiffi_head_details {
@@ -3830,7 +3830,11 @@ season {
 .notiffi_head_registered {
     color: var(--group-color-600);
     text-transform: uppercase;
-    font-weight: 300
+    font-weight: 300;
+    letter-spacing: var(--2xsmall);
+    padding-left: var(--2xsmall);
+    width: 100%;
+    text-align: center
 }
 
 .notiffi_head_msg:after {

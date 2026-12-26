@@ -1754,9 +1754,8 @@ function initProfileOverview() {
 }
 
 const MONTHS = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'];
-const POST_DATE = '.post-icons .fi-ts-calendar-days + span';
 const DATE_PATTERN = /(\d{1,2})\s+([^\s\d,.-]+)\.?\s+(\d{4})/;
-const RP_REGISTERED = ['non recensé', 'recensé'];
+const RP_REGISTERED = ['personnage à recenser', 'personnage recensé'];
 
 const RP_SEARCHES = [
   {
@@ -1769,7 +1768,7 @@ const RP_SEARCHES = [
   {
     path: 'spa',
     rows: '.post',
-    key: row => row.id || q('a[href*="#"]', row)?.getAttribute('href'),
+    key: row => row.textContent.trim(),
     className: 'rp-posts',
     label: [' réponse rp', ' réponses rp'],
   },
@@ -1779,7 +1778,7 @@ const isRpRow = (row, forums) =>
   qq('a[href*="/f"]', row).some(a => forums.has(getForumId(a.getAttribute('href'))));
 
 function parsePostDate(row) {
-  const text = q(POST_DATE, row)?.textContent ?? row.textContent;
+  const text = q('.post-profile', row)?.textContent ?? row.textContent;
   const [, , name, year] = text.match(DATE_PATTERN) ?? [];
   if (!name) return null;
 

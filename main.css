@@ -2153,6 +2153,10 @@ a:hover {
     flex: 1 1 100%
 }
 
+.post-profile .tab-content>div:empty {
+    display: none
+}
+
 .post-profile .label {
     text-transform: uppercase;
     color: var(--group-color);
@@ -4563,6 +4567,10 @@ season {
     order: -1 !important;
     display: flex;
     transition: flex 2s
+}
+
+.folder_pm {
+    height: auto !important
 }
 
 .topic-participate {

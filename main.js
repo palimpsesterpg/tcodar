@@ -1755,7 +1755,16 @@ function initProfileOverview() {
 
 const MONTHS = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'];
 const DATE_PATTERN = /(\d{1,2})\s+([^\s\d,.-]+)\.?\s+(\d{4})/;
-const RP_REGISTERED = ['non recensé.e', 'recensé.e'];
+const RP_REGISTERED = ['non recensé', 'recensé'];
+
+const CENSUS_TOPIC = '271';
+const CENSUS_POST = '702';
+const CENSUS_SECTIONS = [
+  ['registered', 'recensés'],
+  ['unregistered', 'non recensés'],
+  ['unvalidated', 'non validés'],
+];
+const CENSUS_CONCURRENCY = 4;
 
 const RP_SEARCHES = [
   {
@@ -1804,8 +1813,8 @@ async function getRpForums() {
   return ids;
 }
 
-async function* crawlSearch(userId, path) {
-  const queue = [new URL(`/${path}/u${userId}`, location.origin).href];
+async function* crawlPages(start, prefix, filter = '') {
+  const queue = [new URL(start, location.origin).href];
   const seen = new Set(queue);
 
   while (queue.length) {
@@ -1814,7 +1823,9 @@ async function* crawlSearch(userId, path) {
 
     yield doc;
 
-    qq(`a[href^="/${path}/u${userId}"]`, doc).forEach(a => {
+    qq(`a[href^="${prefix}"]`, doc).forEach(a => {
+      if (!a.getAttribute('href').includes(filter)) return;
+
       const url = new URL(a.getAttribute('href'), location.origin).href;
       if (seen.has(url)) return;
 
@@ -1822,6 +1833,23 @@ async function* crawlSearch(userId, path) {
       queue.push(url);
     });
   }
+}
+
+const crawlSearch = (userId, path) => crawlPages(`/${path}/u${userId}`, `/${path}/u${userId}`);
+
+async function mapLimit(items, limit, task) {
+  const results = new Array(items.length);
+  let next = 0;
+
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await task(items[i]);
+    }
+  };
+
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
 }
 
 async function countRpRows(userId, { path, rows, key }, forums) {
@@ -1880,6 +1908,75 @@ async function initRpStats() {
   if (registered === null) return;
 
   box.append(createDiv('registered', RP_REGISTERED[Number(registered)]));
+}
+
+async function getMembers() {
+  const members = new Map();
+
+  for await (const doc of crawlPages('/memberlist', '/memberlist', 'start=')) {
+    qq('.memberlist .member', doc).forEach(el => {
+      const link = q('a.member-pseudo', el);
+      const id = Number(
+        link && new URL(link.getAttribute('href'), location.origin).pathname.match(PROFILE_PATH)?.[1]
+      );
+      if (!id) return;
+
+      members.set(id, {
+        id,
+        name: link.textContent.trim(),
+        validated: Boolean(q('[class*="group-"]', link)),
+      });
+    });
+  }
+
+  return [...members.values()];
+}
+
+function renderCensus(message, members) {
+  const sections = CENSUS_SECTIONS.flatMap(([status, title]) => {
+    const list = members
+      .filter(member => member.status === status)
+      .sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+    if (!list.length) return [];
+
+    const section = createDiv(`census-section ${status}`);
+    section.append(
+      createDiv('census-title', title),
+      ...list.map(member => {
+        const row = createDiv('census-member');
+        const link = createEl('a', '', member.name);
+        link.href = `/u${member.id}`;
+        row.append(link);
+        return row;
+      })
+    );
+    return [section];
+  });
+
+  message.replaceChildren(...sections);
+}
+
+async function initCensus() {
+  if (q('.postlist')?.id !== CENSUS_TOPIC) return;
+
+  const post = document.getElementById(CENSUS_POST);
+  const message = post && q('.post-body .message', post);
+  if (!message || !once(message, 'census')) return;
+
+  const forums = await getRpForums();
+  if (!forums?.size) return;
+
+  const members = await getMembers();
+  if (!members.length) return;
+
+  const checked = await mapLimit(members, CENSUS_CONCURRENCY, async member => {
+    if (!member.validated) return { ...member, status: 'unvalidated' };
+
+    const registered = await hasPostedThisMonth(member.id, forums);
+    return { ...member, status: registered ? 'registered' : 'unregistered' };
+  });
+
+  renderCensus(message, checked);
 }
 
 let ownRegistration;
@@ -1984,6 +2081,7 @@ onReady(() =>
     markProfileLinks,
     initProfileOverview,
     initRpStats,
+    initCensus,
     showNotiffiRegistered,
     addUsernameToNotiffiButton,
   ].forEach(safe)

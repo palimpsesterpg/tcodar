@@ -3772,7 +3772,6 @@ season {
     font-family: var(--special);
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     text-align: center;
     color: var(--group-color)
 }
@@ -3813,10 +3812,14 @@ season {
     text-transform: lowercase;
     font-size: var(--xlarge);
     font-weight: 700;
-    font-family: var(--serif)
+    font-family: var(--serif);
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap
 }
 
-.notiffi_head_data span:after {
+.notiffi_head_data span:after,
+.notiffi_head_registered {
     font-size: var(--2xlarge);
     color: var(--group-color-400)
 }

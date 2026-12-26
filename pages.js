@@ -114,6 +114,16 @@ function cloneContent() {
       nameClone = title.cloneNode(true);
       nameClone.classList.remove('item-title');
       nameClone.classList.add('item-name');
+
+      const words = title.textContent.trim().split(/\s+/).filter(Boolean);
+      const nodes = [];
+      words.forEach((mot, index) => {
+        nodes.push(document.createTextNode(mot));
+        if (index < words.length - 1) {
+          nodes.push(document.createElement('br'));
+        }
+      });
+      title.replaceChildren(...nodes);
     }
 
     const img = q(':scope > img', item);

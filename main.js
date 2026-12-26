@@ -60,7 +60,7 @@ const TAB_PROFILE = {
   'profile-quote': 'field_id22',
   'profile-family': 'field_id24',
   '.tab-content[data-tab="profile-extra"]': 'field_id19',
-  '.tab-content[data-tab="profile-roleplay"]': 'field_id8, field_id9, field_id10, field_id23',
+  '.tab-content[data-tab="profile-roleplay"] > div:nth-of-type(2)': 'field_id8, field_id9, field_id10, field_id23',
   '.profile-moodboard': 'field_id11',
   '.post-header': 'label_celebrite, label_pseudo',
   '.post-profile': 'label_icon, label_gif',
@@ -1950,7 +1950,7 @@ async function countRpRows(userId, {
 
 async function initRpStats() {
   const userId = location.pathname.match(PROFILE_PATH) ?. [1];
-  const box = q('.rp-details');
+  const box = q('.roleplay-details');
   if (!userId || !box) return;
 
   const counts = await Promise.all(RP_SEARCHES.map(search => countRpRows(userId, search)));

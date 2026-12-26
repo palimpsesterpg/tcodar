@@ -2621,10 +2621,12 @@ group-rank {
     flex: 1;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-around;
     text-transform: uppercase;
     text-align: center
 }
+
+.member-infos>div:empty {display: none}
 
 .member-infos * {
     color: var(--group-color, var(--co1));

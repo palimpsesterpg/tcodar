@@ -85,7 +85,7 @@ const ICONS = [
   { selector: 'a[href="#bottom"]', icon: 'fi fi-ts-angle-down' },
   { selector: 'img[src*="modernbb/arrow_right.png"]', icon: 'fi fi-ts-angle-right', replace: true },
   { selector: 'img[src*="modernbb/arrow_left.png"]', icon: 'fi fi-ts-angle-left', replace: true },
-  { selector: 'a.last-post-icon', icon: 'fi fi-ts-sparkles', replace: true },
+  { selector: 'a.last-post-icon', icon: 'fi fi-ts-sparkles' },
   { selector: 'img[src*="modernbb/icon_topic_latest.png"]', icon: 'fi fi-ts-sparkles', replace: true },
   { selector: 'img[src*="modernbb/icon_topic_newest.png"]', icon: 'fi fi-ts-sparkles', replace: true },
   { selector: 'img[src*="modernbb/topic_unread.png"]', icon: 'fi fi-ts-money-wings', replace: true },
@@ -277,10 +277,24 @@ const FORUM_LINK_ICONS = {
 
 const clockFormatters = new Map();
 const monthFormatters = new Map();
-const profileDocs = new Map();
+const docCache = new Map();
 const slugCache = new Map();
 
 const fieldSpan = f => `<span data-field="${f}"></span>`;
+
+const SEPARATED_AFTER = [
+  '.fc-pres-pseudo prenom',
+  '.fc-second-title-main',
+  '.timeline-date',
+  '.page-filters',
+  '#privmsgs-menu div:not(:last-of-type)',
+];
+
+const CHARACTER_KEYS = [
+  ['.member', '.member-pseudo'],
+  ['.post', '.post-profile-name'],
+  ['.profile', '.profile-pseudo'],
+];
 
 const createEl = (tag, className, text) => {
   const el = document.createElement(tag);
@@ -291,6 +305,12 @@ const createEl = (tag, className, text) => {
 
 const createDiv = (className, text) => createEl('div', className, text);
 const strongEl = text => createEl('strong', '', text);
+
+const once = (el, key) => {
+  if (el.dataset[key]) return false;
+  el.dataset[key] = 'done';
+  return true;
+};
 
 const own = (system, selector) =>
   qq(selector, system).filter(
@@ -436,11 +456,11 @@ async function copyText(text) {
   }
 }
 
-function fetchProfileDoc(href) {
+function fetchDoc(href) {
   const url = new URL(href, location.href).href;
 
-  if (!profileDocs.has(url)) {
-    profileDocs.set(
+  if (!docCache.has(url)) {
+    docCache.set(
       url,
       fetch(url)
         .then(response => {
@@ -449,12 +469,12 @@ function fetchProfileDoc(href) {
         })
         .then(html => new DOMParser().parseFromString(html, 'text/html'))
         .catch(() => {
-          profileDocs.delete(url);
+          docCache.delete(url);
           return null;
         })
     );
   }
-  return profileDocs.get(url);
+  return docCache.get(url);
 }
 
 function highlight() {
@@ -478,7 +498,7 @@ const parentBackground = el => {
 
 function fixFieldBackgrounds() {
   LIGHT ??= (() => {
-    const probe = createEl('div');
+    const probe = createDiv();
     probe.style.cssText = 'background-color:var(--light);display:none';
     document.body.append(probe);
     const color = getComputedStyle(probe).backgroundColor;
@@ -506,6 +526,7 @@ function observeBody() {
       enhanceEditors();
       fixFieldBackgrounds();
       replaceMentionAt();
+      showNotiffiRegistered();
     });
   }).observe(document.body, { childList: true, subtree: true });
 }
@@ -611,8 +632,7 @@ function unwrapTabs() {
 
 function formatFieldLabels() {
   qq('dt').forEach(dt => {
-    if (dt.dataset.formatted || dt.closest('.codebox')) return;
-    dt.dataset.formatted = 'done';
+    if (dt.closest('.codebox') || !once(dt, 'formatted')) return;
 
     const label = q(':scope > label', dt) ?? dt;
     label.innerHTML = label.innerHTML
@@ -626,9 +646,8 @@ function formatFieldLabels() {
 function simplifyImageFields() {
   qq('input[id$="_alternative"]').forEach(alternative => {
     const dd = alternative.closest('dd');
-    if (!dd || dd.dataset.simplified) return;
+    if (!dd || !once(dd, 'simplified')) return;
 
-    dd.dataset.simplified = 'done';
     alternative.type = 'hidden';
 
     qq(':scope > br', dd).forEach(br => br.remove());
@@ -683,7 +702,7 @@ function trimForumLinks() {
 
 function addContactSpans(root = document) {
   qq('.profile-contact a', root).forEach(link => {
-    if (!q(':scope > span', link)) link.append(document.createElement('span'));
+    if (!q(':scope > span', link)) link.append(createEl('span'));
   });
 }
 
@@ -945,7 +964,7 @@ function initBlockToggles() {
 }
 
 function initAdminPanels() {
-  const overlay = createEl('div', 'admin-overlay');
+  const overlay = createDiv('admin-overlay');
 
   document.addEventListener('click', e => {
     if (e.target.closest('.admin-close')) {
@@ -1090,7 +1109,7 @@ function setFieldValue(el, field, value) {
     textNodes.forEach(node => node.remove());
 
     if (value) {
-      const img = document.createElement('img');
+      const img = createEl('img');
       img.src = value;
       el.prepend(img);
     }
@@ -1175,12 +1194,23 @@ function buildFamilyRow(el) {
   fillCard(el, { ...data, city1, city2 });
 }
 
-function setCharacterKeys(selector, nameSelector) {
-  qq(selector).forEach(el => {
-    const name = q(nameSelector, el)?.textContent.trim();
-    if (name) el.dataset.character = toCharacterKey(name);
+function setCharacterKeys() {
+  CHARACTER_KEYS.forEach(([selector, nameSelector]) => {
+    qq(selector).forEach(el => {
+      const name = q(nameSelector, el)?.textContent.trim();
+      if (name) el.dataset.character = toCharacterKey(name);
+    });
   });
 }
+
+function addSeparators() {
+  SEPARATED_AFTER.forEach(selector => qq(selector).forEach(el => el.after(sep())));
+}
+
+const buildRows = () => qq('.list-row[data-character]').forEach(buildRow);
+const buildFamilyRows = () => qq('.fam-row.bloc-toggle[data-family]').forEach(buildFamilyRow);
+const transformDiceMessages = () => qq('.message').forEach(transformDiceMessage);
+const applyAllIcons = () => applyIcons(ICONS);
 
 function splitPseudonyme(root = document) {
   qq(PSEUDO_SELECTOR, root).forEach(el => {
@@ -1215,8 +1245,7 @@ function linkPseudos() {
 
 function replaceMentionAt() {
   qq('.mentiontag').forEach(a => {
-    if (a.dataset.mention) return;
-    a.dataset.mention = 'done';
+    if (!once(a, 'mention')) return;
 
     const first = a.firstChild;
     if (first?.nodeType === Node.TEXT_NODE) {
@@ -1353,7 +1382,7 @@ function transformDiceMessage(el) {
 
   const list = createDiv('dice-results');
   dice.forEach(value => {
-    const row = document.createElement('div');
+    const row = createDiv();
     row.append('Face ', strongEl(value), rules ? `: ${rules[value] ?? DICE_DEFAULT}` : '');
     list.append(row);
   });
@@ -1426,8 +1455,9 @@ function initAges(root = document) {
 }
 
 function buildCount(count, label) {
-  const div = document.createElement('div');
-  div.append(strongEl(count), `${label}${count > 1 ? 's' : ''}`);
+  const text = Array.isArray(label) ? label[count > 1 ? 1 : 0] : `${label}${count > 1 ? 's' : ''}`;
+  const div = createDiv();
+  div.append(strongEl(count), text);
   return div;
 }
 
@@ -1436,7 +1466,7 @@ async function loadNewestUserAvatar() {
   const target = q('#newest-user-avatar');
   if (!href || !target) return;
 
-  const doc = await fetchProfileDoc(href);
+  const doc = await fetchDoc(href);
   const avatar = doc && q('.profile-avatar img', doc);
   if (avatar) target.replaceChildren(document.importNode(avatar, true));
 }
@@ -1579,8 +1609,7 @@ function initForumList() {
 
 function initForumPreviews() {
   qq('.forumlist:has(.forum-loc)').forEach(list => {
-    if (list.dataset.previews) return;
-    list.dataset.previews = 'done';
+    if (!once(list, 'previews')) return;
 
     const forums = qq('.forum-loc', list);
     const box = createDiv('forum-previews');
@@ -1682,7 +1711,7 @@ function initProfileOverview() {
     close();
     const id = requestId;
 
-    const doc = await fetchProfileDoc(link.href);
+    const doc = await fetchDoc(link.href);
     if (id !== requestId) return;
 
     const head = doc && q('.profile-head', doc);
@@ -1724,25 +1753,44 @@ function initProfileOverview() {
   });
 }
 
+const MONTHS = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'];
+const POST_DATE = '.post-icons .fi-ts-calendar-days + span';
+const DATE_PATTERN = /(\d{1,2})\s+([^\s\d,.-]+)\.?\s+(\d{4})/;
+const RP_REGISTERED = ['non recensé', 'recensé'];
+
 const RP_SEARCHES = [
   {
     path: 'st',
     rows: '.topic',
     key: row => q('a[href*="/t"]', row)?.getAttribute('href'),
     className: 'rp-topics',
-    label: ' sujet rp',
+    label: [' sujet rp', ' sujets rp'],
   },
   {
     path: 'spa',
     rows: '.post',
     key: row => row.id || q('a[href*="#"]', row)?.getAttribute('href'),
     className: 'rp-posts',
-    label: ' réponse rp',
+    label: [' réponse rp', ' réponses rp'],
   },
 ];
 
+const isRpRow = (row, forums) =>
+  qq('a[href*="/f"]', row).some(a => forums.has(getForumId(a.getAttribute('href'))));
+
+function parsePostDate(row) {
+  const text = q(POST_DATE, row)?.textContent ?? row.textContent;
+  const [, , name, year] = text.match(DATE_PATTERN) ?? [];
+  if (!name) return null;
+
+  const normalized = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const month = MONTHS.findIndex(m => normalized.startsWith(m));
+
+  return month < 0 ? null : { month, year: Number(year) };
+}
+
 async function getRpForums() {
-  const doc = await fetchProfileDoc('/');
+  const doc = await fetchDoc('/');
   if (!doc) return null;
 
   const ids = new Set();
@@ -1757,19 +1805,15 @@ async function getRpForums() {
   return ids;
 }
 
-async function countRpRows(userId, { path, rows, key }, forums) {
+async function* crawlSearch(userId, path) {
   const queue = [new URL(`/${path}/u${userId}`, location.origin).href];
   const seen = new Set(queue);
-  const counted = new Set();
 
   while (queue.length) {
-    const doc = await fetchProfileDoc(queue.shift());
-    if (!doc) return null;
+    const doc = await fetchDoc(queue.shift());
+    if (!doc) return;
 
-    qq(rows, doc).forEach(row => {
-      const inRp = qq('a[href*="/f"]', row).some(a => forums.has(getForumId(a.getAttribute('href'))));
-      if (inRp) counted.add(key(row) ?? row.textContent.trim());
-    });
+    yield doc;
 
     qq(`a[href^="/${path}/u${userId}"]`, doc).forEach(a => {
       const url = new URL(a.getAttribute('href'), location.origin).href;
@@ -1779,7 +1823,40 @@ async function countRpRows(userId, { path, rows, key }, forums) {
       queue.push(url);
     });
   }
-  return counted.size;
+}
+
+async function countRpRows(userId, { path, rows, key }, forums) {
+  const counted = new Set();
+  let pages = 0;
+
+  for await (const doc of crawlSearch(userId, path)) {
+    pages++;
+
+    qq(rows, doc).forEach(row => {
+      if (isRpRow(row, forums)) counted.add(key(row) ?? row.textContent.trim());
+    });
+  }
+
+  return pages ? counted.size : null;
+}
+
+async function hasPostedThisMonth(userId, forums) {
+  const { path, rows } = RP_SEARCHES.find(search => search.path === 'spa');
+  const now = new Date();
+  let pages = 0;
+
+  for await (const doc of crawlSearch(userId, path)) {
+    pages++;
+
+    for (const row of qq(rows, doc)) {
+      if (!isRpRow(row, forums)) continue;
+
+      const date = parsePostDate(row);
+      if (date?.month === now.getMonth() && date.year === now.getFullYear()) return true;
+    }
+  }
+
+  return pages ? false : null;
 }
 
 async function initRpStats() {
@@ -1799,6 +1876,38 @@ async function initRpStats() {
     div.className = search.className;
     box.append(div);
   });
+
+  const registered = await hasPostedThisMonth(userId, forums);
+  if (registered === null) return;
+
+  box.append(createDiv('registered', RP_REGISTERED[Number(registered)]));
+}
+
+let ownRegistration;
+
+const getOwnRegistration = () =>
+  (ownRegistration ??= (async () => {
+    const userId = Number(user.user_id);
+    if (!(userId > 0)) return null;
+
+    const forums = await getRpForums();
+    return forums?.size ? hasPostedThisMonth(userId, forums) : null;
+  })());
+
+async function showNotiffiRegistered() {
+  const head = q('.notiffi_head_data');
+  if (!head) return;
+
+  const span = q('.notiffi_head_registered', head) ?? head.appendChild(createEl('span', 'notiffi_head_registered'));
+  if (!once(span, 'registered')) return;
+
+  const registered = await getOwnRegistration();
+  if (registered === null) {
+    span.remove();
+    return;
+  }
+
+  span.textContent = RP_REGISTERED[Number(registered)];
 }
 
 const safe = fn => {
@@ -1819,18 +1928,12 @@ onReady(() =>
     initPageContext,
     replaceBreadcrumbSeparators,
     cloneMemberPseudo,
-    () => qq('.fc-pres-pseudo prenom').forEach(p => p.after(sep())),
-    () => qq('.fc-second-title-main').forEach(p => p.after(sep())),
-    () => qq('.timeline-date').forEach(p => p.after(sep())),
-    () => qq('.page-filters').forEach(p => p.after(sep())),
-    () => qq('#privmsgs-menu div:not(:last-of-type)').forEach(p => p.after(sep())),
-    () => qq('.fam-row.bloc-toggle[data-family]').forEach(buildFamilyRow),
-    () => qq('.message').forEach(transformDiceMessage),
-    () => setCharacterKeys('.member', '.member-pseudo'),
-    () => setCharacterKeys('.post', '.post-profile-name'),
-    () => setCharacterKeys('.profile', '.profile-pseudo'),
+    addSeparators,
+    buildFamilyRows,
+    transformDiceMessages,
+    setCharacterKeys,
     fillAllCards,
-    () => qq('.list-row[data-character]').forEach(buildRow),
+    buildRows,
     splitPseudonyme,
     initAges,
     initBoardStats,
@@ -1848,7 +1951,7 @@ onReady(() =>
     countToggleRows,
     formatMemberPosts,
     highlight,
-    () => applyIcons(ICONS),
+    applyAllIcons,
     replaceZodiacIcons,
     replaceTopicLabels,
     enhanceEditors,
@@ -1882,6 +1985,7 @@ onReady(() =>
     markProfileLinks,
     initProfileOverview,
     initRpStats,
+    showNotiffiRegistered,
     addUsernameToNotiffiButton,
   ].forEach(safe)
 );

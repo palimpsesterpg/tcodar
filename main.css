@@ -3891,7 +3891,7 @@ season {
     align-items: center;
     -webkit-animation: notiffiFadeIn 0.3s ease-in-out;
     animation: notiffiFadeIn 0.3s ease-in-out;
-    background-color: var(--light)
+    background-color: var(--dark-light)
 }
 
 .notification:hover {

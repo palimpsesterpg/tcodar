@@ -1903,14 +1903,14 @@ const RP_SEARCHES = [{
     rows: '.topic',
     key: row => q('a[href*="/t"]', row) ?.getAttribute('href'),
     className: 'rp-topics',
-    label: ' sujet',
+    label: ' sujet rp',
   },
   {
     path: 'spa',
     rows: '.post',
     key: row => row.id || q('a[href*="#"]', row) ?.getAttribute('href'),
     className: 'rp-posts',
-    label: ' message',
+    label: ' réponse rp',
   },
 ];
 

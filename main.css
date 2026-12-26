@@ -314,7 +314,7 @@
 
 [data-color-scheme="dark"] :is([class^="group-"], [class*=" group-"], .carmine, .bronze, .saffron, .emerald, .majorelle, .heliotrope) {
     --group-color: color-mix(in srgb, var(--group-base) 80%, white);
-    --group-second-color: oklch(from var(--group-color) l c calc(h + 180));
+    --group-second-color: color-mix(in srgb, oklch(from var(--group-base) l c calc(h + 180)) 80%, white);
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, black);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, black);
@@ -324,7 +324,7 @@
     --group-second-color-100: color-mix(in srgb, var(--group-second-color) 20%, black);
     --group-second-color-200: color-mix(in srgb, var(--group-second-color) 40%, black);
     --group-second-color-300: color-mix(in srgb, var(--group-second-color) 60%, black);
-    --group-second-color-400: var(--group-second-color);
+    --group-second-color-400: oklch(from var(--group-base) l c calc(h + 180));
 
     --group-color-600: color-mix(in srgb, var(--group-color) 80%, white);
     --group-color-700: color-mix(in srgb, var(--group-color) 60%, white);

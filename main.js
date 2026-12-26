@@ -505,6 +505,7 @@ function observeBody() {
       markProfileLinks();
       enhanceEditors();
       fixFieldBackgrounds();
+      replaceMentionAt();
     });
   }).observe(document.body, { childList: true, subtree: true });
 }
@@ -1197,26 +1198,31 @@ function splitPseudonyme(root = document) {
   });
 }
 
-function prefixPseudos() {
+function linkPseudos() {
   const characters = getCharacters();
 
   qq('.list-row [data-field="pseudo"]').forEach(el => {
-    if (q('a.mentiontag', el)) return;
+    if (q('a', el)) return;
 
     const data = characters[el.closest('.list-row')?.dataset.character];
-    const name = el.textContent.trim();
+    if (!data?.id) return;
 
-    if (!data?.id) {
-      el.textContent = `@${name}`;
-      return;
-    }
-
-    const a = createEl('a', 'mentiontag', `@${name}`);
+    const a = createEl('a', '', el.textContent.trim());
     a.href = `/u${data.id}`;
-    a.rel = 'nofollow';
-    a.dataset.id = data.id;
-    a.title = `Voir le profil : ${name}`;
     el.replaceChildren(a);
+  });
+}
+
+function replaceMentionAt() {
+  qq('.mentiontag').forEach(a => {
+    if (a.dataset.mention) return;
+    a.dataset.mention = 'done';
+
+    const first = a.firstChild;
+    if (first?.nodeType === Node.TEXT_NODE) {
+      first.nodeValue = first.nodeValue.replace(/^\s*@\s*/, '');
+    }
+    a.prepend(createEl('i', 'fi fi-ts-bookmark'));
   });
 }
 
@@ -1835,7 +1841,8 @@ onReady(() =>
     numberSpans,
     loadNewestUserAvatar,
     replaceEmojis,
-    prefixPseudos,
+    linkPseudos,
+    replaceMentionAt,
     groupPlayers,
     sortListRows,
     countToggleRows,

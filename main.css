@@ -248,7 +248,7 @@
 .majorelle,
 .heliotrope {
     --group-color: var(--group-base);
-    --group-second-color: oklch(from var(--group-color) l c 0.5);
+    --group-second-color: oklch(from var(--group-color) calc(1 - l) c calc(h + 180));
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, white);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, white);
@@ -314,7 +314,7 @@
 
 [data-color-scheme="dark"] :is([class^="group-"], [class*=" group-"], .carmine, .bronze, .saffron, .emerald, .majorelle, .heliotrope) {
     --group-color: color-mix(in srgb, var(--group-base) 80%, white);
-    --group-second-color: oklch(from var(--group-base) l c 0.5);
+    --group-second-color: oklch(from var(--group-color) calc(1 - l) c calc(h + 180));
 
     --group-color-100: color-mix(in srgb, var(--group-color) 20%, black);
     --group-color-200: color-mix(in srgb, var(--group-color) 40%, black);
@@ -2590,7 +2590,7 @@ group-rank {
     border-radius: 100%;
     padding: var(--2xsmall);
     border: 0.5px solid var(--group-color);
-    background-color: var(--light);
+    background-color: var(--light)
 }
 
 .member-infos {

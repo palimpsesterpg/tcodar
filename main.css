@@ -50,10 +50,10 @@
     --co1-200: color-mix(in srgb, var(--co1) 40%, white);
     --co1-300: color-mix(in srgb, var(--co1) 60%, white);
     --co1-400: color-mix(in srgb, var(--co1) 80%, white);
-    --co1-600: color-mix(in srgb, var(--co1) 80%, black);
-    --co1-700: color-mix(in srgb, var(--co1) 60%, black);
-    --co1-800: color-mix(in srgb, var(--co1) 40%, black);
-    --co1-900: color-mix(in srgb, var(--co1) 20%, black);
+    --co1-600: color-mix(in srgb, var(--co1) 90%, black);
+    --co1-700: color-mix(in srgb, var(--co1) 80%, black);
+    --co1-800: color-mix(in srgb, var(--co1) 70%, black);
+    --co1-900: color-mix(in srgb, var(--co1) 60%, black);
 
     --co1-op25: color-mix(in srgb, var(--co1) 25%, transparent);
     --co1-op50: color-mix(in srgb, var(--co1) 50%, transparent);
@@ -64,10 +64,10 @@
     --co2-200: color-mix(in srgb, var(--co2) 40%, white);
     --co2-300: color-mix(in srgb, var(--co2) 60%, white);
     --co2-400: color-mix(in srgb, var(--co2) 80%, white);
-    --co2-600: color-mix(in srgb, var(--co2) 80%, black);
-    --co2-700: color-mix(in srgb, var(--co2) 60%, black);
-    --co2-800: color-mix(in srgb, var(--co2) 40%, black);
-    --co2-900: color-mix(in srgb, var(--co2) 20%, black);
+    --co2-600: color-mix(in srgb, var(--co2) 90%, black);
+    --co2-700: color-mix(in srgb, var(--co2) 80%, black);
+    --co2-800: color-mix(in srgb, var(--co2) 70%, black);
+    --co2-900: color-mix(in srgb, var(--co2) 60%, black);
 
     --co2-op25: color-mix(in srgb, var(--co2) 25%, transparent);
     --co2-op50: color-mix(in srgb, var(--co2) 50%, transparent);
@@ -78,10 +78,10 @@
     --co3-200: color-mix(in srgb, var(--co3) 40%, white);
     --co3-300: color-mix(in srgb, var(--co3) 60%, white);
     --co3-400: color-mix(in srgb, var(--co3) 80%, white);
-    --co3-600: color-mix(in srgb, var(--co3) 80%, black);
-    --co3-700: color-mix(in srgb, var(--co3) 60%, black);
-    --co3-800: color-mix(in srgb, var(--co3) 40%, black);
-    --co3-900: color-mix(in srgb, var(--co3) 20%, black);
+    --co3-600: color-mix(in srgb, var(--co3) 90%, black);
+    --co3-700: color-mix(in srgb, var(--co3) 80%, black);
+    --co3-800: color-mix(in srgb, var(--co3) 70%, black);
+    --co3-900: color-mix(in srgb, var(--co3) 60%, black);
 
     --co3-op25: color-mix(in srgb, var(--co3) 25%, transparent);
     --co3-op50: color-mix(in srgb, var(--co3) 50%, transparent);
@@ -147,10 +147,10 @@
     --co2: color-mix(in srgb, oklch(from var(--co2-base) l c calc(h + 180)) 80%, white);
     --co3: color-mix(in srgb, oklch(from var(--co3-base) l c calc(h + 180)) 80%, white);
 
-    --co1-100: color-mix(in srgb, var(--co1) 20%, black);
-    --co1-200: color-mix(in srgb, var(--co1) 40%, black);
-    --co1-300: color-mix(in srgb, var(--co1) 60%, black);
-    --co1-400: color-mix(in srgb, var(--co1) 80%, black);
+    --co1-100: color-mix(in srgb, var(--co1) 60%, black);
+    --co1-200: color-mix(in srgb, var(--co1) 70%, black);
+    --co1-300: color-mix(in srgb, var(--co1) 80%, black);
+    --co1-400: color-mix(in srgb, var(--co1) 90%, black);
     --co1-600: color-mix(in srgb, var(--co1) 80%, white);
     --co1-700: color-mix(in srgb, var(--co1) 60%, white);
     --co1-800: color-mix(in srgb, var(--co1) 40%, white);
@@ -160,10 +160,10 @@
     --co1-op75: color-mix(in srgb, var(--co1) 25%, transparent);
     --co1-op90: color-mix(in srgb, var(--co1) 10%, transparent);
 
-    --co2-100: color-mix(in srgb, var(--co2) 20%, black);
-    --co2-200: color-mix(in srgb, var(--co2) 40%, black);
-    --co2-300: color-mix(in srgb, var(--co2) 60%, black);
-    --co2-400: color-mix(in srgb, var(--co2) 80%, black);
+    --co2-100: color-mix(in srgb, var(--co2) 60%, black);
+    --co2-200: color-mix(in srgb, var(--co2) 70%, black);
+    --co2-300: color-mix(in srgb, var(--co2) 80%, black);
+    --co2-400: color-mix(in srgb, var(--co2) 90%, black);
     --co2-600: color-mix(in srgb, var(--co2) 80%, white);
     --co2-700: color-mix(in srgb, var(--co2) 60%, white);
     --co2-800: color-mix(in srgb, var(--co2) 40%, white);
@@ -173,10 +173,10 @@
     --co2-op75: color-mix(in srgb, var(--co2) 25%, transparent);
     --co2-op90: color-mix(in srgb, var(--co2) 10%, transparent);
 
-    --co3-100: color-mix(in srgb, var(--co3) 20%, black);
-    --co3-200: color-mix(in srgb, var(--co3) 40%, black);
-    --co3-300: color-mix(in srgb, var(--co3) 60%, black);
-    --co3-400: color-mix(in srgb, var(--co3) 80%, black);
+    --co3-100: color-mix(in srgb, var(--co3) 60%, black);
+    --co3-200: color-mix(in srgb, var(--co3) 70%, black);
+    --co3-300: color-mix(in srgb, var(--co3) 80%, black);
+    --co3-400: color-mix(in srgb, var(--co3) 90%, black);
     --co3-600: color-mix(in srgb, var(--co3) 80%, white);
     --co3-700: color-mix(in srgb, var(--co3) 60%, white);
     --co3-800: color-mix(in srgb, var(--co3) 40%, white);
@@ -186,19 +186,18 @@
     --co3-op75: color-mix(in srgb, var(--co3) 25%, transparent);
     --co3-op90: color-mix(in srgb, var(--co3) 10%, transparent);
 
-    --light: color-mix(in srgb, black 87.5%, white);
-    --dark-light: color-mix(in srgb, black 85%, white);
-    --darker-light: color-mix(in srgb, black 80%, white);
+    --light: color-mix(in srgb, black 75%, white);
+    --dark-light: color-mix(in srgb, black 70%, white);
+    --darker-light: color-mix(in srgb, black 65%, white);
 
-    --lighter-neutral: color-mix(in srgb, black 75%, grey);
-    --light-neutral: color-mix(in srgb, black 67.5%, grey);
-    --neutral: color-mix(in srgb, black 50%, grey);
-    --dark-neutral: color-mix(in srgb, black 37.5%, grey);
-    --darker-neutral: color-mix(in srgb, black 25%, grey);
+    --darker-neutral: color-mix(in srgb, white 75%, grey);
+    --dark-neutral: color-mix(in srgb, white 67.5%, grey);
+    --light-neutral: color-mix(in srgb, white 37.5%, grey);
+    --lighter-neutral: color-mix(in srgb, white 25%, grey);
 
-    --lighter-dark: color-mix(in srgb, black 45%, white);
-    --light-dark: color-mix(in srgb, black 40%, white);
-    --dark: color-mix(in srgb, black 35%, white)
+    --lighter-dark: color-mix(in srgb, black 35%, white);
+    --light-dark: color-mix(in srgb, black 30%, white);
+    --dark: color-mix(in srgb, black 25%, white)
 }
 
 .group-test {
@@ -260,15 +259,15 @@
     --group-second-color-300: color-mix(in srgb, var(--group-second-color) 60%, white);
     --group-second-color-400: color-mix(in srgb, var(--group-second-color) 80%, white);
 
-    --group-color-600: color-mix(in srgb, var(--group-color) 80%, black);
-    --group-color-700: color-mix(in srgb, var(--group-color) 60%, black);
-    --group-color-800: color-mix(in srgb, var(--group-color) 40%, black);
-    --group-color-900: color-mix(in srgb, var(--group-color) 20%, black);
+    --group-color-600: color-mix(in srgb, var(--group-color) 90%, black);
+    --group-color-700: color-mix(in srgb, var(--group-color) 80%, black);
+    --group-color-800: color-mix(in srgb, var(--group-color) 70%, black);
+    --group-color-900: color-mix(in srgb, var(--group-color) 60%, black);
 
-    --group-second-color-600: color-mix(in srgb, var(--group-second-color) 80%, black);
-    --group-second-color-700: color-mix(in srgb, var(--group-second-color) 60%, black);
-    --group-second-color-800: color-mix(in srgb, var(--group-second-color) 40%, black);
-    --group-second-color-900: color-mix(in srgb, var(--group-second-color) 20%, black);
+    --group-second-color-600: color-mix(in srgb, var(--group-second-color) 90%, black);
+    --group-second-color-700: color-mix(in srgb, var(--group-second-color) 80%, black);
+    --group-second-color-800: color-mix(in srgb, var(--group-second-color) 70%, black);
+    --group-second-color-900: color-mix(in srgb, var(--group-second-color) 60%, black);
 
     --group-color-op25: color-mix(in srgb, var(--group-color) 25%, transparent);
     --group-color-op50: color-mix(in srgb, var(--group-color) 50%, transparent);
@@ -301,10 +300,10 @@
     --fam-color-300: color-mix(in srgb, var(--fam-color) 60%, white);
     --fam-color-400: color-mix(in srgb, var(--fam-color) 80%, white);
 
-    --fam-color-600: color-mix(in srgb, var(--fam-color) 80%, black);
-    --fam-color-700: color-mix(in srgb, var(--fam-color) 60%, black);
-    --fam-color-800: color-mix(in srgb, var(--fam-color) 40%, black);
-    --fam-color-900: color-mix(in srgb, var(--fam-color) 20%, black);
+    --fam-color-600: color-mix(in srgb, var(--fam-color) 90%, black);
+    --fam-color-700: color-mix(in srgb, var(--fam-color) 80%, black);
+    --fam-color-800: color-mix(in srgb, var(--fam-color) 70%, black);
+    --fam-color-900: color-mix(in srgb, var(--fam-color) 60%, black);
 
     --fam-color-op25: color-mix(in srgb, var(--fam-color) 25%, transparent);
     --fam-color-op50: color-mix(in srgb, var(--fam-color) 50%, transparent);
@@ -316,15 +315,15 @@
     --group-color: color-mix(in srgb, var(--group-base) 80%, white);
     --group-second-color: color-mix(in srgb, oklch(from var(--group-base) l c calc(h + 180)) 80%, white);
 
-    --group-color-100: color-mix(in srgb, var(--group-color) 20%, black);
-    --group-color-200: color-mix(in srgb, var(--group-color) 40%, black);
-    --group-color-300: color-mix(in srgb, var(--group-color) 60%, black);
-    --group-color-400: var(--group-base);
+    --group-color-100: color-mix(in srgb, var(--group-color) 60%, black);
+    --group-color-200: color-mix(in srgb, var(--group-color) 70%, black);
+    --group-color-300: color-mix(in srgb, var(--group-color) 80%, black);
+    --group-color-400: color-mix(in srgb, var(--group-color) 90%, black);
 
-    --group-second-color-100: color-mix(in srgb, var(--group-second-color) 20%, black);
-    --group-second-color-200: color-mix(in srgb, var(--group-second-color) 40%, black);
-    --group-second-color-300: color-mix(in srgb, var(--group-second-color) 60%, black);
-    --group-second-color-400: oklch(from var(--group-base) l c calc(h + 180));
+    --group-second-color-100: color-mix(in srgb, var(--group-second-color) 60%, black);
+    --group-second-color-200: color-mix(in srgb, var(--group-second-color) 70%, black);
+    --group-second-color-300: color-mix(in srgb, var(--group-second-color) 80%, black);
+    --group-second-color-400: color-mix(in srgb, var(--group-second-color) 90%, black);
 
     --group-color-600: color-mix(in srgb, var(--group-color) 80%, white);
     --group-color-700: color-mix(in srgb, var(--group-color) 60%, white);
@@ -350,8 +349,8 @@
 [data-color-scheme="dark"] :is(.family, .corporation, .fam-row) {
     --fam-color: color-mix(in srgb, var(--fam-base) 80%, white);
 
-    --fam-color-100: color-mix(in srgb, var(--fam-color) 20%, black);
-    --fam-color-200: color-mix(in srgb, var(--fam-color) 40%, black);
+    --fam-color-100: color-mix(in srgb, var(--fam-color) 90%, black);
+    --fam-color-200: color-mix(in srgb, var(--fam-color) 70%, black);
     --fam-color-300: color-mix(in srgb, var(--fam-color) 60%, black);
     --fam-color-400: var(--fam-base);
 

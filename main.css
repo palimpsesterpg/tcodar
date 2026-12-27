@@ -5871,10 +5871,12 @@ div.award::before {
 
 @keyframes notif {
     0% {
-        background-color: var(--co2-100)
+        background-color: var(--co2-200);
+        color: var(--co2)
     }
 
     100% {
-        background-color: var(--co3-100)
+        background-color: var(--co3-200);
+        color: var(--co3)
     }
 }

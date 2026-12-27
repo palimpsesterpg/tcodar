@@ -2057,7 +2057,18 @@ const isRpRow = (row, forums) =>
     qq('a[href*="/f"]', row).some(a => forums.has(getForumId(a.getAttribute('href'))));
 
 function parsePostDate(row) {
-    const text = q('.post-profile', row)?.textContent ?? row.textContent;
+        const text = q('.post-profile', row)?.textContent ?? row.textContent;
+    const relative = text.match(/aujourd.hui|hier/i)?.[0].toLowerCase();
+
+    if (relative) {
+        const date = new Date();
+        if (relative === 'hier') date.setDate(date.getDate() - 1);
+        return {
+            month: date.getMonth(),
+            year: date.getFullYear()
+        };
+    }
+
     const [, , name, year] = text.match(DATE_PATTERN) ?? [];
     if (!name) return null;
 

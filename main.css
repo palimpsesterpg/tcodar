@@ -727,12 +727,12 @@ a:hover {
 }
 
 #page-navbar {
-    width: 5rem;
+    width: 4rem;
     height: 100%;
     z-index: 999;
     position: fixed;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     flex-direction: column
 }

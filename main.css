@@ -3671,7 +3671,11 @@ season {
     height: var(--large);
     width: var(--large);
     display: flex;
-    font-size: var(--medium)
+    font-size: var(--small);
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 0;
+    color: var(--light)
 }
 
 .unread_count:not(:empty)::before,
@@ -5871,12 +5875,14 @@ div.award::before {
 
 @keyframes notif {
     0% {
-        background-color: var(--co2-200);
-        color: var(--co2)
+        background-color: var(--co2)
+    }
+
+    50% {
+        background-color: var(--co3);
     }
 
     100% {
-        background-color: var(--co3-200);
-        color: var(--co3)
+        background-color: var(--co2)
     }
 }

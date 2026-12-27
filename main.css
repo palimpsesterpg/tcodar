@@ -3666,7 +3666,7 @@ season {
 
 #page-navbar:hover #notiffi_button:has(.unread_count:not(:empty)) i::before,
 #page-navbar:hover .inbox:has(.mainmenu-count:not(:empty)) i::before {
-    animation: notif 0.5s infinite alternate;
+    animation: notif 5s infinite;
     border-radius: 100%;
     height: var(--large);
     width: var(--large);
@@ -5871,10 +5871,10 @@ div.award::before {
 
 @keyframes notif {
     0% {
-        background-color: var(--co2-200)
+        background-color: var(--co2-100)
     }
 
     100% {
-        color: var(--co3-200)
+        background-color: var(--co3-100)
     }
 }

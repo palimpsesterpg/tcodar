@@ -431,7 +431,7 @@
 
     #page-navbar {
         width: 100% !important;
-        height: 5rem !important;
+        height: 4rem !important;
         flex-direction: row !important
     }
 
@@ -727,7 +727,7 @@ a:hover {
 }
 
 #page-navbar {
-    width: 4rem;
+    width: 2rem;
     height: 100%;
     z-index: 999;
     position: fixed;
@@ -735,6 +735,10 @@ a:hover {
     align-items: flex-end;
     justify-content: center;
     flex-direction: column
+}
+
+#page-navbar:hover {
+    width: 4rem
 }
 
 #page-navbar * {
@@ -750,13 +754,12 @@ a:hover {
     width: 0.5rem;
     padding: var(--large);
     display: flex;
-    background-color: var(--white-op50);
+    background-color: var(--white-op75);
     align-items: center;
     justify-content: flex-start;
     flex-direction: column;
-    backdrop-filter: blur(2px);
-    border: 0.5px solid var(--white-op50);
-    mix-blend-mode: difference;
+    backdrop-filter: blur(3px);
+    border: 0.5px solid transparent;
     gap: var(--large)
 }
 
@@ -773,7 +776,6 @@ a:hover {
 
 #page-navbar:hover>div>* {
     font-size: var(--large);
-    text-shadow: 1px 1px var(--light);
     color: var(--dark)
 }
 
@@ -814,7 +816,7 @@ a:hover {
     display: flex
 }
 
-.mainmenu#notiffi_button {
+.mainmenu {
     cursor: pointer;
     position: relative;
     display: flex;
@@ -3666,15 +3668,15 @@ season {
     z-index: 9999
 }
 
-#page-navbar:hover #notiffi_button:has(.unread_count:not(:empty)) i::before,
-#page-navbar:hover .inbox:has(.mainmenu-count:not(:empty)) i::before {
+#page-navbar:hover #notiffi_button:has(.unread_count:not(:empty))::after,
+#page-navbar:hover .inbox:has(.mainmenu-count:not(:empty))::after {
     animation: notif 2.5s infinite;
     border-radius: 100%;
     height: var(--2xsmall);
     width: var(--2xsmall);
-    display: flex;
-    align-items: center;
-    justify-content: center
+    position: absolute;
+    bottom: 0;
+    right: 0
 }
 
 .unread_count:not(:empty)::before,

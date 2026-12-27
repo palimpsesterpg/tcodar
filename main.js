@@ -2054,8 +2054,6 @@ const getOwnRegistration = () =>
     return forums?.size ? isRegistered(userId, forums) : null;
   })());
 
-const PM_INBOX = '/privmsg?folder=inbox';
-
 const NOTIFFI_STATS = [
   ['notiffi_head_pts', 'user_points', [' point', ' points']],
   ['notiffi_head_msg', 'user_posts', [' message', ' messages']],
@@ -2081,18 +2079,18 @@ function linkNotiffiProfile() {
   pseudo.append(link);
 }
 
-const PM_LABEL = /^MPs?$/i;
-
 function getPrivateMessageCount() {
-  const label = qq('#fa_usermenu td.first').find(cell => PM_LABEL.test(cell.textContent.trim()));
-  const count = Number(label?.parentElement.querySelector('.bold')?.textContent);
-  return Number.isFinite(count) ? count : Number(user.user_nb_privmsg) || 0;
+  const unreadEl = q('.d-none .toread-message') || q('.d-none a[href="/privmsg?folder=inbox"]');
+  if (!unreadEl) return 0;
+
+  const match = unreadEl.textContent.match(/\d+/);
+  return match ? Number(match[0]) : 0;
 }
 
 function showPrivateMessageCount() {
   const count = getPrivateMessageCount();
 
-  qq(`a.mainmenu[href="${PM_INBOX}"]`).forEach(link => {
+  qq(`a.mainmenu[href="${PM_INBOX}"]:not(.d-none a)`).forEach(link => {
     const badge = q('.mainmenu-count', link);
 
     if (!count) return badge?.remove();
@@ -2100,6 +2098,7 @@ function showPrivateMessageCount() {
     link.append(createEl('span', 'mainmenu-count', count));
   });
 }
+
 
 async function showNotiffiRegistered(head) {
   const span = q('.notiffi_head_registered', head) ?? head.appendChild(createEl('span', 'notiffi_head_registered'));

@@ -437,17 +437,15 @@
 
     #page-navbar>div {
         flex-direction: row !important;
-        background-color: var(--white-op25) !important;
+        background-color: var(--white-op75) !important;
         border: 0.5px solid var(--light) !important;
         height: 3rem !important;
-        width: auto !important;
-        border-color: var(--light) !important
+        width: auto !important
     }
 
     #page-navbar>div>* {
         font-size: var(--large) !important;
-        text-shadow: 1px 1px var(--light) !important;
-        color: var(--co1) !important
+        color: var(--dark) !important
     }
 
     #page-navbar * {
@@ -727,7 +725,7 @@ a:hover {
 }
 
 #page-navbar {
-    width: 2rem;
+    width: 3rem;
     height: 100%;
     z-index: 999;
     position: fixed;
@@ -750,11 +748,12 @@ a:hover {
 }
 
 #page-navbar>div {
+    height: 2rem;
     border-radius: var(--2xlarge);
     width: 0.5rem;
     padding: var(--large);
     display: flex;
-    background-color: var(--white-op75);
+    background-color: var(--white-op25);
     align-items: center;
     justify-content: flex-start;
     flex-direction: column;
@@ -765,12 +764,13 @@ a:hover {
 
 #page-navbar:hover>div {
     width: 3rem;
+    background-color: var(--white-op75);
+    height: fit-content;
     border-color: var(--light)
 }
 
 #page-navbar>div>* {
-    position: relative;
-    font-size: var(--xsmall);
+    font-size: 0;
     color: transparent
 }
 
@@ -3670,6 +3670,7 @@ season {
 
 #page-navbar:hover #notiffi_button:has(.unread_count:not(:empty))::after,
 #page-navbar:hover .inbox:has(.mainmenu-count:not(:empty))::after {
+    content: '';
     animation: notif 2.5s infinite;
     border-radius: 100%;
     height: var(--2xsmall);
@@ -4553,16 +4554,23 @@ season {
 .topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-participate,
 .topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-author,
 .topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-nav,
-.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-lastpost-avatar,
-.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-lastpost {
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-lastpost-avatar {
     display: none
+}
+
+.topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-lastpost {
+    flex: 0 0 0px !important;
+    font-size: 0px !important;
+    opacity: 0;
+    display: flex
 }
 
 .topic:not(.folder_no_new, .folder_new, .folder_pm):hover .topic-lastpost {
     flex: 0 1 164.5px;
     order: -1 !important;
-    display: flex;
-    transition: flex 2s
+    font-size: var(--medium);
+    opacity: 1;
+    display: flex
 }
 
 .folder_pm {

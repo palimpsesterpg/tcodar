@@ -774,7 +774,7 @@ a:hover {
 #page-navbar:hover>div>* {
     font-size: var(--large);
     text-shadow: 1px 1px var(--light);
-    color: var(--co1)
+    color: var(--dark)
 }
 
 .mainmenu span {
@@ -3664,20 +3664,9 @@ season {
     z-index: 9999
 }
 
-#page-navbar:hover #notiffi_button:has(.unread_count:not(:empty))::before,
-#page-navbar:hover .inbox:has(.mainmenu-count:not(:empty))::before {
-    content: "";
-    position: absolute;
-    font-size: 0;
-    top: -0.5rem;
-    right: -0.5rem;
-    background-color: var(--lighter-dark);
-    border-radius: 100%;
-    height: var(--2xsmall);
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center
+#page-navbar:hover #notiffi_button:has(.unread_count:not(:empty)) i,
+#page-navbar:hover .inbox:has(.mainmenu-count:not(:empty)) i {
+    animation: notif 2.5s infinite alternate;
 }
 
 .unread_count:not(:empty)::before,
@@ -5873,4 +5862,15 @@ div.award::before {
 #hub a.lea strong::before,
 #hub a.cam strong::before {
     padding-right: var(--4xsmall)
+}
+
+@keyframes cycleCouleurs {
+  0% {
+    color: var(--co2);
+    font-size: var(--small)
+  }
+  100% {
+    background-color: var(--co3);
+    font-size: var(--large)
+  }
 }

@@ -1474,6 +1474,10 @@ a:hover {
     gap: var(--2xsmall)
 }
 
+.forum-divers .forum-description img {
+    display: non
+}
+
 .forum-description:has(> br):not(:has(> :not(br))),
 .forum-description br,
 .forum-description:empty {
@@ -4796,7 +4800,7 @@ dt required {
 }
 
 .submit-buttons {
-width: 50%;
+    width: 50%;
     display: flex;
     align-items: center;
     justify-content: space-evenly;

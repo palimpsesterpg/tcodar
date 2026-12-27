@@ -3670,14 +3670,15 @@ season {
 
 #page-navbar:hover #notiffi_button:has(.unread_count:not(:empty))::after,
 #page-navbar:hover .inbox:has(.mainmenu-count:not(:empty))::after {
-    content: '';
+content: '';
     animation: notif 2.5s infinite;
     border-radius: 100%;
     height: var(--2xsmall);
     width: var(--2xsmall);
     position: absolute;
-    bottom: 0;
-    right: 0
+    bottom: 50%;
+    transform: translateY(50%);
+    left: 1.25rem
 }
 
 .unread_count:not(:empty)::before,
@@ -4559,16 +4560,17 @@ season {
 }
 
 .topic:not(.folder_no_new, .folder_new, .folder_pm) .topic-lastpost {
-    flex: 0 0 0px !important;
-    font-size: 0px !important;
+    order: -1 !important;
+    width: 0;
+    flex: 0;
+    font-size: 0px;
     opacity: 0;
-    display: flex
+    display: flex;
 }
 
 .topic:not(.folder_no_new, .folder_new, .folder_pm):hover .topic-lastpost {
     flex: 0 1 164.5px;
-    order: -1 !important;
-    font-size: var(--medium);
+    font-size: var(--large);
     opacity: 1;
     display: flex
 }
@@ -5881,14 +5883,14 @@ div.award::before {
 
 @keyframes notif {
     0% {
-        background-color: var(--co3-300)
+        background-color: var(--dark)
     }
 
     50% {
-        background-color: var(--co3-100);
+        background-color: var(--neutral);
     }
 
     100% {
-        background-color: var(--co3-300)
+        background-color: var(--dark)
     }
 }

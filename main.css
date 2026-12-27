@@ -3822,8 +3822,8 @@ season {
     flex-wrap: wrap
 }
 
-.notiffi_head_data span:after {
-    font-size: var(--2xlarge);
+.notiffi_head_data strong {
+    font-size: var(--large);
     color: var(--group-color-400)
 }
 
@@ -3835,14 +3835,6 @@ season {
     padding-left: var(--2xsmall);
     width: 100%;
     text-align: center
-}
-
-.notiffi_head_msg:after {
-    content: " messages"
-}
-
-.notiffi_head_pts:after {
-    content: " points"
 }
 
 .notiffi_links {

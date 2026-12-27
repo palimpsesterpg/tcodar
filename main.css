@@ -3664,16 +3664,13 @@ season {
 
 #page-navbar:hover #notiffi_button:has(.unread_count:not(:empty)) i::before,
 #page-navbar:hover .inbox:has(.mainmenu-count:not(:empty)) i::before {
-    animation: notif 5s infinite;
+    animation: notif 2.5s infinite;
     border-radius: 100%;
-    height: var(--large);
-    width: var(--large);
+    height: var(--2xsmall);
+    width: var(--2xsmall);
     display: flex;
-    font-size: var(--small);
     align-items: center;
-    justify-content: center;
-    text-shadow: 0 0;
-    color: var(--light)
+    justify-content: center
 }
 
 .unread_count:not(:empty)::before,
@@ -5873,14 +5870,14 @@ div.award::before {
 
 @keyframes notif {
     0% {
-        background-color: var(--co2)
+        background-color: var(--co2-300)
     }
 
     50% {
-        background-color: var(--co3);
+        background-color: var(--co3-300);
     }
 
     100% {
-        background-color: var(--co2)
+        background-color: var(--co2-300)
     }
 }

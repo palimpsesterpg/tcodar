@@ -526,7 +526,7 @@ function observeBody() {
       enhanceEditors();
       fixFieldBackgrounds();
       replaceMentionAt();
-      showNotiffiRegistered();
+      enhanceNotiffiHead();
     });
   }).observe(document.body, { childList: true, subtree: true });
 }
@@ -1454,17 +1454,25 @@ function initAges(root = document) {
   });
 }
 
-function buildCount(count, label) {
+function buildCount(count, label, tag = 'div') {
   const text = Array.isArray(label) ? label[count > 1 ? 1 : 0] : `${label}${count > 1 ? 's' : ''}`;
-  const div = createDiv();
-  div.append(strongEl(count), text);
-  return div;
+  const el = createEl(tag);
+  el.append(strongEl(count), text);
+  return el;
 }
 
 async function loadNewestUserAvatar() {
   const href = q('#newest-user a[href^="/u"]')?.getAttribute('href');
   const target = q('#newest-user-avatar');
   if (!href || !target) return;
+
+  if (user.avatar_link && href.match(PROFILE_PATH)?.[1] === String(user.user_id)) {
+    const img = createEl('img');
+    img.src = user.avatar_link;
+    img.alt = user.username ?? '';
+    target.replaceChildren(img);
+    return;
+  }
 
   const doc = await fetchDoc(href);
   const avatar = doc && q('.profile-avatar img', doc);
@@ -1755,14 +1763,14 @@ function initProfileOverview() {
 
 const MONTHS = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'];
 const DATE_PATTERN = /(\d{1,2})\s+([^\s\d,.-]+)\.?\s+(\d{4})/;
-const RP_REGISTERED = ['non recensé.e', 'recensé.e'];
+const RP_REGISTERED = ['non recensé', 'recensé'];
 
 const CENSUS_TOPIC = '271';
 const CENSUS_POST = '702';
 const CENSUS_SECTIONS = [
-  ['registered', 'recensés.e.s'],
-  ['unregistered', 'non recensé.e.s'],
-  ['unvalidated', 'non validé.e.s'],
+  ['registered', 'recensés'],
+  ['unregistered', 'non recensés'],
+  ['unvalidated', 'non validés'],
 ];
 const CENSUS_CONCURRENCY = 4;
 
@@ -1990,10 +1998,41 @@ const getOwnRegistration = () =>
     return forums?.size ? hasPostedThisMonth(userId, forums) : null;
   })());
 
-async function showNotiffiRegistered() {
-  const head = q('.notiffi_head_data');
-  if (!head) return;
+const NOTIFFI_STATS = [
+  ['notiffi_head_points', 'user_points', [' point', ' points']],
+  ['notiffi_head_posts', 'user_posts', [' message', ' messages']],
+];
 
+function showNotiffiStats(head) {
+  if (!once(head, 'stats')) return;
+
+  NOTIFFI_STATS.forEach(([className, field, label]) => {
+    const span = buildCount(Number(user[field]) || 0, label, 'span');
+    span.className = className;
+    head.append(span);
+  });
+}
+
+function linkNotiffiProfile() {
+  const pseudo = q('.notiffi_head_pseudo');
+  if (!pseudo || !(Number(user.user_id) > 0) || !once(pseudo, 'linked')) return;
+
+  const link = createEl('a');
+  link.href = `/u${user.user_id}`;
+  link.append(...pseudo.childNodes);
+  pseudo.append(link);
+}
+
+function showPrivateMessageCount() {
+  const count = Number(user.user_nb_privmsg) || 0;
+  if (!count) return;
+
+  qq('a.mainmenu[href="/privmsg?folder=inbox"]').forEach(link => {
+    if (once(link, 'privmsg')) link.append(createEl('span', 'mainmenu-count', count));
+  });
+}
+
+async function showNotiffiRegistered(head) {
   const span = q('.notiffi_head_registered', head) ?? head.appendChild(createEl('span', 'notiffi_head_registered'));
   if (!once(span, 'registered')) return;
 
@@ -2004,6 +2043,16 @@ async function showNotiffiRegistered() {
   }
 
   span.textContent = RP_REGISTERED[Number(registered)];
+}
+
+function enhanceNotiffiHead() {
+  linkNotiffiProfile();
+
+  const head = q('.notiffi_head_data');
+  if (!head) return;
+
+  showNotiffiStats(head);
+  showNotiffiRegistered(head);
 }
 
 const safe = fn => {
@@ -2082,7 +2131,8 @@ onReady(() =>
     initProfileOverview,
     initRpStats,
     initCensus,
-    showNotiffiRegistered,
+    enhanceNotiffiHead,
+    showPrivateMessageCount,
     addUsernameToNotiffiButton,
   ].forEach(safe)
 );

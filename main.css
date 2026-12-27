@@ -3680,7 +3680,8 @@ season {
     color: var(--light)
 }
 
-.unread_count:not(:empty)::before {
+.unread_count:not(:empty)::before,
+.mainmenu-count:not(:empty)::before {
     content: "｜";
     padding-right: 2.5px
 }

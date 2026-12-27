@@ -406,6 +406,7 @@ const docCache = new Map();
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
 const CACHE_PREFIX = 'cache:';
 const slugCache = new Map();
 
@@ -680,23 +681,26 @@ function fixFieldBackgrounds() {
     });
 }
 
-function observeBody() {
-    let queued = false;
+const OBSERVER_DELAY = 250;
 
-    new MutationObserver(() => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => {
-            queued = false;
-            highlight();
-            removeAdBlock();
-            markProfileLinks();
-            enhanceEditors();
-            fixFieldBackgrounds();
-            replaceMentionAt();
-            enhanceNotiffiHead();
-            showPrivateMessageCount();
-        });
+function observeBody() {
+    let timer = null;
+
+    const run = () => {
+        timer = null;
+        highlight();
+        removeAdBlock();
+        markProfileLinks();
+        enhanceEditors();
+        fixFieldBackgrounds();
+        replaceMentionAt();
+        enhanceNotiffiHead();
+        showPrivateMessageCount();
+    };
+
+    new MutationObserver(mutations => {
+        if (timer || !mutations.some(mutation => mutation.addedNodes.length)) return;
+        timer = setTimeout(run, OBSERVER_DELAY);
     }).observe(document.body, {
         childList: true,
         subtree: true
@@ -1239,8 +1243,12 @@ function initClockWall() {
         });
     };
 
-    update();
-    setInterval(update, 1000);
+    const tick = () => {
+        update();
+        setTimeout(tick, MINUTE - (Date.now() % MINUTE) + 50);
+    };
+
+    tick();
 }
 
 function applyGroupClasses(container, sourceSelector = '[class*="group-"]') {
@@ -1994,16 +2002,27 @@ function initProfileOverview() {
 
 const MONTHS = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec'];
 const DATE_PATTERN = /(\d{1,2})\s+([^\s\d,.-]+)\.?\s+(\d{4})/;
-const RP_REGISTERED = ['non recensé.e', 'recensé.e'];
+
+const RP_STATUS = {
+    registered: 'recensé.e',
+    unregistered: 'non recensé.e',
+    unvalidated: 'non validé.e',
+    afked: 'absent.e',
+    exceptional: 'recensé.e',
+};
 
 const CENSUS_TOPIC = '271';
-const CENSUS_POST = '702';
-const CENSUS_SECTIONS = [
-    ['registered', '.registered'],
-    ['unregistered', '.unregistered'],
-    ['unvalidated', '.unvalidated'],
-];
-const CENSUS_CONCURRENCY = 4;
+const CENSUS_URL = '/t271-recensement';
+const CENSUS_CONCURRENCY = 2;
+const CENSUS_SELECTORS = {
+    registered: '.registered',
+    unregistered: '.unregistered',
+    unvalidated: '.unvalidated',
+    afked: '.afked',
+    exceptional: '.exceptionnel',
+};
+const CENSUS_AUTOMATIC = ['registered', 'unregistered', 'unvalidated'];
+const CENSUS_MANUAL = ['afked', 'exceptional'];
 
 const RP_SEARCHES = [{
         path: 'st',
@@ -2020,6 +2039,19 @@ const RP_SEARCHES = [{
         label: [' réponse rp', ' réponses rp'],
     },
 ];
+
+const normalizeName = name =>
+    name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const monthIndex = ({
+    month,
+    year
+}) => year * 12 + month;
 
 const isRpRow = (row, forums) =>
     qq('a[href*="/f"]', row).some(a => forums.has(getForumId(a.getAttribute('href'))));
@@ -2038,24 +2070,27 @@ function parsePostDate(row) {
     };
 }
 
-async function getRpForums() {
-    const ids = await cached('rp-forums', HOUR, async () => {
-        const doc = await fetchDoc('/');
-        if (!doc) return null;
+async function loadRpForums() {
+    const doc = await fetchDoc('/');
+    if (!doc) return null;
 
-        const found = new Set();
+    const found = new Set();
 
-        FORUM_TAB_CLASSES['forum-loc'].forEach(tab => {
-            qq(`[data-tab="${tab}"] .forum a[href*="/f"]`, doc).forEach(a => {
-                const id = getForumId(a.getAttribute('href'));
-                if (id) found.add(id);
-            });
+    FORUM_TAB_CLASSES['forum-loc'].forEach(tab => {
+        qq(`[data-tab="${tab}"] .forum a[href*="/f"]`, doc).forEach(a => {
+            const id = getForumId(a.getAttribute('href'));
+            if (id) found.add(id);
         });
-
-        return found.size ? [...found] : null;
     });
 
-    return ids && new Set(ids);
+    return found.size ? [...found] : null;
+}
+
+let rpForums;
+
+function getRpForums() {
+    rpForums ??= cached('rp-forums', DAY, loadRpForums).then(ids => ids && new Set(ids));
+    return rpForums;
 }
 
 async function* crawlPages(start, prefix, filter = '') {
@@ -2119,21 +2154,23 @@ async function countRpRows(userId, {
 }
 
 async function hasPostedThisMonth(userId, forums) {
-    const {
-        path,
-        rows
-    } = RP_SEARCHES.find(search => search.path === 'spa');
     const now = new Date();
+    const current = monthIndex({
+        month: now.getMonth(),
+        year: now.getFullYear()
+    });
     let pages = 0;
 
-    for await (const doc of crawlSearch(userId, path)) {
+    for await (const doc of crawlSearch(userId, 'spa')) {
         pages++;
 
-        for (const row of qq(rows, doc)) {
-            if (!isRpRow(row, forums)) continue;
-
+        for (const row of qq('.post', doc)) {
             const date = parsePostDate(row);
-            if (date?.month === now.getMonth() && date.year === now.getFullYear()) return true;
+            if (!date) continue;
+
+            const age = monthIndex(date) - current;
+            if (age < 0) return false;
+            if (age === 0 && isRpRow(row, forums)) return true;
         }
     }
 
@@ -2144,9 +2181,56 @@ function isRegistered(userId, forums) {
     const now = new Date();
     const key = `registered:${userId}:${now.getFullYear()}-${now.getMonth()}`;
 
-    return cached(key, registered => (registered ? Infinity : 10 * MINUTE), () =>
+    return cached(key, registered => (registered ? Infinity : DAY), () =>
         hasPostedThisMonth(userId, forums)
     );
+}
+
+function readNames(container) {
+    const html = container.innerHTML.replace(/<\/(?:div|p|li)>|<br\s*\/?>/gi, '\n');
+    const text = new DOMParser().parseFromString(html, 'text/html').body.textContent;
+
+    const ids = qq('a[href]', container)
+        .map(a => Number(a.getAttribute('href').match(/\/u(\d+)(?:$|[?#])/)?.[1]))
+        .filter(Boolean);
+
+    return {
+        ids,
+        names: text.split(/[\n,;]+/).map(normalizeName).filter(Boolean),
+    };
+}
+
+function readManualLists(root) {
+    return Object.fromEntries(
+        CENSUS_MANUAL.map(status => {
+            const container = q(`.post-body .message ${CENSUS_SELECTORS[status]}`, root);
+            return [status, container ? readNames(container) : {
+                ids: [],
+                names: []
+            }];
+        })
+    );
+}
+
+async function loadManualLists() {
+    const doc = await fetchDoc(CENSUS_URL);
+    return doc ? readManualLists(doc) : null;
+}
+
+const getManualLists = () => cached('census-manual', DAY, loadManualLists);
+
+async function getStatus(member, lists, validated = true) {
+    const manual = CENSUS_MANUAL.find(status => {
+        const list = lists?.[status];
+        return list && (list.ids.includes(member.id) || list.names.includes(normalizeName(member.name)));
+    });
+    if (manual) return manual;
+    if (!validated) return 'unvalidated';
+
+    const forums = await getRpForums();
+    const registered = forums?.size ? await isRegistered(member.id, forums) : null;
+
+    return registered === null ? null : registered ? 'registered' : 'unregistered';
 }
 
 async function initRpStats() {
@@ -2157,23 +2241,27 @@ async function initRpStats() {
     const forums = await getRpForums();
     if (!forums?.size) return;
 
-    const counts = await Promise.all(RP_SEARCHES.map(search => countRpRows(userId, search, forums)));
+    const counts = await cached(`rp-counts:${userId}`, DAY, async () => {
+        const found = await Promise.all(RP_SEARCHES.map(search => countRpRows(userId, search, forums)));
+        return found.includes(null) ? null : found;
+    });
 
-    RP_SEARCHES.forEach((search, i) => {
-        if (counts[i] === null) return;
-
-        const div = buildCount(counts[i], search.label);
-        div.className = search.className;
+    counts?.forEach((count, i) => {
+        const div = buildCount(count, RP_SEARCHES[i].label);
+        div.className = RP_SEARCHES[i].className;
         box.append(div);
     });
 
-    const registered = await isRegistered(userId, forums);
-    if (registered === null) return;
+    const member = {
+        id: Number(userId),
+        name: q('.profile-pseudo')?.textContent.trim() ?? ''
+    };
+    const status = await getStatus(member, await getManualLists());
 
-    box.append(createDiv('registered', RP_REGISTERED[Number(registered)]));
+    if (status) box.append(createDiv('registered', RP_STATUS[status]));
 }
 
-const getMembers = () => cached('members', 10 * MINUTE, loadMembers).then(list => list ?? []);
+const getMembers = () => cached('members', HOUR, loadMembers).then(list => list ?? []);
 
 async function loadMembers() {
     const members = new Map();
@@ -2197,70 +2285,57 @@ async function loadMembers() {
     return members.size ? [...members.values()] : null;
 }
 
-function renderCensus(message, members) {
-    const sections = CENSUS_SECTIONS.flatMap(([status, title]) => {
-        const list = members
-            .filter(member => member.status === status)
-            .sort((a, b) => a.name.localeCompare(b.name, 'fr', {
-                sensitivity: 'base'
-            }));
-        if (!list.length) return [];
+function renderCensusBlock(container, members) {
+    const sorted = [...members].sort((a, b) => a.name.localeCompare(b.name, 'fr', {
+        sensitivity: 'base'
+    }));
 
-        const section = createDiv(`census-section ${status}`);
-        section.append(
-            createDiv('census-title', title),
-            ...list.map(member => {
-                const row = createDiv('census-member');
-                const link = createEl('a', '', member.name);
-                link.href = `/u${member.id}`;
-                row.append(link);
-                return row;
-            })
-        );
-        return [section];
-    });
-
-    message.replaceChildren(...sections);
+    container.replaceChildren(
+        ...sorted.map(member => {
+            const row = createDiv('census-member');
+            const link = createEl('a', '', member.name);
+            link.href = `/u${member.id}`;
+            row.append(link);
+            return row;
+        })
+    );
 }
 
 async function initCensus() {
     if (q('.postlist')?.id !== CENSUS_TOPIC) return;
 
-    const post = document.getElementById(CENSUS_POST);
-    const message = post && q('.post-body .message', post);
-    if (!message || !once(message, 'census')) return;
-
-    const forums = await getRpForums();
-    if (!forums?.size) return;
+    const targets = Object.fromEntries(
+        CENSUS_AUTOMATIC.map(status => [status, q(`.post-body .message ${CENSUS_SELECTORS[status]}`)])
+    );
+    const statuses = CENSUS_AUTOMATIC.filter(status => targets[status]);
+    if (!statuses.length || !once(targets[statuses[0]], 'census')) return;
 
     const members = await getMembers();
     if (!members.length) return;
 
-    const checked = await mapLimit(members, CENSUS_CONCURRENCY, async member => {
-        if (!member.validated) return {
-            ...member,
-            status: 'unvalidated'
-        };
+    const lists = readManualLists(document);
 
-        const registered = await isRegistered(member.id, forums);
-        return {
-            ...member,
-            status: registered ? 'registered' : 'unregistered'
-        };
+    const checked = await mapLimit(members, CENSUS_CONCURRENCY, async member => ({
+        ...member,
+        status: await getStatus(member, lists, member.validated),
+    }));
+
+    statuses.forEach(status => {
+        renderCensusBlock(targets[status], checked.filter(member => member.status === status));
     });
-
-    renderCensus(message, checked);
 }
 
-let ownRegistration;
+let ownStatus;
 
-const getOwnRegistration = () =>
-    (ownRegistration ??= (async () => {
-        const userId = Number(user.user_id);
-        if (!(userId > 0)) return null;
+const getOwnStatus = () =>
+    (ownStatus ??= (async () => {
+        const id = Number(user.user_id);
+        if (!(id > 0)) return null;
 
-        const forums = await getRpForums();
-        return forums?.size ? isRegistered(userId, forums) : null;
+        return getStatus({
+            id,
+            name: user.username ?? ''
+        }, await getManualLists());
     })());
 
 const NOTIFFI_STATS = [
@@ -2308,13 +2383,13 @@ async function showNotiffiRegistered(head) {
     const span = q('.notiffi_head_registered', head) ?? head.appendChild(createEl('span', 'notiffi_head_registered'));
     if (!once(span, 'registered')) return;
 
-    const registered = await getOwnRegistration();
-    if (registered === null) {
+    const status = await getOwnStatus();
+    if (!status) {
         span.remove();
         return;
     }
 
-    span.textContent = RP_REGISTERED[Number(registered)];
+    span.textContent = RP_STATUS[status];
 }
 
 function enhanceNotiffiHead() {

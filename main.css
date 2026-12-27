@@ -5870,14 +5870,14 @@ div.award::before {
 
 @keyframes notif {
     0% {
-        background-color: var(--co2-300)
+        background-color: var(--co3-300)
     }
 
     50% {
-        background-color: var(--co3-300);
+        background-color: var(--co3-100);
     }
 
     100% {
-        background-color: var(--co2-300)
+        background-color: var(--co3-300)
     }
 }

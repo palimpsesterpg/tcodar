@@ -278,6 +278,10 @@ const FORUM_LINK_ICONS = {
 const clockFormatters = new Map();
 const monthFormatters = new Map();
 const docCache = new Map();
+
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
+const CACHE_PREFIX = 'cache:';
 const slugCache = new Map();
 
 const fieldSpan = f => `<span data-field="${f}"></span>`;
@@ -477,6 +481,33 @@ function fetchDoc(href) {
   return docCache.get(url);
 }
 
+function readCache(key, ttl) {
+  try {
+    const entry = JSON.parse(localStorage.getItem(CACHE_PREFIX + key));
+    if (!entry) return null;
+
+    const maxAge = typeof ttl === 'function' ? ttl(entry.value) : ttl;
+    return Date.now() - entry.time < maxAge ? entry : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(key, value) {
+  try {
+    localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ time: Date.now(), value }));
+  } catch {}
+}
+
+async function cached(key, ttl, load) {
+  const hit = readCache(key, ttl);
+  if (hit) return hit.value;
+
+  const value = await load();
+  if (value !== null && value !== undefined) writeCache(key, value);
+  return value;
+}
+
 function highlight() {
   for (const [id, cls] of Object.entries(classes)) {
     qq(`#${id}, .${id}, a[href="/${id}"]`).forEach(el => el.classList.add(cls));
@@ -527,6 +558,7 @@ function observeBody() {
       fixFieldBackgrounds();
       replaceMentionAt();
       enhanceNotiffiHead();
+      showPrivateMessageCount();
     });
   }).observe(document.body, { childList: true, subtree: true });
 }
@@ -1474,9 +1506,18 @@ async function loadNewestUserAvatar() {
     return;
   }
 
-  const doc = await fetchDoc(href);
-  const avatar = doc && q('.profile-avatar img', doc);
-  if (avatar) target.replaceChildren(document.importNode(avatar, true));
+  const avatar = await cached(`avatar:${href}`, HOUR, async () => {
+    const doc = await fetchDoc(href);
+    const img = doc && q('.profile-avatar img', doc);
+    return img ? { src: img.src, alt: img.alt } : null;
+  });
+
+  if (!avatar) return;
+
+  const img = createEl('img');
+  img.src = avatar.src;
+  img.alt = avatar.alt;
+  target.replaceChildren(img);
 }
 
 function initBoardStats() {
@@ -1806,19 +1847,23 @@ function parsePostDate(row) {
 }
 
 async function getRpForums() {
-  const doc = await fetchDoc('/');
-  if (!doc) return null;
+  const ids = await cached('rp-forums', HOUR, async () => {
+    const doc = await fetchDoc('/');
+    if (!doc) return null;
 
-  const ids = new Set();
+    const found = new Set();
 
-  FORUM_TAB_CLASSES['forum-loc'].forEach(tab => {
-    qq(`[data-tab="${tab}"] .forum a[href*="/f"]`, doc).forEach(a => {
-      const id = getForumId(a.getAttribute('href'));
-      if (id) ids.add(id);
+    FORUM_TAB_CLASSES['forum-loc'].forEach(tab => {
+      qq(`[data-tab="${tab}"] .forum a[href*="/f"]`, doc).forEach(a => {
+        const id = getForumId(a.getAttribute('href'));
+        if (id) found.add(id);
+      });
     });
+
+    return found.size ? [...found] : null;
   });
 
-  return ids;
+  return ids && new Set(ids);
 }
 
 async function* crawlPages(start, prefix, filter = '') {
@@ -1894,6 +1939,15 @@ async function hasPostedThisMonth(userId, forums) {
   return pages ? false : null;
 }
 
+function isRegistered(userId, forums) {
+  const now = new Date();
+  const key = `registered:${userId}:${now.getFullYear()}-${now.getMonth()}`;
+
+  return cached(key, registered => (registered ? Infinity : 10 * MINUTE), () =>
+    hasPostedThisMonth(userId, forums)
+  );
+}
+
 async function initRpStats() {
   const userId = location.pathname.match(PROFILE_PATH)?.[1];
   const box = q('.roleplay-details');
@@ -1912,13 +1966,15 @@ async function initRpStats() {
     box.append(div);
   });
 
-  const registered = await hasPostedThisMonth(userId, forums);
+  const registered = await isRegistered(userId, forums);
   if (registered === null) return;
 
   box.append(createDiv('registered', RP_REGISTERED[Number(registered)]));
 }
 
-async function getMembers() {
+const getMembers = () => cached('members', 10 * MINUTE, loadMembers).then(list => list ?? []);
+
+async function loadMembers() {
   const members = new Map();
 
   for await (const doc of crawlPages('/memberlist', '/memberlist', 'start=')) {
@@ -1937,7 +1993,7 @@ async function getMembers() {
     });
   }
 
-  return [...members.values()];
+  return members.size ? [...members.values()] : null;
 }
 
 function renderCensus(message, members) {
@@ -1980,7 +2036,7 @@ async function initCensus() {
   const checked = await mapLimit(members, CENSUS_CONCURRENCY, async member => {
     if (!member.validated) return { ...member, status: 'unvalidated' };
 
-    const registered = await hasPostedThisMonth(member.id, forums);
+    const registered = await isRegistered(member.id, forums);
     return { ...member, status: registered ? 'registered' : 'unregistered' };
   });
 
@@ -1995,21 +2051,23 @@ const getOwnRegistration = () =>
     if (!(userId > 0)) return null;
 
     const forums = await getRpForums();
-    return forums?.size ? hasPostedThisMonth(userId, forums) : null;
+    return forums?.size ? isRegistered(userId, forums) : null;
   })());
 
+const PM_INBOX = '/privmsg?folder=inbox';
+
 const NOTIFFI_STATS = [
-  ['notiffi_head_points', 'user_points', [' point', ' points']],
-  ['notiffi_head_posts', 'user_posts', [' message', ' messages']],
+  ['notiffi_head_pts', 'user_points', [' point', ' points']],
+  ['notiffi_head_msg', 'user_posts', [' message', ' messages']],
 ];
 
 function showNotiffiStats(head) {
   if (!once(head, 'stats')) return;
 
   NOTIFFI_STATS.forEach(([className, field, label]) => {
-    const span = buildCount(Number(user[field]) || 0, label, 'span');
-    span.className = className;
-    head.append(span);
+    const span = q(`.${className}`, head) ?? head.appendChild(createEl('span', className));
+    const count = buildCount(Number(user[field]) || 0, label, 'span');
+    span.replaceChildren(...count.childNodes);
   });
 }
 
@@ -2023,12 +2081,23 @@ function linkNotiffiProfile() {
   pseudo.append(link);
 }
 
-function showPrivateMessageCount() {
-  const count = Number(user.user_nb_privmsg) || 0;
-  if (!count) return;
+const PM_LABEL = /^MPs?$/i;
 
-  qq('a.mainmenu[href="/privmsg?folder=inbox"]').forEach(link => {
-    if (once(link, 'privmsg')) link.append(createEl('span', 'mainmenu-count', count));
+function getPrivateMessageCount() {
+  const label = qq('#fa_usermenu td.first').find(cell => PM_LABEL.test(cell.textContent.trim()));
+  const count = Number(label?.parentElement.querySelector('.bold')?.textContent);
+  return Number.isFinite(count) ? count : Number(user.user_nb_privmsg) || 0;
+}
+
+function showPrivateMessageCount() {
+  const count = getPrivateMessageCount();
+
+  qq(`a.mainmenu[href="${PM_INBOX}"]`).forEach(link => {
+    const badge = q('.mainmenu-count', link);
+
+    if (!count) return badge?.remove();
+    if (badge) return void (badge.textContent = count);
+    link.append(createEl('span', 'mainmenu-count', count));
   });
 }
 

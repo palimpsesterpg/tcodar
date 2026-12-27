@@ -3664,9 +3664,14 @@ season {
     z-index: 9999
 }
 
-#page-navbar:hover #notiffi_button:has(.unread_count:not(:empty)) i,
-#page-navbar:hover .inbox:has(.mainmenu-count:not(:empty)) i {
-    animation: notif 2.5s infinite alternate;
+#page-navbar:hover #notiffi_button:has(.unread_count:not(:empty)) i::before,
+#page-navbar:hover .inbox:has(.mainmenu-count:not(:empty)) i::before {
+    animation: notif 0.5s infinite alternate;
+    border-radius: 100%;
+    height: var(--large);
+    width: var(--large);
+    display: flex;
+    font-size: var(--medium)
 }
 
 .unread_count:not(:empty)::before,
@@ -5864,13 +5869,12 @@ div.award::before {
     padding-right: var(--4xsmall)
 }
 
-@keyframes cycleCouleurs {
-  0% {
-    color: var(--co2);
-    font-size: var(--small)
-  }
-  100% {
-    background-color: var(--co3);
-    font-size: var(--large)
-  }
+@keyframes notif {
+    0% {
+        background-color: var(--co2-200)
+    }
+
+    100% {
+        color: var(--co3-200)
+    }
 }

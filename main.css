@@ -2105,8 +2105,8 @@ a:hover {
 
 .post.online .post-profile::before {
     position: absolute;
-    top: -0.5rem;
-    left: -0.5rem;
+    top: -0.85rem;
+    left: -0.85rem;
     content: "\e974";
     font-family: var(--icons-thin);
     background-color: var(--group-color-100, var(--darker-light));
@@ -2115,16 +2115,17 @@ a:hover {
     align-items: center;
     font-size: var(--small);
     justify-content: center;
-    height: var(--2xlarge);
+    height: var(--xlarge);
     aspect-ratio: 1;
-    border-radius: 100%
+    border-radius: 100%;
+    z-index: 999
 }
 
 .post-profile-avatar img {
-    height: 100%;
-    padding: 0.5px;
-    border: var(--4xsmall) solid var(--group-color-100, var(--co1-100));
-    width: 100%
+    height: 320px;
+    padding: 1px;
+    border: 4px solid var(--group-color-100, var(--co1-100));
+    width: 200px
 }
 
 .post-profile .tabsystem {
@@ -2144,7 +2145,8 @@ a:hover {
 .post-profile .tab-content.active {
     display: flex;
     gap: var(--2xsmall);
-    height: 100%;
+    height: 320px;
+    width: 200px;
     min-height: 0;
     scrollbar-width: none;
     overflow: auto;

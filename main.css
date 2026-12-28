@@ -3477,17 +3477,17 @@ season {
     position: absolute;
     right: var(--large);
     bottom: var(--large);
-    color: var(--grey-op50);
+    color: var(--grey-op25);
     font-size: var(--3xlarge)
 }
 
-#hub .logged::before {
+#hub .l-connected::before {
     content: "\e378";
     font-family: var(--icons-thin);
     position: absolute;
     right: var(--large);
     bottom: var(--large);
-    color: var(--grey-op50);
+    color: var(--grey-op25);
     font-size: var(--3xlarge)
 }
 

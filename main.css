@@ -4702,9 +4702,11 @@ fieldset {
     min-width: 0
 }
 
-#postingbox fieldset {    display: flex;
+#postingbox fieldset {
+    display: flex;
     gap: var(--large);
-flex-direction: column}
+    flex-direction: column
+}
 
 .panel {
     margin: 0;

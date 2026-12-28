@@ -748,12 +748,10 @@ a:hover {
 }
 
 #page-navbar>div {
-    height: 2rem;
     border-radius: var(--2xlarge);
-    width: 0.5rem;
     padding: var(--large);
     display: flex;
-    background-color: var(--white-op25);
+    background-color: var(--white-op50);
     align-items: center;
     justify-content: flex-start;
     flex-direction: column;

@@ -1937,7 +1937,7 @@ function enhanceOverview(overview) {
 
 function markProfileLinks() {
     qq('a[href*="/u"]:not([title])').forEach(link => {
-        if (isProfileLink(link) && !link.closest('.profile.overview')) link.title = OVERVIEW_TITLE;
+        if (isProfileLink(link) && !link.dataset.direct && !link.closest('.profile.overview')) link.title = OVERVIEW_TITLE;
     });
 }
 
@@ -1974,7 +1974,7 @@ function initProfileOverview() {
 
     const findProfileLink = target => {
         const link = target.closest('a[href]');
-        return link && !link.closest('.profile.overview') && isProfileLink(link) ? link : null;
+        return link && !link.dataset.direct && !link.closest('.profile.overview') && isProfileLink(link) ? link : null;
     };
 
     document.addEventListener(
@@ -2057,7 +2057,7 @@ const isRpRow = (row, forums) =>
     qq('a[href*="/f"]', row).some(a => forums.has(getForumId(a.getAttribute('href'))));
 
 function parsePostDate(row) {
-        const text = q('.post-profile', row)?.textContent ?? row.textContent;
+    const text = q('.post-profile', row)?.textContent ?? row.textContent;
     const relative = text.match(/aujourd.hui|hier/i)?.[0].toLowerCase();
 
     if (relative) {
@@ -2349,6 +2349,82 @@ const getOwnStatus = () =>
         }, await getManualLists());
     })());
 
+const NOTIFFI_LINKS = [
+    ['Profil', id => `/u${id}`, true],
+    ['Messages', id => `/spa/u${id}`],
+    ['Sujets', id => `/st/u${id}`],
+];
+
+function createNotiffiAvatar(avatar) {
+    const html = typeof avatar === 'string' ? avatar.trim() : '';
+    let el = null;
+
+    if (html.startsWith('<')) {
+        const template = createEl('template');
+        template.innerHTML = html;
+        el = template.content.firstElementChild;
+        el?.removeAttribute('style');
+    }
+
+    if (!el) {
+        el = createEl('img');
+        el.src = avatar || '';
+    }
+
+    el.classList.add('notiffi_head_ava');
+    return el;
+}
+
+async function loadPresentationLink(userId) {
+    const doc = await fetchDoc(`/u${userId}`);
+    if (!doc) return null;
+
+    const href = q('#field_id-10 .field_uneditable a', doc)?.getAttribute('href') ?? '';
+    return /^https?:\/\//i.test(href) ? href : '';
+}
+
+async function addPresentationLink(links, userId) {
+    const href = await cached(`presentation:${userId}`, HOUR, () => loadPresentationLink(userId));
+    if (!href) return;
+
+    const link = createEl('a', '', 'Présentation');
+    link.href = href;
+    links.append(link);
+}
+
+function initNotiffiHead() {
+    const head = q('#notiffi_panel .notiffi_head');
+    const userId = Number(user.user_id);
+    if (!head || !user.username || !(userId > 0) || !once(head, 'built')) return;
+
+    const links = createDiv('notiffi_head_links');
+    NOTIFFI_LINKS.forEach(([text, getHref, external]) => {
+        const link = createEl('a', '', text);
+        link.href = getHref(userId);
+        if (external) {
+            link.dataset.direct = 'true';
+            link.target = '_blank';
+            link.rel = 'noopener';
+        }
+        links.append(link);
+    });
+
+    const details = createDiv('notiffi_head_details');
+    details.append(createDiv('notiffi_head_data'), links);
+
+    head.prepend(
+        createNotiffiAvatar(user.avatar),
+        createDiv('notiffi_head_pseudo', user.username),
+        details
+    );
+
+    q('#notiffi_button_close')?.addEventListener('click', () => {
+        q('#notiffi_panel')?.classList.remove('open');
+    });
+
+    addPresentationLink(links, userId);
+}
+
 const NOTIFFI_STATS = [
     ['notiffi_head_pts', 'user_points', [' point', ' points']],
     ['notiffi_head_msg', 'user_posts', [' message', ' messages']],
@@ -2413,6 +2489,49 @@ function enhanceNotiffiHead() {
     showNotiffiRegistered(head);
 }
 
+const GROUPS_URL = '/groups';
+const PLAYER_GROUPS = [3, 8];
+
+async function loadGroupCounts() {
+    const doc = await fetchDoc(GROUPS_URL);
+    if (!doc) return null;
+
+    const counts = {};
+
+    qq('.panel .inner fieldset span[id^="nb-users-g"]', doc).forEach(span => {
+        const group = span.id.match(/^nb-users-g(\d+)$/)?.[1];
+        if (group) counts[group] = Math.max(0, (parseInt(span.textContent, 10) || 0) - 1);
+    });
+
+    return Object.keys(counts).length ? counts : null;
+}
+
+function renderGroupBadge(container, group, count) {
+    const target = container && q(`.group-${group}`, container);
+    if (!target) return;
+
+    const badge = q('.group-nb-users', target) ?? target.appendChild(createEl('span', 'group-nb-users'));
+    badge.textContent = count;
+}
+
+async function syncHubGroups() {
+    const container = q('#hub .groups');
+    const total = q('#total-players strong');
+    if (!container && !total) return;
+
+    const counts = await cached('group-counts', HOUR, loadGroupCounts);
+    if (!counts) return;
+
+    let players = 0;
+
+    Object.entries(counts).forEach(([group, count]) => {
+        if (group >= PLAYER_GROUPS[0] && group <= PLAYER_GROUPS[1]) players += count;
+        renderGroupBadge(container, group, count);
+    });
+
+    if (total) total.textContent = players;
+}
+
 const safe = fn => {
     try {
         fn();
@@ -2436,6 +2555,7 @@ onReady(() => [
     setCharacterKeys,
     fillAllCards,
     buildRows,
+    initNotiffiHead,
     splitPseudonyme,
     initAges,
     initBoardStats,
@@ -2491,6 +2611,7 @@ onReady(() => [
     enhanceNotiffiHead,
     showPrivateMessageCount,
     addUsernameToNotiffiButton,
+    syncHubGroups,
 ].forEach(safe));
 
 if (document.readyState === 'complete') initGroupClasses();

@@ -4704,6 +4704,10 @@ fieldset {
     min-width: 0
 }
 
+#postingbox fieldset {    display: flex;
+    gap: var(--large);
+flex-direction: column}
+
 .panel {
     margin: 0;
     padding: var(--large);
@@ -4837,9 +4841,9 @@ dt required {
     width: 50%;
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
     margin: 0 auto;
-    gap: var(--large)
+    gap: var(--large);
+    justify-content: center
 }
 
 fieldset:has(.post-icon) {
@@ -5286,7 +5290,7 @@ div.sceditor-toolbar {
     font-size: var(--medium) !important;
     padding: var(--large) !important;
     flex: 1 !important;
-    height: 300px !important;
+    height: 350px !important;
     margin: 0 !important
 }
 
@@ -5295,10 +5299,9 @@ div.sceditor-toolbar {
 }
 
 .tags-panel.open {
-    box-sizing: border-box;
-    width: 30%;
+    width: 35%;
     display: block;
-    height: 300px;
+    height: 350px;
     padding: var(--large);
     background-color: var(--dark-light);
     overflow: hidden

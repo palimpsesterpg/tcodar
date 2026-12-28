@@ -3465,10 +3465,30 @@ season {
 }
 
 #hub .list {
-    flex: 1;
     background-color: var(--dark-light);
     border: 0.5px solid var(--lighter-neutral);
-    padding: var(--large)
+    padding: var(--large);
+    position: relative
+}
+
+#hub .logged::before {
+    content: "\f3f3";
+    font-family: var(--icons-thin);
+    position: absolute;
+    right: var(--large);
+    bottom: var(--large);
+    color: var(--grey-op50);
+    font-size: var(--3xlarge)
+}
+
+#hub .logged::before {
+    content: "\e378";
+    font-family: var(--icons-thin);
+    position: absolute;
+    right: var(--large);
+    bottom: var(--large);
+    color: var(--grey-op50);
+    font-size: var(--3xlarge)
 }
 
 .logged {

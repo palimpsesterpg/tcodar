@@ -2188,9 +2188,9 @@ async function hasPostedThisMonth(userId, forums) {
     return pages ? false : null;
 }
 
-function isRegistered(userId, forums) {
+function isRegistered(userId, forums, posts = '') {
     const now = new Date();
-    const key = `registered:${userId}:${now.getFullYear()}-${now.getMonth()}`;
+    const key = `registered:${userId}:${now.getFullYear()}-${now.getMonth()}:${posts}`;
 
     return cached(key, registered => (registered ? Infinity : DAY), () =>
         hasPostedThisMonth(userId, forums)
@@ -2239,7 +2239,7 @@ async function getStatus(member, lists, validated = true) {
     if (!validated) return 'unvalidated';
 
     const forums = await getRpForums();
-    const registered = forums?.size ? await isRegistered(member.id, forums) : null;
+    const registered = forums?.size ? await isRegistered(member.id, forums, member.posts) : null;
 
     return registered === null ? null : registered ? 'registered' : 'unregistered';
 }
@@ -2345,7 +2345,8 @@ const getOwnStatus = () =>
 
         return getStatus({
             id,
-            name: user.username ?? ''
+            name: user.username ?? '',
+            posts: user.user_posts
         }, await getManualLists());
     })());
 
@@ -2440,16 +2441,6 @@ function showNotiffiStats(head) {
     });
 }
 
-function linkNotiffiProfile() {
-    const pseudo = q('.notiffi_head_pseudo');
-    if (!pseudo || !(Number(user.user_id) > 0) || !once(pseudo, 'linked')) return;
-
-    const link = createEl('a');
-    link.href = `/u${user.user_id}`;
-    link.append(...pseudo.childNodes);
-    pseudo.append(link);
-}
-
 function getPrivateMessageCount() {
     const unreadEl = q('.d-none .toread-message') || q('.d-none a[href="/privmsg?folder=inbox"]');
     if (!unreadEl) return 0;
@@ -2480,8 +2471,6 @@ async function showNotiffiRegistered(head) {
 }
 
 function enhanceNotiffiHead() {
-    linkNotiffiProfile();
-
     const head = q('.notiffi_head_data');
     if (!head) return;
 

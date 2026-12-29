@@ -1478,7 +1478,7 @@ a:hover {
     display: none
 }
 
-.forum-description:has(> br):not(:has(> :not(br))),
+.forum-description:has(:not(span)),
 .forum-description br,
 .forum-description:empty {
     display: none !important

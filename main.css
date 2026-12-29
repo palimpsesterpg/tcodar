@@ -1475,7 +1475,7 @@ a:hover {
 }
 
 .forum-divers .forum-description img {
-    display: non
+    display: none
 }
 
 .forum-description:has(> br):not(:has(> :not(br))),

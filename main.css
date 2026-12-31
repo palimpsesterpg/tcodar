@@ -2888,15 +2888,14 @@ group-rank {
 .profile-presence {
     grid-area: 2 / 2 / 3 / 3;
     color: var(--light);
-    background-color: var(--group-color-300);
+    background-color: var(--group-color);
     border-radius: var(--small);
-    padding-right: var(--2xlarge);
-    letter-spacing: var(--2xsmall);
-    padding-left: calc(var(--2xlarge) + var(--2xsmall));
+    padding-right: var(--large);
+    letter-spacing: var(--4xsmall);
+    padding-left: calc(var(--large) + var(--4xsmall));
     text-transform: uppercase;
     font-weight: 300;
     height: var(--xlarge);
-    text-shadow: 0.5px 0.5px var(--group-color);
     display: flex;
     align-items: center;
     justify-content: center
@@ -5767,7 +5766,7 @@ div.sceditor-toolbar {
     padding: var(--large) !important;
     border: 0.5px solid var(--group-color) !important;
     outline: var(--large) solid var(--group-color-100) !important;
-    width: calc(1000px - var(--2xlarge));
+    width: calc(750px - var(--2xlarge));
     display: flex !important
 }
 
